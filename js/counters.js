@@ -30,7 +30,7 @@ function projectCounter(p) {
 // ════════════════════════════
 // WHAT GETS A COUNTERTOP / TOE KICK
 // ════════════════════════════
-const COUNTER_CAB_TYPES = ['base', 'sink', 'drawerBase', 'mwDrawerBase', 'cornerBase', 'lazysusan', 'vanity', 'basePanel'];   // (a base end panel sits under the top)
+const COUNTER_CAB_TYPES = ['base', 'baseFullDoor', 'sink', 'drawerBase', 'mwDrawerBase', 'cornerBase', 'lazysusan', 'vanity', 'basePanel'];   // (a base end panel sits under the top)
 const UNDER_COUNTER_APPS = ['dishwasher', 'beverageCooler', 'cooktop'];   // the range breaks the counter instead
 function isFloorFiller(i) { if (!isFiller(i.type)) return false; const [b, t] = itemVerticalRange(i); return b < 0.01 && t <= 37; }
 function coversCounter(i) {

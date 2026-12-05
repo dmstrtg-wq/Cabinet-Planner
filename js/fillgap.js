@@ -92,7 +92,7 @@ function planGapPieces(r, wall, band, a, b, type, sol) {
 // ════════════════════════════
 // DIALOG
 // ════════════════════════════
-const FILL_TYPES = { base: ['base', 'drawerBase', 'sink', 'vanity'], upper: ['wall'] };
+const FILL_TYPES = { base: ['base', 'baseFullDoor', 'drawerBase', 'sink', 'vanity'], upper: ['wall'] };
 let _fill = null;
 
 function openFillGap(wall, level, a, b) {

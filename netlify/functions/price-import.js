@@ -48,6 +48,7 @@ const AI_TIMEOUT_MS = 25000, AI_PAGE_TIMEOUT_MS = 55000;
 // Cabinet types the planner prices — keys must match CABINET_TYPES in profile.html.
 const TYPES = {
   base:         'Base cabinet, door(s) and usually one top drawer. SKUs like B12, B15, B36, "Base 1 door 1 drawer".',
+  baseFullDoor: 'Base cabinet with full height door(s) and no top drawer. SKUs like BFD15, B15FH, B18FD, FHB24, "Base full height door".',
   drawerBase:   'Drawer base, all drawers. SKUs like DB18, 3DB18, DB24-3. The 3-drawer base is the standard one (v empty); 2- or 4-drawer versions (2DB24, 4DB18) get v "2 drawer" / "4 drawer".',
   sink:         'Sink base. SKUs like SB30, SB36. Farmhouse/apron sink bases (FSB36, ASB33) are type sink with v "farmhouse".',
   cornerBase:   'Blind corner base. SKUs like BBC36, BLB39, BCB42, "Blind base corner".',

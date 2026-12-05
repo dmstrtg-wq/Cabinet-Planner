@@ -79,6 +79,9 @@ function frontLayout(cab, r) {
       doorsAcross(L, R, y0 + g / 2, dTop - g / 2, false);
       break;
     }
+    case 'baseFullDoor':                                   // door(s) from the toe kick to the top, no drawer
+      doorsAcross(L, R, TOE_KICK_H + g / 2, top - g / 2, false);
+      break;
     case 'drawerBase': {
       const y0 = TOE_KICK_H, rest = (top - TOP_DRAWER_H - y0) / 2;
       [[top - TOP_DRAWER_H, top], [y0 + rest, top - TOP_DRAWER_H], [y0, y0 + rest]].forEach(([a, b]) =>

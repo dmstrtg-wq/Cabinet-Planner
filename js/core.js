@@ -506,6 +506,7 @@ async function handleSignOut() {
 // ════════════════════════════
 const CATALOG = {
   base:       { label:'Base',        widths:[9,12,15,18,21,24,27,30,33,36], heights:[34.5],     depth:24, color:'#3B82F6', abbr:'B'},
+  baseFullDoor: { label:'Full Height Door Base', widths:[9,12,15,18,24,30], heights:[34.5],  depth:24, color:'#2563EB', abbr:'BFD'},   // no top drawer (Dan, 2026-12-05)
   wall:       { label:'Wall',        widths:[9,12,15,18,21,24,27,30,33,36], heights:[12,15,18,24,30,36,42], depth:12, color:'#93C5FD', abbr:'W'},
   tall:       { label:'Tall/Pantry', widths:[15,18,24,30],                  heights:[84,90,96], depth:24, color:'#1D4ED8', abbr:'WP'},
   sink:       { label:'Sink Base',   widths:[24,27,30,33,36,42],            heights:[34.5],     depth:24, color:'#06B6D4', abbr:'SB'},
@@ -700,7 +701,7 @@ function roomKind(r) {
 }
 // Cabinets an appliance may sit inside (so they don't count as overlapping): built-ins in
 // their own cabinet, and a cooktop dropped into the counter over a base cabinet.
-const APPLIANCE_HOSTS = { wallOven: ['ovenTall'], microwaveDrawer: ['mwDrawerBase'], cooktop: ['base', 'drawerBase'] };
+const APPLIANCE_HOSTS = { wallOven: ['ovenTall'], microwaveDrawer: ['mwDrawerBase'], cooktop: ['base', 'baseFullDoor', 'drawerBase'] };
 // Looks (3D + elevation only; never affects price). Panel-ready takes the door style.
 const APPLIANCE_FINISHES = {
   stainless: { label: 'Stainless',        color: '#C5C9CE' },

@@ -14,7 +14,7 @@
 // fillers and panels don't.
 function needsHinge(cab) {
   const w = cab.width;
-  if (['base', 'wall', 'vanity', 'mediaBase'].includes(cab.type)) return w <= 21;
+  if (['base', 'baseFullDoor', 'wall', 'vanity', 'mediaBase'].includes(cab.type)) return w <= 21;
   if (cab.type === 'tall' || cab.type === 'linenTall') return w <= 18;
   return cab.type === 'cornerBase' || cab.type === 'diagWall';
 }

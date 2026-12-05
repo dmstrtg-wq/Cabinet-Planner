@@ -209,7 +209,7 @@ document.addEventListener('keydown', e => {
 // PALETTE
 // ════════════════════════════
 const PALETTE_CATEGORIES = [
-  { id: 'base',   label: 'Base',              types: ['base', 'sink', 'drawerBase', 'mwDrawerBase', 'vanity'] },
+  { id: 'base',   label: 'Base',              types: ['base', 'baseFullDoor', 'sink', 'drawerBase', 'mwDrawerBase', 'vanity'] },
   { id: 'wall',   label: 'Wall',              types: ['wall'] },
   { id: 'tall',   label: 'Tall',              types: ['tall', 'ovenTall'] },
   { id: 'corner', label: 'Corner',            types: ['cornerBase', 'lazysusan', 'diagWall'] },

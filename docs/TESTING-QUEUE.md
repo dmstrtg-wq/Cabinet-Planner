@@ -698,3 +698,10 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - Now: a plain rectangle (width along the wall × 24" deep), with the blind end (the part nearest the room corner, width − door) hatched, the same rule the 3D and elevation fronts use. The size label sits over the door end. Works on any wall.
 - Claude checked locally on a picture room (w2, w4) and a standard room (north): square boxes, hatching at the corner end.
 - [ ] After push: drag a Corner Base onto a wall in a drawn room and in a regular room.
+
+### Full Height Door Base (2026-12-05, Dan) — push only, no SQL
+- New cabinet type `baseFullDoor`, "Full Height Door Base", code BFD (BFD9, BFD12, BFD15, BFD18, BFD24, BFD30): door(s) from the toe kick to the top, no drawer. 9–18" one door (hinge side asked for, like a B15), 24" and 30" two doors.
+- In: Catalog → Base, the Add Cabinet list, Fill this gap, countertops, the cooktop host list, order list / cut list / quote, the Profile price sheet template, the AI price importer (BFD15, B15FH, B18FD, FHB24…) and the picture reader.
+- Pricing: its own price row. No price shows until one is on your price list (never copied from B prices).
+- Claude tested locally: four placed on a wall, elevation shows full-height doors, order list BFD9/15/24/30 with hinge SPECIFY on 9 and 15, Catalog tiles present.
+- [ ] After push: add one of each from the Catalog; check elevation, 3D, order list; add BFD prices to a price list and see the quote pick them up.
