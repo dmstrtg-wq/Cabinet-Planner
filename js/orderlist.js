@@ -79,7 +79,19 @@ function buildOrderList(p) {
       if (cab.note) g.notes.push(cab.note);
     });
     return { room: r.name, rows: [...groups.values()] };
-  }).filter(x => x.rows.length).concat(crownRiserOrderGroup(p), hardwareOrderGroup(p));
+  }).filter(x => x.rows.length).concat(woodHoodOrderGroup(p), crownRiserOrderGroup(p), hardwareOrderGroup(p));
+}
+// Wood range hoods: ordered from the cabinet line in the project's finish
+function woodHoodOrderGroup(p) {
+  const style = orderStyle(p, {}), groups = new Map();
+  (p.rooms || []).forEach(r => (r.appliances || []).filter(isWoodHood).forEach(a => {
+    const st = woodHoodStyle(a), c = woodHoodAsCab(a);
+    const sku = supplierSku(c, style.code) || st.code + _whole(a.width) + (st.heights.length > 1 ? _whole(c.height) : '');
+    if (!groups.has(sku)) groups.set(sku, { qty: 0, sku, desc: `Wood range hood, ${st.label.toLowerCase()} (blower insert ordered separately)`,
+      w: a.width, h: c.height, d: a.depth || st.depth, styleName: style.name, styleCode: style.code, hinge: '', items: [], notes: [] });
+    groups.get(sku).qty++;
+  }));
+  return groups.size ? [{ room: 'Wood range hoods', rows: [...groups.values()] }] : [];
 }
 // Crown and risers: the feet on the quote, as 8 ft pieces
 function crownRiserOrderGroup(p) {

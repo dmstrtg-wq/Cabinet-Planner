@@ -154,6 +154,11 @@ function openItemPopover(item, clientX, clientY) {
       html += row('Size', `<select data-f="height" ${selStyle}>${acat.heights.map(h => opt(h, applianceHeightLabel(item.type, h), h === (item.height || acat.height))).join('')}</select>`);
     if (APPLIANCE_VARIANTS[item.type])
       html += row('Style', `<select data-f="variant" ${selStyle}>${Object.entries(APPLIANCE_VARIANTS[item.type]).map(([k, l]) => opt(k, l, k === applianceVariant(item))).join('')}</select>`);
+    if (isWoodHood(item)) {                               // wood hood: height (between-cabinets style) and how high it hangs
+      const hs = woodHoodStyle(item).heights;
+      if (hs.length > 1) html += row('Height', `<select data-f="height" ${selStyle}>${hs.map(h => opt(h, h + '"', h === item.height)).join('')}</select>`);
+      html += row('Bottom from floor', inch('customElevBottom', itemVerticalRange(item)[0]));
+    }
     const fin = applianceFinishOptions(item.type);
     if (fin.length)
       html += row('Finish', `<select data-f="finish" ${selStyle}>${fin.map(([k, l]) => opt(k, l, k === applianceFinish(item))).join('')}</select>`);
@@ -181,7 +186,7 @@ function openItemPopover(item, clientX, clientY) {
     const f = e.target.dataset.f; if (!f) return;
     applyItemEdit(item, f, e.target.value);
     // Type changes the valid widths/heights, so rebuild the popover in place
-    if (f === 'type' || f === 'width' || f === 'stack') { const b = pop.getBoundingClientRect(); openItemPopover(item, b.left - 12, b.top - 12); }
+    if (f === 'type' || f === 'width' || f === 'stack' || (f === 'variant' && isWoodHood(item))) { const b = pop.getBoundingClientRect(); openItemPopover(item, b.left - 12, b.top - 12); }
   });
   pop.addEventListener('click', e => {
     const act = e.target.dataset.act; if (!act) return;
@@ -256,7 +261,7 @@ function applyItemEdit(item, field, value) {
   if (field === 'note') item.note = value.trim();
   else if (field === 'styleOverride') item.styleOverride = value || null;
   else if (field === 'hinge') item.hinge = value || null;
-  else if (field === 'variant') item.variant = value || null;
+  else if (field === 'variant' && !isWoodHood(item)) item.variant = value || null;
   else if (field === 'sinks') item.sinks = value === '2' ? 2 : 1;                       // 7.4 double vanity
   else if (field === 'appDepth') item.depth = parseFloat(value) || null;                  // 7.4 shower depth
   else if (field === 'trash') item.trash = ['single', 'double'].includes(value) ? value : null;   // 7.2
@@ -270,6 +275,11 @@ function applyItemEdit(item, field, value) {
     else if (field === 'customElevBottom') item.customElevBottom = Math.max(0, parseInches(value) || 0);
     else item.shelfFinish = SHELF_FINISHES[value] ? value : 'wood';
   }
+  else if (field === 'variant' && isWoodHood(item)) {   // a new hood style: its own height, depth and height off the floor
+    const st = WOOD_HOOD_STYLES[value]; if (!st) return;
+    item.variant = value; item.height = st.heights[0]; item.depth = st.depth; item.customElevBottom = null;
+  }
+  else if (field === 'customElevBottom' && isWoodHood(item)) item.customElevBottom = Math.max(30, Math.min(110, parseInches(value) || woodHoodStyle(item).bottom));
   else if (field === 'height' && APPLIANCES[item.type]) {
     item.height = parseFloat(value);
     if (APPLIANCES[item.type].elevBottomFor) item.customElevBottom = null;   // single ↔ double oven: its own height from the floor

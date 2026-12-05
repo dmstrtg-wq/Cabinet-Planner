@@ -728,3 +728,12 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - [ ] A riser between list heights is priced as the next height up (3" → your 4" price). No height that tall on the list → no price until you type one.
 - [ ] **PDF quote and customer link** list them under Trim & Materials with feet and price per foot; the total matches the Quote window.
 - [ ] **Order list:** a "Crown & risers" section orders 8 ft pieces (CM8, RISER3, or your supplier's codes).
+
+### Wood range hoods (built 2026-12-05, push only, no SQL; redeploy runs the new price-import function)
+- [ ] Appliances → "Wood Range Hood". The Style pick-list offers Between cabinets / Curved, with chimney / Canopy, with chimney.
+- [ ] Between cabinets: sits between two uppers like a cabinet (default 24" high, 60" off the floor, 18" deep); Height pick-list 24/30/36/42.
+- [ ] Curved and Canopy: the chimney runs to the ceiling in 3D and on the elevation; no "taller than the room" warning.
+- [ ] They draw in the door style (white on the PDF elevation) with outlines in 3D.
+- [ ] "Bottom from floor" in the popover moves it up or down.
+- [ ] Price: a typed price wins; otherwise the price list (types Wood Hood – Between Cabinets / Curved / Canopy in Price List). No markup added (same as crown). Shows on the Quote, PDF and share link with the style name.
+- [ ] Order list: "Wood range hoods" section, SKUs WH3624 / WHC36 / WHK36 (or your supplier SKUs). The blower insert is ordered separately.

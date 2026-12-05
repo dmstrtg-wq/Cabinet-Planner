@@ -68,7 +68,7 @@ function snapCandidates(r, item) {
         cands.push((i.offset || 0) + (i.width - w) / 2, i.offset || 0);
     });
   // A hood lines up over the range / cooktop below it (and they line up under a hood)
-  const pairs = { hood: ['range', 'cooktop'], range: ['hood'], cooktop: ['hood'] }[item.type];
+  const pairs = { hood: ['range', 'cooktop'], woodHood: ['range', 'cooktop'], range: ['hood', 'woodHood'], cooktop: ['hood', 'woodHood'] }[item.type];
   if (pairs) wallItems(r, item.wall).filter(i => i.id !== item.id && pairs.includes(i.type))
     .forEach(i => cands.push((i.offset || 0) + (i.width - w) / 2));
   // Neighbouring runs, projected onto this wall

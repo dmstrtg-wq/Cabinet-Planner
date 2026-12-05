@@ -71,9 +71,12 @@ const TYPES = {
   filler6:      'Filler strip 6 inches wide (BF6, WF6x42, F6). Width 6.',
   crownMolding: 'Crown molding / crown moulding (CM, CM8, CRN96, "crown molding 8 ft"). w is the piece LENGTH in inches: 96 for an 8 ft piece, 12 if priced per foot. No h.',
   riser:        'Crown riser / riser board / riser molding that goes under the crown (RS3, R396, "3 inch riser 8 ft"). w is the piece LENGTH in inches: 96 for an 8 ft piece, 12 if priced per foot. h is the riser height in inches (2, 3, 4, 6, 8 or 12).',
+  woodHoodWall:    'Wood range hood that fits between two wall cabinets, in the door style (WH3024, RH3630, "wood hood 36 x 30"). Width AND height. Not a metal or stainless hood, not a hood insert or blower (those are skip).',
+  woodHoodChimney: 'Wood range hood with a curved front and a chimney, in the door style (WHC36, EWH36, "curved chimney hood 36"). Width only. Not a metal hood or insert.',
+  woodHoodCanopy:  'Wood canopy range hood with a straight tapered front and a chimney (WHK36, CH36, "canopy hood 36"). Width only. Not a metal hood or insert.',
   skip:         'Anything else: other moulding and trim (scribe, toe kick, light rail, shoe), hardware, accessories, roll-outs, inserts, glass, appliance and island back panels, skins, shelves, valances, modifications, freight, or a line you cannot read with confidence.',
 };
-const HEIGHT_TYPES = ['riser', 'wall', 'tall', 'ovenTall', 'linenTall', 'mediaBase', 'openTall', 'locker', 'diagWall', 'wallPanel'];
+const HEIGHT_TYPES = ['riser', 'woodHoodWall', 'wall', 'tall', 'ovenTall', 'linenTall', 'mediaBase', 'openTall', 'locker', 'diagWall', 'wallPanel'];
 
 const clip = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const json = (statusCode, obj) => ({ statusCode, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });

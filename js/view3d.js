@@ -468,7 +468,7 @@ function drawApplianceFace(ctx, app, acat, x, y, aW, aH, scale, opts = {}) {
   };
   const isHood = app.type === 'hood';
   const FIXTURE_FACE = ['toilet', 'tub', 'shower', 'mirror', 'medicineCabinet', 'sconce', 'tv'];   // drawn below, shape by shape
-  if (!isHood && app.type !== 'floatingShelf' && !FIXTURE_FACE.includes(app.type)) rect(body, x, y, aW, aH, LINE);   // (shelves: only the boards, wall between)
+  if (!isHood && !isWoodHood(app) && app.type !== 'floatingShelf' && !FIXTURE_FACE.includes(app.type)) rect(body, x, y, aW, aH, LINE);   // (shelves: only the boards, wall between)
 
   if (app.type === 'refrigerator') {
     const v = applianceVariant(app), kick = 3 * s;
@@ -539,6 +539,37 @@ function drawApplianceFace(ctx, app, acat, x, y, aW, aH, scale, opts = {}) {
       rect(body, x, botY - band, aW, band, LINE);
       rect(PDF ? '#999' : '#CFD6DC', cx - aW * 0.2, botY - band + 0.8 * s, aW * 0.4, 0.8 * s);
     }
+  } else if (isWoodHood(app)) {                       // wood hood, front view, in the door style
+    const st = woodHoodStyle(app), v = applianceVariant(app);
+    const WOOD = PDF ? '#FFFFFF' : (getStyles().find(sv => sv.code === opts.styleCode) || {}).swatch || '#F2F1EE';
+    const ceilY = opts.ceilY != null ? opts.ceilY : -Infinity, clipY = yy => Math.max(yy, ceilY);
+    const band = st.band * s, bandTop = botY - band, cx = x + aW / 2, topY = clipY(y);
+    const poly = pts => { ctx.beginPath(); pts.forEach(([px, py], i) => i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)); ctx.closePath(); ctx.fillStyle = WOOD; ctx.fill(); ctx.strokeStyle = LINE; ctx.lineWidth = 1 * k; ctx.stroke(); };
+    if (v === 'wall') {
+      const P = 2 * s;
+      rect(WOOD, x + P, topY, aW - 2 * P, bandTop - topY, LINE);                                    // sloped front
+      ctx.strokeStyle = LINE; ctx.lineWidth = 1 * k;                                              // the two straps
+      [-1, 1].forEach(sd => { ctx.beginPath(); ctx.moveTo(cx + sd * aW * 0.1, topY + 3 * s); ctx.lineTo(cx + sd * aW * 0.26, bandTop); ctx.stroke(); });
+      rect(WOOD, x, topY, P, bandTop - topY, LINE); rect(WOOD, x + aW - P, topY, P, bandTop - topY, LINE);   // posts
+      rect(WOOD, x + P, topY, aW - 2 * P, 3 * s, LINE);                                            // top rail
+    } else {
+      const [fw] = st.flue, F = fw * s;
+      if (opts.ceilY != null) rect(WOOD, cx - F / 2, opts.ceilY, F, Math.max(0, topY - opts.ceilY), LINE);   // chimney up to the ceiling
+      if (v === 'chimney') {
+        const hoodTop = clipY(botY - st.hood * s), N = 16, H = bandTop - (botY - st.hood * s), pts = [];
+        rect(WOOD, cx - F / 2, topY, F, Math.max(0, hoodTop - topY), LINE);                          // the chimney
+        for (let i = 0; i <= N; i++) { const t = i / N, hw = (fw / 2 + (app.width / 2 - fw / 2) * Math.pow(1 - t, 2.2)) * s; pts.push([cx - hw, clipY(bandTop - H * t)]); }
+        poly([...pts, ...pts.slice().reverse().map(([px, py]) => [2 * cx - px, py])]);
+      } else {
+        const hoodTop = clipY(botY - st.hood * s);
+        poly([[x, bandTop], [cx - F / 2, hoodTop], [cx + F / 2, hoodTop], [x + aW, bandTop]]);
+        rect(WOOD, cx - F / 2, topY, F, hoodTop - topY, LINE);
+        rect(WOOD, cx - F / 2 - 0.75 * s, hoodTop - 1.5 * s, F + 1.5 * s, 1.5 * s, LINE);           // molding under the chimney
+      }
+    }
+    rect(WOOD, x, bandTop, aW, band, LINE);                                                        // box / band
+    rect(null, x + 1.5 * s, bandTop + 1.5 * s, aW - 3 * s, band - 3 * s, LINE);                    // its panel
+    rect(WOOD, x - 0.5 * s, bandTop - 0.75 * s, aW + 1 * s, 0.75 * s, LINE);                       // molding
   } else if (app.type === 'beverageCooler') {
     rect(DARK, x, botY - TOE_KICK_H * s, aW, TOE_KICK_H * s);
     if (finish === 'panel') {

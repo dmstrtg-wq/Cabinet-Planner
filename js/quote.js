@@ -240,7 +240,7 @@ function quoteSignature(p, total) {
   const items = p.rooms.map(r => [
     r.name,
     r.cabinets.map(c => [c.type, c.width, c.height, c.depth, c.styleOverride || '', !!c.glassDoors, c.note || ''].concat(c.wallOffset ? [c.wallOffset] : [])),   // (offset only when set, so older fingerprints don't change)
-    (r.appliances || []).map(a => [a.type, a.width, a.price ?? null, a.note || '']),
+    (r.appliances || []).map(a => isWoodHood(a) ? [a.type, a.width, a.price ?? null, a.note || '', a.variant || 'wall', a.height || 0, appliancePrice(a)] : [a.type, a.width, a.price ?? null, a.note || '']),   // (wood hood: style, height, list price too)
   ]);
   const parts = [p.style, items, p.jobCosts || [], p.trimItems || [], Math.round(total * 100)];
   // Crown and riser lines — only when there are any, so older fingerprints don't change

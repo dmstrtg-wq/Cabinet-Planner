@@ -542,7 +542,7 @@ const CATALOG = {
 // (diagWall joined 2026-10-05 — suppliers price 30/36/42-high diagonal walls differently; a
 // width-only price saved before then still applies as a fallback.)
 // (wallPanel joined 2026-10-20. The fridge panel stays one price per panel, as saved before.)
-const PRICE_BY_HEIGHT = ['wall', 'tall', 'ovenTall', 'linenTall', 'mediaBase', 'openTall', 'locker', 'diagWall', 'wallPanel'];
+const PRICE_BY_HEIGHT = ['woodHoodWall', 'wall', 'tall', 'ovenTall', 'linenTall', 'mediaBase', 'openTall', 'locker', 'diagWall', 'wallPanel'];
 // End panels: a 3/4" board standing at the end of a run, no doors
 function isEndPanel(type) { return !!(CATALOG[type] && CATALOG[type].panel); }
 // Returns company-specific styles if set, otherwise generic defaults
@@ -654,6 +654,10 @@ const APPLIANCES = {
   microwave:       { label:'OTR Microwave',             widths:[30,36],       height:16,             depth:17, color:'#4B5563', abbr:'MWV', wallMount:true,  elevBottom:54, elevBottomOptions:[48,54,60,66,72] },
   cooktop:         { label:'Cooktop',                   widths:[30,36],       height:4,              depth:21, color:'#1F2937', abbr:'CTP', wallMount:false, elevBottom:32 },
   hood:            { label:'Range Hood',                widths:[30,36,42],    height:18,             depth:20, color:'#9CA3AF', abbr:'RH',  wallMount:true,  elevBottom:60 },
+  // Wood range hood (2026-12-05): built by the cabinet maker in the door style, priced from the price
+  // list like a cabinet. Three styles (WOOD_HOOD_STYLES); the style sets its height, depth and height off the floor.
+  woodHood:        { label:'Wood Range Hood',           widths:[30,36,42,48], height:24,             depth:18, color:'#B45309', abbr:'WH',  wallMount:true,  elevBottom:60,
+                     elevBottomFor: a => (WOOD_HOOD_STYLES[a.variant] || WOOD_HOOD_STYLES.wall).bottom, depths:[12,15,18,21,24] },
   beverageCooler:  { label:'Beverage Cooler (UC)',      widths:[18,24,30,36], height:34.5,           depth:24, color:'#60A5FA', abbr:'BEV', wallMount:false, elevBottom:0  },
   // Floating shelves (7.3): any length, depth, thickness, a stack of several, any room — custom work, priced on the quote
   floatingShelf:   { label:'Floating Shelf',            widths:[24,30,36,42,48,60,72], height:2.5,     depth:12, color:'#D97706', abbr:'FSH', wallMount:true,  elevBottom:60, elevBottomOptions:[36,42,48,54,60,66,72,78,84],
@@ -718,7 +722,29 @@ const FINISHED_APPLIANCES = ['refrigerator', 'range', 'dishwasher', 'microwave',
 const APPLIANCE_VARIANTS = {
   refrigerator: { french: 'French door', sxs: 'Side-by-side', top: 'Top freezer' },
   hood:         { auto: 'Auto (under a cabinet → insert)', chimney: 'Chimney', under: 'Under-cabinet' },
+  woodHood:     { wall: 'Between cabinets', chimney: 'Curved, with chimney', canopy: 'Canopy, with chimney' },
 };
+// The three wood hood styles. Sizes from the trade drawings: between cabinets 24" high (taller to
+// match taller uppers); curved chimney 46" high, 8" band, chimney 17" x 9 1/2"; canopy 22" hood
+// (8" band) under an 18" chimney 30" high. Chimneys run up to the ceiling (cut down if it's lower).
+// Depths are starting points and can be changed per hood.
+const WOOD_HOOD_STYLES = {
+  wall:    { label: 'Between cabinets',     heights: [24, 30, 36, 42], depth: 18, bottom: 60, priceType: 'woodHoodWall',    code: 'WH',  band: 8 },
+  chimney: { label: 'Curved, with chimney', heights: [46],             depth: 20, bottom: 66, priceType: 'woodHoodChimney', code: 'WHC', band: 8, hood: 24, flue: [17, 9.5] },
+  canopy:  { label: 'Canopy, with chimney', heights: [52],             depth: 21, bottom: 66, priceType: 'woodHoodCanopy',  code: 'WHK', band: 8, hood: 22, flue: [18, 10] },
+};
+const isWoodHood = a => !!a && a.type === 'woodHood';
+function woodHoodStyle(a) { return WOOD_HOOD_STYLES[a && a.variant] || WOOD_HOOD_STYLES.wall; }
+// As a cabinet for pricing and item codes: its price-list type, width, and (between cabinets) height
+function woodHoodAsCab(a) { const st = woodHoodStyle(a); return { type: st.priceType, width: a.width, height: a.height || st.heights[0], styleOverride: null }; }
+// From the price list in the project's finish, like a cabinet (MSRP finishes get their MSRP %; the
+// markup isn't added, same as crown). null when the list doesn't price it.
+function woodHoodPrice(a) { return cabinetPrice(woodHoodAsCab(a), { noMarkup: true }); }
+// What an appliance adds to the quote: a typed price, or for a wood hood its price-list price
+function appliancePrice(a) {
+  if (a.price != null && a.price > 0) return a.price;
+  return isWoodHood(a) ? woodHoodPrice(a) : null;
+}
 
 const OPENING_LABELS = { door:'Door', window:'Window', 'sink-loc':'Sink', arch:'Opening' };
 

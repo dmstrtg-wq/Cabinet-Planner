@@ -239,7 +239,7 @@ function computeDesignIssues(r) {
     if (clear >= 0 && clear < R.upperAboveCounter)
       add('warning', 'upper:' + u.id, `${itemLabel(u)} is only ${_dcIn(clear)} above the counter`, `Guideline: ${R.upperAboveCounter}" between the countertop and the bottom of the uppers.`, [u]);
   });
-  items.filter(i => i.type === 'hood').forEach(h => {
+  items.filter(i => i.type === 'hood' || i.type === 'woodHood').forEach(h => {
     const hb = itemVerticalRange(h)[0], a = h.offset || 0, b = a + h.width;
     const cook = items.find(i => (i.type === 'range' || i.type === 'cooktop') && i.wall === h.wall && (i.offset || 0) < b - 1 && (i.offset || 0) + i.width > a + 1);
     if (!cook) return;

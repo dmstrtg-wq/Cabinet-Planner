@@ -266,6 +266,43 @@ function buildAppliance3D(r, app, kit, frontKit, p) {
       }
       break;
     }
+    case 'woodHood': {                                  // wood range hood in the door style (3 styles, see WOOD_HOOD_STYLES)
+      const st = woodHoodStyle(app), v = applianceVariant(app), m = frontKit.paint(style, -4), trim = frontKit.paint(style, 4);
+      const ceiling = r.ceilingHeight || 96, band = st.band, mold = 0.75, bandTop = b + band;
+      body(m, L, R, b, bandTop, 0, D);                                                   // the box / band at the bottom
+      _abox(g, kit, trim, L - mold / 2, R + mold / 2, bandTop - 1, bandTop, 0, D + mold / 2);   // molding along its top
+      if (v === 'wall') {
+        // Between cabinets: side posts and a top rail as deep as the uppers, a sloped front down to the box
+        const P = 2, back = Math.min(12, D), T = Math.min(top, ceiling);
+        _abox(g, kit, m, L, L + P, bandTop, T, 0, back); _abox(g, kit, m, R - P, R, bandTop, T, 0, back);
+        _abox(g, kit, m, L + P, R - P, T - 3, T, 0, back);
+        if (T - 3 > bandTop) _aprism(g, m, { x0: L + P, x1: R - P, z0: 0, z1: D - 1, y: bandTop }, { x0: L + P, x1: R - P, z0: 0, z1: Math.max(2, back - 4), y: T - 3 });
+      } else {
+        const [fw, fd] = st.flue;
+        _abox(g, kit, trim, L - mold, R + mold, b, b + 1, 0, D + mold);                 // molding along the bottom
+        if (v === 'chimney') {
+          // Curved: flares out at the bottom, rising into the chimney (stacked slices)
+          const N = 12, hoodTop = Math.min(b + st.hood, ceiling), H = b + st.hood - bandTop;
+          let prev = { x0: L, x1: R, z0: 0, z1: D, y: bandTop };
+          for (let i = 1; i <= N && prev.y < ceiling - 0.01; i++) {
+            const t = i / N, k = Math.pow(1 - t, 2.2), y = Math.min(bandTop + H * t, ceiling);
+            const cur = { x0: -(fw / 2 + (w / 2 - fw / 2) * k), x1: fw / 2 + (w / 2 - fw / 2) * k, z0: 0, z1: fd + (D - fd) * k, y };
+            const sl = _aprism(g, m, prev, cur); if (i > 1 && i < N) sl.userData.noOutline = true; prev = cur;   // (outline only the ends of the curve)
+          }
+          if (top > hoodTop) _abox(g, kit, m, -fw / 2, fw / 2, hoodTop, Math.min(top, ceiling), 0, fd);   // the chimney
+        } else {
+          // Canopy: a straight taper up to the chimney, with a molding where they meet
+          const hoodTop = Math.min(b + st.hood, ceiling);
+          _aprism(g, m, { x0: L, x1: R, z0: 0, z1: D, y: bandTop }, { x0: -fw / 2, x1: fw / 2, z0: 0, z1: fd, y: hoodTop });
+          _abox(g, kit, trim, -fw / 2 - mold, fw / 2 + mold, hoodTop, Math.min(hoodTop + 1.5, ceiling), 0, fd + mold);
+          _abox(g, kit, m, -fw / 2, fw / 2, hoodTop, Math.min(top, ceiling), 0, fd);
+        }
+        if (top < ceiling) _abox(g, kit, m, -fw / 2, fw / 2, top, ceiling, 0, fd);        // chimney extension up to the ceiling
+      }
+      if (typeof outlineMesh3D === 'function') g.children.slice().forEach(c => { if (c.isMesh && !c.userData.noOutline) outlineMesh3D(c, frontKit); });   // edges, like the cabinets
+      _abox(g, kit, kit.grille, L + 2, R - 2, b - 0.05, b + 0.05, 2, D - 3, false);        // insert filters underneath
+      break;
+    }
     case 'beverageCooler': {
       const F = D - 0.75;
       _abox(g, kit, kit.grille, L + 0.3, R - 0.3, 0, TOE_KICK_H, 0, D - 1.5);

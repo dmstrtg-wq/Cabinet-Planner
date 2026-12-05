@@ -824,7 +824,8 @@ function roomFitProblems(r) {
     const len = wallLength(r, item.wall);
     const end = (item.offset || 0) + item.width;
     if (end > len + 0.01) { out.push({ item, reason: `ends at ${end}" but the wall is ${len}"` }); return; }
-    const top = itemVerticalRange(item)[1];
+    const [bot, fullTop] = itemVerticalRange(item);
+    const top = isWoodHood(item) && woodHoodStyle(item).flue ? bot + woodHoodStyle(item).hood : fullTop;   // a hood's chimney is cut to the ceiling
     if (top > ceiling + 0.01) out.push({ item, reason: `top is ${top}" but the ceiling is ${ceiling}"` });
   });
   return out;

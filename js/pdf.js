@@ -397,7 +397,8 @@ async function buildExportPackage(btn, sizeKey, inc) {
       if (ac.fixture && !(a.price > 0)) return;     // bath fixtures only when priced (7.4)
       if (ac.decor) return;                         // countertop appliances: looks only (7.5)
       const shelfInfo = a.type === 'floatingShelf' ? ((n => (n > 1 ? ` x${n}` : '') + `, ${fmtFrac(itemDepth(a))} deep`)(shelfStack(a).n)) : '';
-      appRows.push([String(a.itemNum || ''), (ac.label || a.type) + shelfInfo, fmtFrac(a.width), wallName(a.wall), a.note || '—', priceCell(a.price > 0 ? a.price : null)]);
+      const hoodInfo = isWoodHood(a) ? `, ${woodHoodStyle(a).label.toLowerCase()}` : '';
+      appRows.push([String(a.itemNum || ''), (ac.label || a.type) + shelfInfo + hoodInfo, fmtFrac(a.width), wallName(a.wall), a.note || '—', priceCell(appliancePrice(a))]);
     }));
     qTable('APPLIANCES', ['#','Appliance','Width','Wall','Notes','Price'], appRows, {0:{cellWidth:8,halign:'center',textColor:[100,116,139]}});
     if (hardwareQuoteLines(p).length) { if (y > PH - 30) y = newPage('Quote'); y = addHardwareToPdf(doc, p, MAR, y); }
