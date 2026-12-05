@@ -692,3 +692,9 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - [ ] After push: drag a window over a sink in plan and elevation; undo it.
 - **Added the same day (Dan: "add up and down movement along with double click… free movement"):** in the elevation a window drags in any direction (up/down changes its height off the floor, 1/2" steps, never through the floor or ceiling); doors stay on the floor. Hold Option/Alt while dragging to turn snapping off. Double-click any door, window or opening (plan or elevation) for an edit box: width, height, off the floor (windows), from left, Trim, Remove. Cabinets in front still win the click (a window behind uppers is grabbed in the plan, or from its uncovered part).
 - [ ] After push: in the elevation drag a window up and down; double-click it, change width and trim.
+
+### Corner Base drawn square in the floor plan (2026-12-05, Dan: "should be right angles, not this diagonal") — push only
+- The floor plan drew a blind corner base with an old cut-corner shape, keyed to the wall names north/south/east/west. On drawn, reshaped or picture rooms (walls w1, w2…) it fell through to the east-wall shape, so it came out wonky.
+- Now: a plain rectangle (width along the wall × 24" deep), with the blind end (the part nearest the room corner, width − door) hatched, the same rule the 3D and elevation fronts use. The size label sits over the door end. Works on any wall.
+- Claude checked locally on a picture room (w2, w4) and a standard room (north): square boxes, hatching at the corner end.
+- [ ] After push: drag a Corner Base onto a wall in a drawn room and in a regular room.

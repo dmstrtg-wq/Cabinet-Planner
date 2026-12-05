@@ -364,21 +364,24 @@ function renderCanvas() {
     if (_fitIds.has(cab.id)) _flagRects.push({x, y, w, h});
 
     if (isCorner) {
-      ctx.globalAlpha = 0.88; ctx.fillStyle = cat.color;
-      ctx.beginPath();
-      if (wall==='north') { ctx.moveTo(x,y); ctx.lineTo(x+cW,y); ctx.lineTo(x+cW,y+cD*0.35); ctx.lineTo(x+cW*0.35,y+cD); ctx.lineTo(x,y+cD); }
-      else if (wall==='south') { ctx.moveTo(x,y+cD); ctx.lineTo(x+cW,y+cD); ctx.lineTo(x+cW,y+cD*0.65); ctx.lineTo(x+cW*0.35,y); ctx.lineTo(x,y); }
-      else if (wall==='west')  { ctx.moveTo(x,y); ctx.lineTo(x+cD,y); ctx.lineTo(x+cD,y+cW*0.35); ctx.lineTo(x+cD*0.35,y+cW); ctx.lineTo(x,y+cW); }
-      else { ctx.moveTo(x+cD,y); ctx.lineTo(x,y); ctx.lineTo(x,y+cW*0.35); ctx.lineTo(x+cD*0.65,y+cW); ctx.lineTo(x+cD,y+cW); }
-      ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+      // Blind corner base: a plain box, square corners (it is a normal cabinet; only its door is
+      // off to one side). The blind end, nearest the room corner, is shaded: that part hides
+      // behind the run on the other wall. Same rule as the 3D front (fronts3d.js).
+      const f = wallFrame(r, wall), len = wallLength(r, wall), off = cab.offset || 0;
+      const doorW = Math.min(cab.width, Math.max(12, cab.width - 21)), blindAtStart = off < len / 2;
+      const [b0, b1] = blindAtStart ? [off, off + cab.width - doorW] : [off + doorW, off + cab.width];
+      const box = frameQuad(f, off, off + cab.width, 0, cab.depth), blind = frameQuad(f, b0, b1, 0, cab.depth);
+      ctx.save();
+      _quadPath(box); ctx.globalAlpha = 0.88; ctx.fillStyle = cat.color; ctx.fill(); ctx.globalAlpha = 1;
       ctx.strokeStyle = isActive ? cat.color : 'rgba(0,0,0,0.2)'; ctx.lineWidth = isActive ? 2.5 : 1.5; ctx.stroke();
-      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1; ctx.setLineDash([3,2]);
-      ctx.beginPath();
-      if (wall==='north') { ctx.moveTo(x+cW,y+cD*0.35); ctx.lineTo(x+cW*0.35,y+cD); }
-      else if (wall==='south') { ctx.moveTo(x+cW,y+cD*0.65); ctx.lineTo(x+cW*0.35,y); }
-      else if (wall==='west')  { ctx.moveTo(x+cD,y+cW*0.35); ctx.lineTo(x+cD*0.35,y+cW); }
-      else { ctx.moveTo(x,y+cW*0.35); ctx.lineTo(x+cD*0.65,y+cW); }
-      ctx.stroke(); ctx.setLineDash([]);
+      _quadPath(blind); ctx.clip();                                      // diagonal hatching on the blind part
+      ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 1;
+      const bx = blind.map(q => RX + q[0]*scale), by = blind.map(q => RY + q[1]*scale);
+      const x0 = Math.min(...bx), x1 = Math.max(...bx), y0 = Math.min(...by), y1 = Math.max(...by);
+      ctx.beginPath(); for (let k = x0 - (y1 - y0); k < x1; k += 6) { ctx.moveTo(k, y1); ctx.lineTo(k + (y1 - y0), y0); } ctx.stroke();
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1; ctx.beginPath();   // front edge, like other bases
+      ctx.moveTo(RX + box[2][0]*scale, RY + box[2][1]*scale); ctx.lineTo(RX + box[3][0]*scale, RY + box[3][1]*scale); ctx.stroke();
     } else if (isLazySusan) {
       // L-shaped footprint: 33" along placed wall × 24" deep + 33" return on adjacent wall × 24" deep
       ctx.globalAlpha = 0.88; ctx.fillStyle = cat.color;
@@ -469,10 +472,10 @@ function renderCanvas() {
     const fs = Math.max(8, Math.min(scale*2.0, 11));
     ctx.font = `bold ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (isCorner) {
-      if      (wall==='north') ctx.fillText(fmtFrac(cab.width), x+cW*0.25, y+cD*0.35);
-      else if (wall==='south') ctx.fillText(fmtFrac(cab.width), x+cW*0.25, y+cD*0.65);
-      else if (wall==='west')  ctx.fillText(fmtFrac(cab.width), x+cD*0.35, y+cW*0.25);
-      else                     ctx.fillText(fmtFrac(cab.width), x+cD*0.65, y+cW*0.25);
+      // in the middle of the door end (the part that isn't blind)
+      const f = wallFrame(r, wall), len = wallLength(r, wall), off = cab.offset || 0;
+      const doorW = Math.min(cab.width, Math.max(12, cab.width - 21)), t = off < len / 2 ? off + cab.width - doorW / 2 : off + doorW / 2;
+      ctx.fillText(fmtFrac(cab.width), RX + (f.start[0] + f.dir[0]*t + f.inward[0]*cab.depth/2)*scale, RY + (f.start[1] + f.dir[1]*t + f.inward[1]*cab.depth/2)*scale);
     } else if (isLazySusan) {
       // Label in the middle of the L's long wing
       if (wall==='east') ctx.fillText(`LS${fmtFrac(cab.width)}`, x+cD - cW*0.65, y+cW*0.55);
