@@ -745,9 +745,9 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - [ ] Landing page: the elevation picture shows the new trim.
 
 ### Spinning 3D hero on the landing page (built 2026-12-05, push only)
-- [ ] Home page: the kitchen in the hero screenshot turns as you scroll down (about 105 degrees), and back as you scroll up.
+- [ ] Home page: the kitchen in the hero screenshot (natural wood, granite, hardwood floor) glides as you scroll down (about 105 degrees), and back as you scroll up. No stepping or walls popping.
 - [ ] Drag it left/right on a computer; swipe sideways on a phone (scrolling up/down still scrolls the page).
 - [ ] The "Drag to turn it. / Try it in 3D →" pill shows; the button opens the demo.
-- [ ] Phone loads the smaller frames (images/landing/turn/m00–m35, ~450 KB); desktop the larger (d00–d35, ~1 MB), after the page has loaded.
+- [ ] Phone loads the smaller frames (images/landing/turn/m00–m71, ~950 KB); desktop the larger (d00–d71, ~2.2 MB), after the page has loaded.
 - [ ] With "Reduce motion" on, it doesn't turn on scroll (drag still works).
 - [ ] Planner: island cabinets flush with the island end no longer flicker/speckle in 3D.
