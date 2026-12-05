@@ -108,7 +108,7 @@ function shareSnapshot(p, showPrices) {
       })).filter(r => r.cabinets.length || r.appliances.length);
       quote.hardware = hardwareQuoteLines(p).map(l => ({ label: l.label, qty: l.qty, total: l.total }));
       quote.jobCosts = quoteJobCosts(p).map(x => ({ label: x.label || 'Additional cost', amount: parseFloat(x.amount) || 0 }));
-      quote.trim = quoteTrimItems(p).map(t => ({ label: t.label || 'Trim', qty: parseFloat(t.qty) || 0, total: (parseFloat(t.qty) || 0) * (parseFloat(t.unitPrice) || 0) }));
+      quote.trim = crownRiserLines(p).map(l => ({ label: l.label, qty: l.feet, total: l.total || 0 })).concat(quoteTrimItems(p).map(t => ({ label: t.label || 'Trim', qty: parseFloat(t.qty) || 0, total: (parseFloat(t.qty) || 0) * (parseFloat(t.unitPrice) || 0) })));
       quote.sub = { cabinets: T.cab, appliances: T.app, hardware: T.hw, jobCosts: T.jc, trim: T.trim };
       quote.terms = cp.terms_and_conditions || '';
     }

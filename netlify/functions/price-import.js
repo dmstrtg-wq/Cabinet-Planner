@@ -69,9 +69,11 @@ const TYPES = {
   wallPanel:    'Wall end panel, plain or decorative, width AND height (WEP, DWEP; WEP1230 = 12 deep, 30 high; WEP42 = 42 high). Width is the panel thickness 0.75, h is the height.',
   filler3:      'Filler strip 3 inches wide (BF3, WF3x30, F3, "3 inch filler"). Width 3.',
   filler6:      'Filler strip 6 inches wide (BF6, WF6x42, F6). Width 6.',
-  skip:         'Anything else: moulding, trim, crown, toe kick, light rail, hardware, accessories, roll-outs, inserts, glass, appliance and island back panels, skins, shelves, valances, modifications, freight, or a line you cannot read with confidence.',
+  crownMolding: 'Crown molding / crown moulding (CM, CM8, CRN96, "crown molding 8 ft"). w is the piece LENGTH in inches: 96 for an 8 ft piece, 12 if priced per foot. No h.',
+  riser:        'Crown riser / riser board / riser molding that goes under the crown (RS3, R396, "3 inch riser 8 ft"). w is the piece LENGTH in inches: 96 for an 8 ft piece, 12 if priced per foot. h is the riser height in inches (2, 3, 4, 6, 8 or 12).',
+  skip:         'Anything else: other moulding and trim (scribe, toe kick, light rail, shoe), hardware, accessories, roll-outs, inserts, glass, appliance and island back panels, skins, shelves, valances, modifications, freight, or a line you cannot read with confidence.',
 };
-const HEIGHT_TYPES = ['wall', 'tall', 'ovenTall', 'linenTall', 'mediaBase', 'openTall', 'locker', 'diagWall', 'wallPanel'];
+const HEIGHT_TYPES = ['riser', 'wall', 'tall', 'ovenTall', 'linenTall', 'mediaBase', 'openTall', 'locker', 'diagWall', 'wallPanel'];
 
 const clip = (v, n) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
 const json = (statusCode, obj) => ({ statusCode, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });

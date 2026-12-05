@@ -404,8 +404,10 @@ async function buildExportPackage(btn, sizeKey, inc) {
     qTable('ADDITIONAL JOB COSTS', ['Description','Amount'],
       quoteJobCosts(p).map(jc => [jc.label || 'Additional Cost', {content:'$'+(parseFloat(jc.amount)||0).toFixed(2),styles:{halign:'right'}}]), {1:{cellWidth:35}});
     qTable('TRIM & MATERIALS', ['Item','Qty','Unit Price','Total'],
+      crownRiserLines(p).map(l => [l.label, `${l.feet} ft`, l.each != null ? '$'+l.each.toFixed(2)+'/ft' : 'N/A',
+        {content: l.total != null ? '$'+l.total.toFixed(2) : 'N/A', styles:{halign:'right'}}]).concat(
       quoteTrimItems(p).map(t => [t.label || 'Trim Item', t.qty || 1, '$'+(parseFloat(t.unitPrice)||0).toFixed(2),
-        {content:'$'+((parseFloat(t.qty)||0)*(parseFloat(t.unitPrice)||0)).toFixed(2),styles:{halign:'right'}}]), {3:{cellWidth:35}});
+        {content:'$'+((parseFloat(t.qty)||0)*(parseFloat(t.unitPrice)||0)).toFixed(2),styles:{halign:'right'}}])), {3:{cellWidth:35}});
 
     // Totals — the same quoteTotals() the Quote window shows (markup is built into cabinet prices)
     const totLines = [['Cabinets', T.cab], ...(T.app > 0 ? [['Appliances', T.app]] : []), ...(T.hw > 0 ? [['Hardware & Accessories', T.hw]] : []),

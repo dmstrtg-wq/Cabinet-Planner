@@ -918,6 +918,11 @@ function piFillSize(it) {
   if (!it.t || it.t === 'skip') return;
   const fixed = { filler3: 3, filler6: 6, fridgePanel: 0.75, basePanel: 0.75 }[it.t];
   if (fixed) { it.w = fixed; it.h = null; return; }
+  if (it.t === 'crownMolding' || it.t === 'riser') {   // sold by the 8 ft piece unless the AI read a length
+    if (it.w == null) it.w = 96;
+    if (it.t === 'crownMolding') it.h = null;
+    return;
+  }
   const d = (it.sku.toUpperCase().replace(/^[^0-9]*/, '').match(/^\d+/) || [''])[0];
   if (it.t === 'wallPanel') {            // WEP1230 → 12 deep, 30 high; WEP42 → 42 high
     it.w = 0.75;

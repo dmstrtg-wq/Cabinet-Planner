@@ -391,7 +391,7 @@ function renderIsometric() {
     } else {
       _m = addBox(pos.x0, baseY, pos.z0, pos.w, h, pos.d, baseCol);
     }
-    if (_m) _m.userData.itemId = cab.id; // for selection highlight
+    if (_m) { _m.userData.itemId = cab.id; outlineMesh3D(_m, _frontKit); } // for selection highlight; outlined so each cabinet reads
     // Bumped out from the wall (7.1): filler casing on its open sides, in the cabinet's finish
     casingPieces(r, cab).forEach(pc => {
       const cr = casingRect(r, pc); if (!cr) return;

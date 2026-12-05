@@ -97,7 +97,8 @@ function quoteTotals(p) {
     (r.appliances || []).forEach(a => { if (a.price != null && a.price > 0 && !(APPLIANCES[a.type] || {}).decor) app += a.price; });
   });
   const jc = quoteJobCosts(p).reduce((s, x) => s + (parseFloat(x.amount) || 0), 0);
-  const trim = quoteTrimItems(p).reduce((s, t) => s + (parseFloat(t.qty) || 0) * (parseFloat(t.unitPrice) || 0), 0);
+  const trim = quoteTrimItems(p).reduce((s, t) => s + (parseFloat(t.qty) || 0) * (parseFloat(t.unitPrice) || 0), 0)
+             + (typeof crownRiserTotal === 'function' ? crownRiserTotal(p) : 0);   // crown + risers by the foot
   const hw = hardwareTotal(p);
   const beforeTax = cab + app + jc + trim + hw, tax = beforeTax * getTax();
   // cab includes the markup (cabinets only); cabBase/markup split it for the Quote window

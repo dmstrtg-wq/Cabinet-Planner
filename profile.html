@@ -2102,6 +2102,10 @@ const CABINET_TYPES = [
   // ripped from (≤3" → the 3" price, up to 6" → the 6" price, wider → several 6" pieces)
   { key:'filler3',     label:'Filler - 3 inch stock' },
   { key:'filler6',     label:'Filler - 6 inch stock' },
+  // Crown and risers go on the quote by the foot. "Width" is the piece length: 96 for an
+  // 8 ft piece, 12 for a price per foot. Risers are priced by height as well.
+  { key:'crownMolding', label:'Crown Molding' },
+  { key:'riser',       label:'Riser' },
 ];
 // Valid widths/heights per cabinet type — mirrors CATALOG in app.html. Only Wall and Tall
 // vary by height there; these are two separate static files with no shared module system,
@@ -2112,7 +2116,7 @@ const CABINET_WIDTHS = {
   baseFullDoor: [9,12,15,18,24,30],
   drawerBase:  [12,15,18,21,24,30,36],
   sink:        [24,27,30,33,36,42],
-  cornerBase:  [36,39,42],
+  cornerBase:  [36,39,42,45,48],
   lazysusan:   [33,36],
   vanity:      [24,30,36,48,60,72],
   tall:        [15,18,24,30],
@@ -2129,8 +2133,10 @@ const CABINET_WIDTHS = {
   wallPanel:   [0.75],
   filler3:     [3],
   filler6:     [6],
+  crownMolding: [96, 12],
+  riser:       [96, 12],
 };
-const CABINET_HEIGHTS = { wall: [12,15,18,24,30,36,42], diagWall: [30,36,42], tall: [84,90,96], ovenTall: [84,90,96], linenTall: [84,90,96], mediaBase: [24,30], openTall: [84,90,96], locker: [84,90,96], wallPanel: [12,15,18,24,30,36,42] }; // only types that vary by height (priced per width × height)
+const CABINET_HEIGHTS = { riser: [2,3,4,6,8,12], wall: [12,15,18,24,30,36,42], diagWall: [30,36,42], tall: [84,90,96], ovenTall: [84,90,96], linenTall: [84,90,96], mediaBase: [24,30], openTall: [84,90,96], locker: [84,90,96], wallPanel: [12,15,18,24,30,36,42] }; // only types that vary by height (priced per width × height)
 
 // Generic placeholder finishes — mirrors DEFAULT_STYLES in app.html. Used to build a
 // company's price sheet template when they haven't set up their own style list yet.
@@ -2162,11 +2168,12 @@ function downloadPriceSheetTemplate() {
   const rows = [header];
 
   CABINET_TYPES.forEach(t => {
-    const widths = CABINET_WIDTHS[t.key] || [];
+    const trim = t.key === 'crownMolding' || t.key === 'riser';
+    const widths = trim ? [96] : (CABINET_WIDTHS[t.key] || []);   // (crown/riser: one 8 ft piece row; 12 also works for a per-foot price)
     const heights = CABINET_HEIGHTS[t.key];
     widths.forEach(w => {
       (heights || ['—']).forEach(h => {
-        rows.push([t.label, w, h, ...styles.map(() => ''), '']);
+        rows.push([t.label, w, h, ...styles.map(() => ''), trim ? 'Width is the piece length: 96 for an 8 ft piece, or 12 for a price per foot.' : '']);
       });
     });
   });

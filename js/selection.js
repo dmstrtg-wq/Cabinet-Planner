@@ -122,6 +122,9 @@ function openItemPopover(item, clientX, clientY) {
     html += row('Height (in)', inch('height', item.height));
     html += row('Bottom from floor', inch('wallBottom', item.wallBottom ?? 0));
   } else if (isCab) {
+    const awr = anyWidthRange(item.type);
+    if (awr) html += row('Width (in)', inch('width', item.width).replace('value=', `title="Any width from ${awr[0]}&quot; to ${awr[1]}&quot;, e.g. 42 1/2" value=`));
+    else
     html += row('Width', `<select data-f="width" ${selStyle}>${CATALOG[item.type].widths.map(w => opt(w, w + '"', w === item.width)).join('')}</select>`);
     if (CATALOG[item.type].heights.length > 1)
       html += row('Height', `<select data-f="height" ${selStyle}>${CATALOG[item.type].heights.map(h => opt(h, h + '"', h === item.height)).join('')}</select>`);
@@ -271,7 +274,7 @@ function applyItemEdit(item, field, value) {
     item.height = parseFloat(value);
     if (APPLIANCES[item.type].elevBottomFor) item.customElevBottom = null;   // single ↔ double oven: its own height from the floor
   }
-  else if (field === 'width') item.width = filler ? cleanFillerDim(value, item.width) : parseFloat(value);
+  else if (field === 'width') item.width = filler ? cleanFillerDim(value, item.width) : anyWidthRange(item.type) ? cleanAnyWidth(item.type, value, item.width) : parseFloat(value);
   else if (field === 'height') item.height = filler ? cleanFillerDim(value, item.height) : parseFloat(value);
   else if (field === 'wallBottom') { item.wallBottom = Math.max(0, parseInches(value) || 0); item.depth = item.wallBottom >= 48 ? 12 : 24; }
   else if (field === 'type' && isFiller(value)) {

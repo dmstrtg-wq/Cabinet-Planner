@@ -132,7 +132,7 @@ const TRIM_PRESETS = [
 function renderTrimRows() {
   const p = activeProj(); if (!p) return;
   if (!p.trimItems) p.trimItems = [];
-  document.getElementById('trim-item-rows').innerHTML = p.trimItems.map((t,i) => `
+  document.getElementById('trim-item-rows').innerHTML = crownRiserRowsHtml(p) + p.trimItems.map((t,i) => `
     <div class="jc-row">
       <input class="jc-label" type="text" value="${escHtml(t.label)}" placeholder="Item description" list="trim-presets"
         onchange="updateTrimItem(${i},'label',this.value)">
@@ -143,6 +143,34 @@ function renderTrimRows() {
       <button class="jc-del" onclick="removeTrimRow(${i})">×</button>
     </div>`).join('') +
     `<datalist id="trim-presets">${TRIM_PRESETS.map(p=>`<option value="${p}">`).join('')}</datalist>`;
+}
+// Crown and risers, counted from the plan in linear feet (Countertop & Trim panel turns them on).
+// Feet and price per foot can be typed over; a blank price uses the price list.
+function crownRiserRowsHtml(p) {
+  const feet = crownRiserFootage(p); if (!feet.length) return '';
+  const saved = p.trimAuto || {};
+  return feet.map(f => {
+    const s = saved[f.key] || {}, auto = Math.ceil(f.inches / 12 - 1e-6);
+    const label = f.kind === 'crownMolding' ? 'Crown molding (ft)' : `Riser, ${fmtFrac(f.h)} high (ft)`;
+    const list = trimListPerFoot(p, f.kind, f.h);
+    const ph = list != null ? list.toFixed(2) : '$/ft';
+    const tip = list != null ? `From your price list: ${fmtMoney(list)} per foot. Type a price to use your own.` : 'Not on your price list. Type a price per foot, or add it in My Pricing.';
+    return `<div class="jc-row hw-row">
+      <label class="hw-on"><input type="checkbox" ${s.off ? '' : 'checked'} onchange="setCrownRiserLine('${f.key}','off',!this.checked)" aria-label="Include ${escHtml(label)}"></label>
+      <span class="hw-label">${escHtml(label)}</span>
+      <input class="jc-amount" type="number" min="0" step="1" style="width:64px;" value="${s.qty != null && s.qty !== '' ? escHtml(String(s.qty)) : ''}" placeholder="${auto}" title="Counted from the plan: ${auto} ft. Type a number to change it." onchange="setCrownRiserLine('${f.key}','qty',this.value)" aria-label="Feet">
+      <input class="jc-amount" type="number" min="0" step="0.01" value="${s.each != null && s.each !== '' ? escHtml(String(s.each)) : ''}" placeholder="${ph}" title="${escHtml(tip)}" onchange="setCrownRiserLine('${f.key}','each',this.value)" aria-label="Price per foot">
+    </div>`;
+  }).join('');
+}
+function setCrownRiserLine(key, field, value) {
+  const p = activeProj(); if (!p) return;
+  if (!p.trimAuto) p.trimAuto = {};
+  const s = p.trimAuto[key] || (p.trimAuto[key] = {});
+  if (field === 'off') s.off = !!value;
+  else if (field === 'qty') s.qty = value === '' ? null : Math.max(0, parseFloat(value) || 0);
+  else if (field === 'each') s.each = value === '' ? null : Math.max(0, parseFloat(value) || 0);
+  persist(); renderTrimRows(); refreshQuoteTotals();
 }
 function updateTrimItem(i, field, val) {
   const p = activeProj(); if (!p || !p.trimItems[i]) return;
@@ -215,6 +243,9 @@ function quoteSignature(p, total) {
     (r.appliances || []).map(a => [a.type, a.width, a.price ?? null, a.note || '']),
   ]);
   const parts = [p.style, items, p.jobCosts || [], p.trimItems || [], Math.round(total * 100)];
+  // Crown and riser lines — only when there are any, so older fingerprints don't change
+  const crSig = typeof crownRiserLines === 'function' ? crownRiserLines(p).map(l => [l.key, l.feet, l.each]) : [];
+  if (crSig.length) parts.push(['cr', crSig]);
   // Hardware lines (7.2) — only when there are any, so older fingerprints don't change
   const hwSig = typeof hardwareSignature === 'function' ? hardwareSignature(p) : [];
   if (hwSig.length) parts.push(['hw', hwSig]);

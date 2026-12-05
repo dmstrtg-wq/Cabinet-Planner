@@ -32,7 +32,7 @@ const TIP_SETS = {
     { el: '.add-room-btn', title: 'Rooms',
       body: 'One project can hold several rooms (kitchen, baths, laundry…). Each room tab has its own layout; the quote adds them all up.' },
     { el: '#room-settings-btn', title: 'Room settings',
-      body: 'Room Settings changes the room\'s name, wall lengths and ceiling height. In a drawn or reshaped room, it also opens Edit walls and corners.' },
+      body: 'Room Settings changes the room\'s name, wall lengths and ceiling height. You can also double-click a wall on the floor plan to change its length. In a drawn or reshaped room, it also opens Edit walls and corners.' },
     { el: '#vt-floor', also: ['#vt-elev', '#vt-3d'], title: 'Floor Plan · Elevation · 3D',
       body: 'These are three views of the same design. Change one, and the others follow. Elevation shows each wall straight on, and 3D is what sells the job.' },
     { el: '#designcheck-section', tier: 'silver', title: 'Design Check',

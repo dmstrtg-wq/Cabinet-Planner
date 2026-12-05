@@ -5,7 +5,7 @@
 //     the run, stopping at the range, cut for the sink, trimmed where two runs meet in a
 //     corner, with 1" side overhang past an exposed end; islands get one too
 //   • finished end panels wherever a run ends in open space
-//   • optional crown molding and light rail along the upper runs
+//   • optional crown molding (uppers and tall cabinets), a riser under it, and light rail under the uppers
 // Countertop material + trim choices live on the project (p.countertop), along with the
 // linear/square footage so it can become a quote line later (no pricing yet).
 // Loaded by app.html as a classic script (shared global scope). Load order matters —
@@ -24,7 +24,29 @@ const COUNTER_T = 1.5, COUNTER_FRONT = 1, COUNTER_SIDE = 1, END_PANEL_T = 0.75, 
 const CROWN_H = 3, CROWN_PROJ = 2, LIGHT_RAIL_H = 1.5;
 
 function projectCounter(p) {
-  return { material: 'quartz', crown: false, lightRail: false, backsplash: 'none', ...((p && p.countertop) || {}) };
+  return { material: 'quartz', crown: false, lightRail: false, backsplash: 'none', riser: 'none', ...((p && p.countertop) || {}) };
+}
+// Riser: a flat board on top of the cabinets that lifts the crown toward the ceiling.
+// 'none', a height in inches ('2', '3', '4', '6'), or 'ceiling' (whatever it takes to reach it).
+const RISER_CHOICES = ['none', '2', '3', '4', '6', 'ceiling'];
+function riserHeight(ct, r, top) {
+  if (ct.riser === 'ceiling') return Math.max(0, (r.ceilingHeight || 96) - top - (ct.crown ? CROWN_H : 0));
+  const h = parseFloat(ct.riser); return h > 0 ? h : 0;
+}
+// Where crown and risers go: along the upper runs, and on top of tall cabinets (pantries,
+// oven and linen talls), which stand out farther but carry the same trim.
+function crownRuns(r) { return [...upperRuns(r), ...tallRuns(r)]; }
+// One run's trim, in inches along the wall: the riser (flush with the door faces) and the
+// crown above it, both wrapping past an open end over the end panel.
+function runTrim(ct, r, run) {
+  const ceiling = r.ceilingHeight || 96;
+  const rise = Math.min(riserHeight(ct, r, run.top), Math.max(0, ceiling - run.top)), ext = ct.crown ? CROWN_PROJ : 0;
+  return {
+    rise, crownBottom: run.top + rise,
+    crownFits: run.top + rise + CROWN_H <= ceiling + 0.01,     // (a cabinet up to the ceiling has no room for crown)
+    riserA: run.a - (run.startFree ? END_PANEL_T : 0), riserB: run.b + (run.endFree ? END_PANEL_T : 0),
+    crownA: run.a - (run.startFree ? END_PANEL_T + ext : 0), crownB: run.b + (run.endFree ? END_PANEL_T + ext : 0),
+  };
 }
 
 // ════════════════════════════
@@ -353,19 +375,28 @@ function buildCountersAndTrim3D(r, p) {
     const info = doorStyleInfo(p.style);
     _shapeBox3D(g, new THREE.MeshStandardMaterial({ color: shade3D(info.swatch, -4), roughness: 0.5 }), R, pn.bottom, pn.top - pn.bottom);
   });
-  // Crown molding / light rail along the upper runs
-  if (layers.uppers && (ct.crown || ct.lightRail)) {
+  // Riser and crown molding on the uppers and tall cabinets; light rail under the uppers
+  const riserOn = ct.riser && ct.riser !== 'none';
+  if (layers.uppers && (ct.crown || riserOn)) {
+    const mat = new THREE.MeshStandardMaterial({ color: shade3D(doorStyleInfo(p.style).swatch, -6), roughness: 0.5 });
+    const riserMat = new THREE.MeshStandardMaterial({ color: shade3D(doorStyleInfo(p.style).swatch, -2), roughness: 0.5 }), lineKit = {};
+    crownRuns(r).forEach(run => {
+      const t = runTrim(ct, r, run);
+      if (t.rise > 0.01) {
+        const R = wallStripRect(r, run.wall, t.riserA, t.riserB, run.depth + FRONT_T);
+        if (R) { const m = _shapeBox3D(g, riserMat, R, run.top, t.rise); if (m && typeof outlineMesh3D === 'function') outlineMesh3D(m, lineKit); }
+      }
+      if (ct.crown && t.crownFits) {
+        const R = wallStripRect(r, run.wall, t.crownA, t.crownB, run.depth + FRONT_T + CROWN_PROJ);
+        if (R) _shapeBox3D(g, mat, R, t.crownBottom, CROWN_H);
+      }
+    });
+  }
+  if (layers.uppers && ct.lightRail) {
     const mat = new THREE.MeshStandardMaterial({ color: shade3D(doorStyleInfo(p.style).swatch, -6), roughness: 0.5 });
     upperRuns(r).forEach(run => {
-      const a = run.a - (run.startFree ? END_PANEL_T + (ct.crown ? CROWN_PROJ : 0) : 0), b = run.b + (run.endFree ? END_PANEL_T + (ct.crown ? CROWN_PROJ : 0) : 0);
-      if (ct.crown) {
-        const R = wallStripRect(r, run.wall, a, b, run.depth + FRONT_T + CROWN_PROJ);
-        _shapeBox3D(g, mat, R, run.top, CROWN_H);
-      }
-      if (ct.lightRail) {
-        const R = wallStripRect(r, run.wall, run.a, run.b, run.depth + FRONT_T + 0.5);
-        _shapeBox3D(g, mat, R, run.bottom - LIGHT_RAIL_H, LIGHT_RAIL_H, { cast: false });
-      }
+      const R = wallStripRect(r, run.wall, run.a, run.b, run.depth + FRONT_T + 0.5);
+      if (R) _shapeBox3D(g, mat, R, run.bottom - LIGHT_RAIL_H, LIGHT_RAIL_H, { cast: false });
     });
   }
   return g;
@@ -417,14 +448,71 @@ function drawElevCountersAndTrim(ctx, r, p, wall, scale, floorY, eX, PDF) {
   }
   if (layers.uppers) {
     endPanels(r).filter(pn => pn.wall === wall && pn.bottom >= 40).forEach(pn => band(pn.a, pn.b, pn.bottom, pn.top, finish, PDF ? '#1a1a1a' : '#64748B'));
-    upperRuns(r).filter(run => run.wall === wall).forEach(run => {
-      const ext = ct.crown ? CROWN_PROJ : 0;
-      const a = run.a - (run.startFree ? END_PANEL_T + ext : 0), b = run.b + (run.endFree ? END_PANEL_T + ext : 0);
-      if (ct.crown) band(a, b, run.top, run.top + CROWN_H, finish, PDF ? '#1a1a1a' : '#64748B');
-      if (ct.lightRail) band(run.a, run.b, run.bottom - LIGHT_RAIL_H, run.bottom, finish, PDF ? '#1a1a1a' : '#64748B');
+    crownRuns(r).filter(run => run.wall === wall).forEach(run => {
+      const t = runTrim(ct, r, run);
+      if (t.rise > 0.01) band(t.riserA, t.riserB, run.top, run.top + t.rise, finish, PDF ? '#1a1a1a' : '#64748B');
+      if (ct.crown && t.crownFits) band(t.crownA, t.crownB, t.crownBottom, t.crownBottom + CROWN_H, finish, PDF ? '#1a1a1a' : '#64748B');
     });
+    if (ct.lightRail) upperRuns(r).filter(run => run.wall === wall).forEach(run => band(run.a, run.b, run.bottom - LIGHT_RAIL_H, run.bottom, finish, PDF ? '#1a1a1a' : '#64748B'));
   }
 }
+
+// ════════════════════════════
+// CROWN & RISER ON THE QUOTE (linear feet)
+// ════════════════════════════
+// Counted from the plan: every run's crown (with the returns around open ends) and riser,
+// in inches. Risers are kept apart by height, since a 3" and a 6" riser are priced apart.
+// → [{ key, kind: 'crownMolding' | 'riser', h, inches }]
+function crownRiserFootage(p) {
+  if (!p) return [];
+  const ct = projectCounter(p), out = new Map();
+  const add = (key, kind, h, inches) => { const e = out.get(key) || { key, kind, h, inches: 0 }; e.inches += inches; out.set(key, e); };
+  p.rooms.forEach(r => crownRuns(r).forEach(run => {
+    const t = runTrim(ct, r, run);
+    const ends = (run.startFree ? 1 : 0) + (run.endFree ? 1 : 0);
+    if (ct.crown && t.crownFits) add('crown', 'crownMolding', null, (t.crownB - t.crownA) + ends * (run.depth + FRONT_T + CROWN_PROJ));
+    if (t.rise > 0.01) { const h = Math.round(t.rise * 8) / 8; add('riser:' + h, 'riser', h, (t.riserB - t.riserA) + ends * (run.depth + FRONT_T)); }
+  }));
+  return [...out.values()].sort((a, b) => (a.kind === b.kind ? (a.h || 0) - (b.h || 0) : a.kind === 'crownMolding' ? -1 : 1));
+}
+// Price per foot from the company's price list, in the project's finish. A list prices crown and
+// risers by the piece (an 8 ft stick = length 96) or by the foot (length 12); risers by height too,
+// and a riser between list heights is priced as the next height up. Nothing on the list → null.
+// (MSRP-based finishes get their MSRP % like the cabinets. Markup isn't added: the rep can type
+// the selling price per foot in the Quote window.)
+function trimListPerFoot(p, kind, h) {
+  if (!p || !pricingAllowed()) return null;
+  const ov = companyProfile.price_overrides && companyProfile.price_overrides[kind];
+  if (!ov || typeof ov !== 'object') return null;
+  const style = p.style;
+  const c = Object.keys(ov).map(k => { const [len, hh] = k.split('x').map(parseFloat); return { k, len, hh }; })
+    .filter(x => isFinite(x.len) && x.len > 0 && ov[x.k] && ov[x.k][style] != null && isFinite(parseFloat(ov[x.k][style])))
+    .filter(x => kind !== 'riser' || (isFinite(x.hh) && x.hh >= h - 1e-6))
+    .sort((a, b) => kind === 'riser' && a.hh !== b.hh ? a.hh - b.hh : Math.abs(a.len - 96) - Math.abs(b.len - 96));
+  if (!c.length) return null;
+  let price = parseFloat(ov[c[0].k][style]);
+  const b = priceBasis(style);
+  if (b && b.kind === 'msrp') price *= 1 + (parseFloat(b.adj) || 0) / 100;
+  return price / (c[0].len / 12);
+}
+// Quote lines: feet counted from the plan (the rep can type another number), price per foot
+// typed in the Quote window or, if left blank, from the price list. Saved on p.trimAuto[key].
+// → [{ key, label, kind, h, feet, auto, each, listEach, total }] (lines switched off are left out)
+function crownRiserLines(p) {
+  if (!p) return [];
+  const saved = p.trimAuto || {};
+  return crownRiserFootage(p).map(f => {
+    const s = saved[f.key] || {}; if (s.off) return null;
+    const auto = Math.ceil(f.inches / 12 - 1e-6);
+    const feet = s.qty != null && s.qty !== '' ? parseFloat(s.qty) || 0 : auto;
+    if (!feet) return null;
+    const listEach = trimListPerFoot(p, f.kind, f.h);
+    const each = s.each != null && s.each !== '' ? parseFloat(s.each) : listEach;
+    const label = f.kind === 'crownMolding' ? 'Crown molding' : `Riser, ${fmtFrac(f.h)} high`;
+    return { key: f.key, label, kind: f.kind, h: f.h, feet, auto, each, listEach, total: each != null ? each * feet : null };
+  }).filter(Boolean);
+}
+function crownRiserTotal(p) { return crownRiserLines(p).reduce((t, l) => t + (l.total || 0), 0); }
 
 // ════════════════════════════
 // PANEL: Countertop & Trim
@@ -441,6 +529,7 @@ function syncCountertopPanel() {
   const sel = document.getElementById('ct-material'); if (sel) sel.value = ct.material;
   const bs = document.getElementById('ct-backsplash'); if (bs) bs.value = ct.backsplash || 'none';
   const cr = document.getElementById('ct-crown'); if (cr) cr.checked = !!ct.crown;
+  const rs = document.getElementById('ct-riser'); if (rs) rs.value = RISER_CHOICES.includes(String(ct.riser)) ? String(ct.riser) : 'none';
   const lr = document.getElementById('ct-lightrail'); if (lr) lr.checked = !!ct.lightRail;
   const st = document.getElementById('ct-stats');
   if (st) st.textContent = ct.linearFt ? `≈ ${ct.linearFt} linear ft · ${ct.sqFt} sq ft of countertop (all rooms)` : 'No base cabinets yet.';

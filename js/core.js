@@ -512,7 +512,9 @@ const CATALOG = {
   sink:       { label:'Sink Base',   widths:[24,27,30,33,36,42],            heights:[34.5],     depth:24, color:'#06B6D4', abbr:'SB'},
   vanity:     { label:'Vanity',      widths:[24,30,36,48,60,72],            heights:[34.5],     depth:21, color:'#22C55E', abbr:'V'},
   drawerBase: { label:'Drawer Base', widths:[12,15,18,21,24,30,36],         heights:[34.5],     depth:24, color:'#A855F7', abbr:'DB'},
-  cornerBase:  { label:'Corner Base',           widths:[36,39,42],  heights:[34.5],              depth:24, color:'#F59E0B', abbr:'CB'},
+  // Blind corner base: any width from 39" to 48" (typed like a filler, e.g. 42 1/2). It's ordered and
+  // priced as the next stock size up (see stockWidth). (Requested 2026-12-05.)
+  cornerBase:  { label:'Corner Base',           widths:[39,42,45,48], heights:[34.5],            depth:24, color:'#F59E0B', abbr:'CB', anyWidth:[39,48]},
   lazysusan:   { label:'Lazy Susan',            widths:[33,36],        heights:[34.5],              depth:24, color:'#F97316', abbr:'LS'},
   // Fillers: any width/height, anywhere on the wall (widths/heights below are just the
   // starting sizes). Priced as the stock piece they're ripped from — see fillerPriceParts().
@@ -958,6 +960,21 @@ const activeRoom = () => getRoom(activeProj(), state.activeRoomId);
 const escHtml  = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const fmtIn    = i => i > 0 ? `${i}" (${Math.floor(i/12)}'-${i%12}")` : '0"';
 const isFiller = t => !!(CATALOG[t] && CATALOG[t].filler);
+// Cabinets sized to any width in a range (blind corner bases): [min, max] or null
+const anyWidthRange = t => (CATALOG[t] && CATALOG[t].anyWidth) || null;
+// A typed width for one of those → nearest 1/16", kept inside its range (blank/invalid → fallback)
+function cleanAnyWidth(t, v, fallback) {
+  const rg = anyWidthRange(t), n = parseInches(v);
+  if (!rg || !isFinite(n) || n <= 0) return fallback;
+  return Math.min(rg[1], Math.max(rg[0], Math.round(n * 16) / 16));
+}
+// The stock size a cabinet is ordered as: itself, or for an any-width cabinet the next catalog
+// size up (a 42 1/2" blind corner → 45"). An older size below the range stays as it is.
+function stockWidth(cab) {
+  const cat = CATALOG[cab.type]; if (!cat || !cat.anyWidth || cab.width < cat.anyWidth[0] - 1e-6) return cab.width;
+  const up = cat.widths.filter(w => w >= cab.width - 1e-6);
+  return up.length ? Math.min(...up) : cab.width;
+}
 const FILLER_MIN = 0.0625, FILLER_MAX = 96;   // 1/16" up to 8'
 // A typed filler size → inches to the nearest 1/16" (blank/invalid → fallback)
 // Reads inches the way people type them: 1.375, 1 3/8, 1-3/8, 3/8, 34 1/2"
@@ -1038,7 +1055,12 @@ function cabinetPrice(cab, opts) {
     if (typeof ov === 'object') {
       // Per-size, per-finish table from an uploaded price sheet.
       const sizeKey = PRICE_BY_HEIGHT.includes(cab.type) ? `${cab.width}x${cab.height}` : `${cab.width}`;
-      const bySize = ov[sizeKey] || ov[`${cab.width}`];   // width-only fallback (older sheets)
+      let bySize = ov[sizeKey] || ov[`${cab.width}`];   // width-only fallback (older sheets)
+      // Any-width cabinet (blind corner) between list sizes: the next size up that the sheet prices in this finish
+      if (!(bySize && bySize[styleCode] != null) && anyWidthRange(cab.type)) {
+        const up = Object.keys(ov).map(parseFloat).filter(w => isFinite(w) && w >= cab.width - 1e-6 && ov[`${w}`] && ov[`${w}`][styleCode] != null).sort((a, b) => a - b);
+        if (up.length) bySize = ov[`${up[0]}`];
+      }
       if (bySize && typeof bySize === 'object') {
         if (bySize[styleCode] != null) base = parseFloat(bySize[styleCode]);
       }

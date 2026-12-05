@@ -1,12 +1,10 @@
-# Copy check — 2026-12-05 10:40
+# Copy check — 2026-12-05 11:00
 
-950 pieces of text checked · 5 things to look at
+952 pieces of text checked · 4 things to look at
 
 
-## spelling (4)
+## spelling (3)
 
-- **index.html:416** — Possible spelling mistake found. [MORFOLOGIK_RULE_EN_US] · “Tue” → The, Due, True
-  > Tue the 8th
 - **index.html:475** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Leads” → leads
   > Invite your staff and share one calendar and one Leads tab.
 - **js/tips.js:41** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Tips” → tips

@@ -161,7 +161,7 @@ function buildCorner3D(r, cab, ci, kit, p) {
     const R = cornerBox(ci, u0, u1, v0, v1); if (R.w <= 0.01 || R.h <= 0.01 || y1 - y0 <= 0.01) return;
     const m = new THREE.Mesh(new THREE.BoxGeometry(R.w, y1 - y0, R.h), mat);
     m.position.set(R.x + R.w / 2, (y0 + y1) / 2, R.y + R.h / 2); m.castShadow = m.receiveShadow = true;
-    if (tag) m.userData.itemId = cab.id;
+    if (tag) { m.userData.itemId = cab.id; outlineMesh3D(m, kit); }
     g.add(m);
   };
   // A door on a face from uv point A to uv point B, facing outward along uv normal N
@@ -197,7 +197,7 @@ function buildCorner3D(r, cab, ci, kit, p) {
     cornerOutlineUV(cab, ci).forEach(([u, v], i) => { const [x, z] = cornerPt(ci, u, v); i ? shape.lineTo(x, -z) : shape.moveTo(x, -z); });
     const m = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: top - bot, bevelEnabled: false }), bodyMat);
     m.rotation.x = -Math.PI / 2; m.position.y = bot; m.castShadow = m.receiveShadow = true; m.userData.itemId = cab.id;
-    g.add(m);
+    outlineMesh3D(m, kit); g.add(m);
     faceDoor([ci.S, ci.leg], [ci.leg, ci.S], [1, 1], bot + REVEAL / 2, top - REVEAL / 2, { hinge: cab.hinge || 'L', glass: cab.glassDoors });
   }
   return g;

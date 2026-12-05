@@ -713,3 +713,18 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - [ ] **Phone:** after you scroll past the hero, a "Try it free" bar sticks to the bottom. Nothing scrolls sideways.
 - [ ] **Compare every feature** opens the full list for all three plans.
 - Note: images/landing/any-shape.webp (cut corner + turned island) is ready but unused until the room-shape switch is open to everyone.
+
+### Sister's requests (built 2026-12-05, push only, no SQL)
+- [ ] **Crown on tall cabinets:** turn on Crown molding (Countertop & Trim). A pantry or oven tall now gets crown too, in 3D and elevation. A cabinet that already reaches the ceiling gets none.
+- [ ] **Riser:** pick 2", 3", 4", 6" or "up to the ceiling" under the crown checkbox. The riser sits on top of the uppers and talls with the crown above it.
+- [ ] **3D outlines:** every cabinet box, door and drawer has a thin dark outline. Check a white kitchen in 3D, take a screenshot, and text it to yourself to see if it reads.
+- [ ] **Blind corner any width:** double-click a Corner Base and type 42 1/2 (anything from 39 to 48 works). The order list orders the next stock size up (CB45). The quote uses the next size up that your price list prices.
+- [ ] **Add Cabinet / Edit window:** Corner Base shows a typed width box instead of a size list.
+- [ ] **Wall length:** double-click a wall line on the floor plan. Room Settings opens with that wall's length selected. (Rooms using the new room shapes go to Edit walls and corners instead.)
+
+### Crown & risers on the quote (built 2026-12-05, push only, no SQL; redeploy runs the new price-import function)
+- [ ] **Price list:** in My Pricing, download a fresh price sheet template. It now has Crown Molding and Riser rows (length 96 = an 8 ft piece; risers by height). Fill one finish in and upload. Or run your supplier list through the import: crown and riser lines should now map instead of being skipped.
+- [ ] **Quote window:** with crown on (and a riser picked), Trim & Materials shows "Crown molding (ft)" and "Riser, 3" high (ft)" with the feet counted from the plan. The grey price is from your price list; type your own price per foot to override it for this job. Untick a line to leave it off.
+- [ ] A riser between list heights is priced as the next height up (3" → your 4" price). No height that tall on the list → no price until you type one.
+- [ ] **PDF quote and customer link** list them under Trim & Materials with feet and price per foot; the total matches the Quote window.
+- [ ] **Order list:** a "Crown & risers" section orders 8 ft pieces (CM8, RISER3, or your supplier's codes).

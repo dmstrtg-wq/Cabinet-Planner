@@ -204,6 +204,21 @@ function woodGrainTexture() {
 }
 
 const FRONT_T = 0.75;   // door/drawer thickness
+// Outlines: a thin dark line around every cabinet box and every door and drawer, so each
+// cabinet stands out in a screenshot or a text message (requested 2026-12-05).
+const OUTLINE_3D = 0x1f2937;
+function outlineMat3D(kit) { return kit.line || (kit.line = new THREE.LineBasicMaterial({ color: OUTLINE_3D, transparent: true, opacity: 0.6 })); }
+function outlineMesh3D(mesh, kit) {
+  if (!mesh || !mesh.geometry) return;
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry, 30), outlineMat3D(kit));
+  e.raycast = () => {};        // (clicks still go to the cabinet)
+  mesh.add(e);
+}
+function addRectLine3D(group, kit, x0, x1, y0, y1, z) {
+  if (x1 - x0 <= 0.01 || y1 - y0 <= 0.01) return;
+  const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x0, y0, z), new THREE.Vector3(x1, y0, z), new THREE.Vector3(x1, y1, z), new THREE.Vector3(x0, y1, z)]);
+  const l = new THREE.LineLoop(g, outlineMat3D(kit)); l.raycast = () => {}; group.add(l);
+}
 function addPiece(group, kit, mat, x0, x1, y0, y1, z0, z1) {
   const w = x1 - x0, h = y1 - y0, d = z1 - z0; if (w <= 0.01 || h <= 0.01 || d <= 0.001) return;
   const m = new THREE.Mesh(kit.box(w, h, d), mat);
@@ -225,6 +240,7 @@ function addFront(group, kit, info, f) {
     }
     return;
   }
+  addRectLine3D(group, kit, f.x0, f.x1, f.y0, f.y1, T + 0.02);                         // the front's edge
   const frameMat = kit.paint(info, 0), panelMat = kit.paint(info, -14);
   const plain = f.kind === 'panel' || f.kind === 'false' && info.door !== 'shaker';
   // Short drawer fronts and plain panels are slabs in every style (as on real Shaker kitchens)
@@ -237,6 +253,7 @@ function addFront(group, kit, info, f) {
   addPiece(group, kit, frameMat, f.x0 + F, f.x1 - F, f.y1 - F, f.y1, 0, T);
   addPiece(group, kit, frameMat, f.x0 + F, f.x1 - F, f.y0, f.y0 + F, 0, T);
   const px0 = f.x0 + F, px1 = f.x1 - F, py0 = f.y0 + F, py1 = f.y1 - F;
+  addRectLine3D(group, kit, px0, px1, py0, py1, T + 0.02);                              // where the frame meets the panel
   if (f.glass) {
     addPiece(group, kit, kit.glass, px0, px1, py0, py1, T * 0.4, T * 0.55);
   } else if (info.door === 'raised') {

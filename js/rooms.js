@@ -734,6 +734,27 @@ function openRoomShapeModal() {
   openModal('modal-room-shape');
 }
 
+// The room wall (not an island side) a floor-plan point sits on: within 12" outside the line or 4" inside
+function wallNearPoint(r, pt) {
+  let best = null, bestD = Infinity;
+  roomWalls(r).forEach(w => {
+    if (isIslandWall(w)) return;
+    const f = wallFrame(r, w); if (!f) return;
+    const dx = pt.x - f.start[0], dy = pt.y - f.start[1];
+    const t = dx * f.dir[0] + dy * f.dir[1], n = dx * f.inward[0] + dy * f.inward[1];
+    if (t < -6 || t > f.length + 6 || n < -12 || n > 4) return;
+    if (Math.abs(n) < bestD) { bestD = Math.abs(n); best = w; }
+  });
+  return best;
+}
+// Double-click on a wall: change its length. Drawn rooms edit on the plan; boxes and L-shapes in Room Settings.
+function editWallLength(r, wall) {
+  if (ownedOutline(r)) { startShapeEdit(); return; }
+  openRoomShapeModal();
+  const el = document.getElementById('rs-' + wall) || (getLShapeData(r) && document.getElementById('rs-cut-width'));
+  if (el) setTimeout(() => { el.focus(); el.select(); }, 50);
+}
+
 function saveRoomShape() {
   const r = activeRoom(); if (!r) return;
   if (ownedOutline(r)) {   // room model v2: only the name and ceiling change here
@@ -901,12 +922,15 @@ function onTypeChange() {
   hs.innerHTML = '<option value="">— Height —</option>';
   hs.classList.add('hidden');
   // Fillers get free-typed width/height boxes instead of the size dropdowns
-  const filler = isFiller(type);
+  const filler = isFiller(type), anyW = anyWidthRange(type);   // blind corners: any width in their range
   const wn = document.getElementById('cab-width-num'), hn = document.getElementById('cab-height-num');
-  ws.classList.toggle('hidden', filler); wn.classList.toggle('hidden', !filler); hn.classList.toggle('hidden', !filler);
+  ws.classList.toggle('hidden', filler || !!anyW); wn.classList.toggle('hidden', !filler && !anyW); hn.classList.toggle('hidden', !filler);
+  wn.placeholder = anyW ? `Width, ${anyW[0]} to ${anyW[1]}, e.g. 42 1/2` : 'Width, e.g. 1 3/8';
+  wn.setAttribute('aria-label', anyW ? `Width in inches, ${anyW[0]} to ${anyW[1]} (fractions OK)` : 'Filler width in inches (fractions OK)');
   if (!type) return;
   const cat = CATALOG[type];
   if (filler) { wn.value = cat.stock; hn.value = cat.heights[0]; }
+  else if (anyW) wn.value = cat.widths[0];
   cat.widths.forEach(w => {
     const o = document.createElement('option'); o.value = w;
     o.textContent = `${w}" wide  (${(w/12).toFixed(1)}')`;
@@ -1079,9 +1103,11 @@ function addCabinet() {
   const r = activeRoom(); if (!r) return;
   const type  = document.getElementById('cab-type').value;
   const filler = isFiller(type);
+  const anyW = anyWidthRange(type);
   const width = filler ? cleanFillerDim(document.getElementById('cab-width-num').value, NaN)
+              : anyW ? cleanAnyWidth(type, document.getElementById('cab-width-num').value, NaN)
                        : parseFloat(document.getElementById('cab-width').value);
-  if (!type || !width) { alert(filler ? 'Enter the filler width in inches, e.g. 1 3/8.' : 'Select cabinet type and width.'); return; }
+  if (!type || !width) { alert(filler ? 'Enter the filler width in inches, e.g. 1 3/8.' : anyW ? `Enter a width from ${anyW[0]}" to ${anyW[1]}", e.g. 42 1/2.` : 'Select cabinet type and width.'); return; }
   const cat = CATALOG[type];
   const hs  = document.getElementById('cab-height-sel');
   const height = filler ? cleanFillerDim(document.getElementById('cab-height-num').value, cat.heights[0])
@@ -1395,10 +1421,13 @@ function openEditModal(cab) {
     wnum = mk('edit-cab-width-num', document.getElementById('edit-cab-width'), 'Filler width in inches');
     hnum = mk('edit-cab-height-num', document.getElementById('edit-cab-height'), 'Filler height in inches');
   }
-  document.getElementById('edit-cab-width').classList.toggle('hidden', filler);
+  const anyW = anyWidthRange(cab.type);   // blind corners: typed width, any size in their range
+  document.getElementById('edit-cab-width').classList.toggle('hidden', filler || !!anyW);
   document.getElementById('edit-cab-height').classList.toggle('hidden', filler);
-  wnum.classList.toggle('hidden', !filler); hnum.classList.toggle('hidden', !filler);
+  wnum.classList.toggle('hidden', !filler && !anyW); hnum.classList.toggle('hidden', !filler);
+  wnum.setAttribute('aria-label', anyW ? `Width in inches, ${anyW[0]} to ${anyW[1]}` : 'Filler width in inches');
   if (filler) { wnum.value = fmtFrac(cab.width).replace('"', ''); hnum.value = fmtFrac(cab.height).replace('"', ''); }
+  else if (anyW) wnum.value = fmtFrac(cab.width).replace('"', '');
 
   // Width options
   const ws = document.getElementById('edit-cab-width');
@@ -1469,7 +1498,8 @@ function saveEditModal() {
     cab.wallBottom = Math.max(0, parseInches(document.getElementById('edit-cab-wallbottom').value) || 0);
     cab.depth  = cab.wallBottom >= 48 ? 12 : 24;
   } else {
-    cab.width  = parseFloat(document.getElementById('edit-cab-width').value) || cab.width;
+    cab.width  = anyWidthRange(cab.type) ? cleanAnyWidth(cab.type, document.getElementById('edit-cab-width-num').value, cab.width)
+               : parseFloat(document.getElementById('edit-cab-width').value) || cab.width;
     const hs = document.getElementById('edit-cab-height');
     if (hs.options.length > 0 && hs.value) cab.height = parseFloat(hs.value);
   }

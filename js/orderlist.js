@@ -32,6 +32,7 @@ function supplierSku(cab, styleCode) {
   if (!map || !styleCode) return null;
   let type = cab.type, sizeKey;
   if (isFiller(cab.type)) { const st = fillerPriceParts(cab.width).stock; type = 'filler' + st; sizeKey = `${st}`; }
+  else if (anyWidthRange(cab.type)) sizeKey = `${stockWidth(cab)}`;            // blind corner: the stock size it's cut from
   else sizeKey = PRICE_BY_HEIGHT.includes(cab.type) ? `${cab.width}x${cab.height}` : `${cab.width}`;
   const byType = map[type] || {};
   return (byType[sizeKey] && byType[sizeKey][styleCode]) || (byType[`${cab.width}`] && byType[`${cab.width}`][styleCode]) || null;
@@ -45,7 +46,7 @@ function orderSku(cab, styleCode) {
   if (cab.type === 'basePanel') return 'BEP' + _whole(cab.depth || 24);                                  // BEP24
   if (cab.type === 'wallPanel') return 'WEP' + _whole(cab.depth || 12) + _whole(cab.height);            // WEP1230
   if (cat.heights.length > 1) return cat.abbr + _whole(cab.width) + _whole(cab.height);   // W3030, WP1884
-  return cat.abbr + _whole(cab.width);                                                      // B36, SB33
+  return cat.abbr + _whole(stockWidth(cab));                                                // B36, SB33 (a 42 1/2" blind corner → CB45)
 }
 function orderStyle(p, cab) {
   const code = cab.styleOverride || p.style;
@@ -78,7 +79,18 @@ function buildOrderList(p) {
       if (cab.note) g.notes.push(cab.note);
     });
     return { room: r.name, rows: [...groups.values()] };
-  }).filter(x => x.rows.length).concat(hardwareOrderGroup(p));
+  }).filter(x => x.rows.length).concat(crownRiserOrderGroup(p), hardwareOrderGroup(p));
+}
+// Crown and risers: the feet on the quote, as 8 ft pieces
+function crownRiserOrderGroup(p) {
+  const lines = typeof crownRiserLines === 'function' ? crownRiserLines(p) : [];
+  if (!lines.length) return [];
+  const style = orderStyle(p, {});
+  const own = (kind, key) => { const m = (companyProfile.supplier_skus || {})[kind] || {}; return (m[key] && m[key][style.code]) || null; };
+  return [{ room: 'Crown & risers', rows: lines.map(l => ({ qty: Math.ceil(l.feet / 8 - 1e-6),
+    sku: l.kind === 'crownMolding' ? (own('crownMolding', '96') || 'CM8') : (own('riser', `96x${l.h}`) || 'RISER' + _whole(l.h)),
+    desc: `${l.label}, ${l.feet} ft in 8 ft pieces`, w: '', h: '', d: '',
+    styleName: style.name, styleCode: style.code, hinge: '', items: [], notes: [] })) }];
 }
 // Hardware & accessories (7.2) as their own section, with the quantities on the quote
 function hardwareOrderGroup(p) {

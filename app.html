@@ -407,7 +407,10 @@
           <select id="ct-backsplash" class="cp-select" aria-label="Backsplash" onchange="setCountertop('backsplash', this.value)">
             <option value="none">No backsplash</option><option value="4in">4" backsplash (countertop material)</option><option value="full">Full-height tile backsplash</option>
           </select>
-          <label class="ct-check"><input type="checkbox" id="ct-crown" onchange="setCountertop('crown', this.checked)"> Crown molding on uppers</label>
+          <label class="ct-check"><input type="checkbox" id="ct-crown" onchange="setCountertop('crown', this.checked)"> Crown molding on uppers and tall cabinets</label>
+          <select id="ct-riser" class="cp-select" aria-label="Riser under the crown" title="A riser is a flat board on top of the cabinets that lifts the crown closer to the ceiling." onchange="setCountertop('riser', this.value)">
+            <option value="none">No riser</option><option value="2">2" riser</option><option value="3">3" riser</option><option value="4">4" riser</option><option value="6">6" riser</option><option value="ceiling">Riser up to the ceiling</option>
+          </select>
           <label class="ct-check"><input type="checkbox" id="ct-lightrail" onchange="setCountertop('lightRail', this.checked)"> Light rail under uppers</label>
           <div id="ct-stats" class="form-hint" style="margin-top:4px;"></div>
         </div>

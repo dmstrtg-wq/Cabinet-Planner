@@ -96,7 +96,14 @@
     const rect = canvas.getBoundingClientRect();
     const z = vpState.floor.zoom;
     const hit  = hitTestCab((e.clientX-rect.left)/z, (e.clientY-rect.top)/z, info);
-    if (!hit) return;
+    if (!hit) {
+      // A wall itself: open Room Settings with that wall's length ready to change
+      if (READ_ONLY || measureState.active) return;
+      const pt = { x: ((e.clientX-rect.left)/z - info.RX) / info.scale, y: ((e.clientY-rect.top)/z - info.RY) / info.scale };
+      const wall = wallNearPoint(info.r, pt);
+      if (wall) { e.preventDefault(); editWallLength(info.r, wall); }
+      return;
+    }
     e.preventDefault();
     if (hit.isOpening) { openOpeningPopover(hit.cab, e.clientX, e.clientY); return; }
     if (hit.isFurniture) openItemPopover(hit.cab, e.clientX, e.clientY);
