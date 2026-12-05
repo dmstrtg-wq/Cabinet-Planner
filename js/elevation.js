@@ -106,6 +106,21 @@ function renderElevation() {
     ctx.fillStyle = PDF ? '#1a1a1a' : color; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     ctx.fillText(text, x, y);
   };
+  // Room for casing beside an opening: the gap to the nearest cabinet / wall-hung item that sits
+  // level with it (up to the full 3-1/2"). In wall inches, left = toward offset 0.
+  const wallItems = [...r.cabinets, ...(r.appliances || [])].filter(i => i.wall === wall && !isFurniture?.(i));
+  const trimFit = (op, sill) => {
+    const lo = sill - 4, hi = sill + op.height + CASING, a = op.offset || 0, b = a + op.width;
+    let left = CASING, right = CASING;
+    wallItems.forEach(i => {
+      let vr; try { vr = itemVerticalRange(i); } catch (e) { return; }
+      if (!vr || vr[1] <= lo + 0.01 || vr[0] >= hi - 0.01) return;
+      const s0 = i.offset || 0, s1 = s0 + i.width;
+      if (s1 <= a + 0.01) left = Math.min(left, Math.max(0, a - s1));
+      if (s0 >= b - 0.01) right = Math.min(right, Math.max(0, s0 - b));
+    });
+    return { left, right };
+  };
   wallOpenings.forEach(op => {
     // Trim is optional per opening (Dan, 2026-10-08): op.noTrim = no casing / stool / apron
     const trim = !op.noTrim;
@@ -113,10 +128,16 @@ function renderElevation() {
     if (op.type==='window') {
       const sill = op.sillHeight ?? 36, top = floorY - (sill + op.height)*scale, bot = floorY - sill*scale;
       if (trim) {
-        trimRect(ox - c, top - c, oW + 2*c, c);                       // head casing
-        trimRect(ox - c, top, c, oH); trimRect(ox + oW, top, c, oH);  // side casings
-        trimRect(ox - c - 1*scale, bot, oW + 2*c + 2*scale, 1*scale); // stool (sill)
-        trimRect(ox - c, bot + 1*scale, oW + 2*c, 3*scale);           // apron
+        // A cabinet tight against the window (uppers either side of a sink window) leaves no room for
+        // the casing on that side: the casing, stool and apron stop at the cabinet instead of running
+        // under or over it. cL / cR are the casing widths on the left and right as drawn.
+        const fit = trimFit(op, sill), cL = (flip ? fit.right : fit.left) * scale, cR = (flip ? fit.left : fit.right) * scale;
+        const hornL = cL >= c - 0.01 ? 1*scale : 0, hornR = cR >= c - 0.01 ? 1*scale : 0;
+        trimRect(ox - cL, top - c, oW + cL + cR, c);                  // head casing
+        if (cL > 0.5) trimRect(ox - cL, top, cL, oH);                 // side casings
+        if (cR > 0.5) trimRect(ox + oW, top, cR, oH);
+        trimRect(ox - cL - hornL, bot, oW + cL + cR + hornL + hornR, 1*scale);   // stool (sill)
+        trimRect(ox - cL, bot + 1*scale, oW + cL + cR, 3*scale);      // apron
       }
       ctx.fillStyle = PDF ? '#F2F6F9' : '#BAE6FD'; ctx.fillRect(ox, top, oW, oH);
       ctx.strokeStyle = PDF ? '#1a1a1a' : '#0369A1'; ctx.lineWidth = 1.5; ctx.strokeRect(ox, top, oW, oH);

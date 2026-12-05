@@ -737,3 +737,9 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - [ ] "Bottom from floor" in the popover moves it up or down.
 - [ ] Price: a typed price wins; otherwise the price list (types Wood Hood – Between Cabinets / Curved / Canopy in Price List). No markup added (same as crown). Shows on the Quote, PDF and share link with the style name.
 - [ ] Order list: "Wood range hoods" section, SKUs WH3624 / WHC36 / WHK36 (or your supplier SKUs). The blower insert is ordered separately.
+
+### Window trim next to cabinets (built 2026-12-05, push only)
+- [ ] Elevation: a window with uppers tight on both sides (the sink window in the demo) has no side casing, and the head casing, sill and apron stop at the cabinets instead of running over them.
+- [ ] A small gap (under 3-1/2") gets a casing just that wide; a window with nothing beside it keeps the full trim.
+- [ ] Same on a mirrored wall (south/west).
+- [ ] Landing page: the elevation picture shows the new trim.
