@@ -1,11 +1,11 @@
-# Copy check — 2026-12-05 11:25
+# Copy check — 2026-12-05 13:11
 
-954 pieces of text checked · 4 things to look at
+957 pieces of text checked · 4 things to look at
 
 
 ## spelling (3)
 
-- **index.html:475** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Leads” → leads
+- **index.html:490** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Leads” → leads
   > Invite your staff and share one calendar and one Leads tab.
 - **js/tips.js:41** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Tips” → tips
   > Open Help, then Tips for this screen, any time to see these again. Help & FAQ, linked in every tip, answers common questions.

@@ -420,7 +420,8 @@ function renderIsometric() {
     // (the cabinets themselves are drawn with the room's cabinets above).
     const built = islandItems(r, isl);
     const has = sd => built.some(i => parseIslandWall(i.wall).side === sd);
-    const inset = sd => has(sd) ? TOE_RECESS + 0.5 : 0;
+    // (always a hair in, so a cabinet's end flush with the island end doesn't flicker against it)
+    const inset = sd => has(sd) ? TOE_RECESS + 0.5 : built.length ? 0.06 : 0;
     const bx = isl.x + inset('w'), bz = isl.y + inset('n');
     const bw = isl.width - inset('w') - inset('e'), bd = isl.depth - inset('n') - inset('s');
     const _m = bw > 1 && bd > 1   // (turned with the island; at 0° this is the same box as before)

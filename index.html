@@ -91,6 +91,15 @@ nav{
 .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
 .hero-note{margin-top:16px;font-size:13px;color:rgba(255,255,255,0.6);}
 .hero-shot{max-width:1100px;margin:56px auto 0;border-radius:14px 14px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,0.14);border-bottom:none;box-shadow:0 -10px 60px rgba(94,234,212,0.12);background:#1e293b;}
+.turn-wrap{position:relative;}
+/* The spinning kitchen sits exactly over the 3D view in the screenshot (its spot in the 1600×1000 image) */
+.turn-wrap canvas{position:absolute;left:19.25%;top:22.2%;width:79.5625%;height:73.2%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .3s;border-radius:0 0 .6% .6%/0 0 1.1% 1.1%;}
+.turn-wrap canvas.ready{opacity:1;}
+.turn-wrap canvas.dragging{cursor:grabbing;}
+.turn-hint{position:absolute;left:59%;bottom:5%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:rgba(15,23,42,0.82);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgba(15,23,42,0.25);opacity:0;transition:opacity .4s;pointer-events:none;}
+.turn-hint.show{opacity:1;pointer-events:auto;}
+.turn-hint a{color:#0f172a;background:#5eead4;border-radius:999px;padding:4px 10px;text-decoration:none;font-weight:700;}
+.turn-hint a:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 .browser-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#1e293b;border-bottom:1px solid rgba(255,255,255,0.08);}
 .browser-bar span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.2);}
 .browser-bar .url{margin-left:12px;flex:1;max-width:320px;height:22px;border-radius:6px;background:rgba(255,255,255,0.07);font-size:11px;color:rgba(255,255,255,0.55);display:flex;align-items:center;padding:0 10px;width:auto;}
@@ -241,6 +250,8 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
 }
 @media(max-width:680px){
   nav .nav-links{display:none;}
+  .turn-hint{font-size:10px;gap:6px;padding:3px 3px 3px 8px;bottom:3%;}
+  .turn-hint a{padding:2px 7px;}
   .nav-signin{padding:7px 6px;}
   .nav-logo-text{display:none;}
   section{padding:72px 6%;}
@@ -309,7 +320,11 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
   <p class="hero-note">No download. No account needed to try it.</p>
   <div class="hero-shot">
     <div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span><div class="url">mycabinetplanner.com/app</div></div>
-    <img src="images/landing/app-3d.webp" width="1600" height="1000" alt="My Cabinet Planner showing a kitchen in 3D with natural wood cabinets on a tile floor.">
+    <div class="turn-wrap" id="turn-wrap">
+      <img src="images/landing/app-3d.webp" width="1600" height="1000" alt="My Cabinet Planner showing a kitchen in 3D with natural wood cabinets, an espresso island and a tile floor.">
+      <canvas id="turn-canvas" width="1274" height="732" aria-label="The same kitchen in 3D. Scroll or drag to turn it." role="img"></canvas>
+      <div class="turn-hint" id="turn-hint"><span>Drag to turn it.</span><a href="/app?demo=1">Try it in 3D &rarr;</a></div>
+    </div>
   </div>
 </section>
 
@@ -719,6 +734,50 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
     bar.setAttribute('aria-hidden', show ? 'false' : 'true');
     bar.tabIndex = show ? 0 : -1;
   }, { rootMargin: '-200px 0px 0px 0px' }).observe(hero);
+})();
+// Hero turntable: frames rendered by the planner's own 3D view (images/landing/turn). The
+// kitchen turns as the page scrolls, and it can be dragged. Loads after the page, skips
+// scroll-turning for reduced motion, and leaves the still screenshot if anything fails.
+(function () {
+  const wrap = document.getElementById('turn-wrap'), cv = document.getElementById('turn-canvas'), hint = document.getElementById('turn-hint');
+  if (!wrap || !cv || !cv.getContext) return;
+  const N = 36, small = Math.min(window.innerWidth, screen.width || 9999) <= 760, set = small ? 'm' : 'd';
+  if (small) { cv.width = 800; cv.height = 460; }
+  const ctx = cv.getContext('2d'), frames = new Array(N), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let shown = -1, scrollPos = 0, dragOff = 0, drag = null, touched = false;
+  const nearest = i => { for (let d = 0; d < N; d++) { if (frames[i - d]) return frames[i - d]; if (frames[i + d]) return frames[i + d]; } return null; };
+  const draw = () => {
+    const pos = Math.max(0, Math.min(N - 1, scrollPos + dragOff)), i = Math.round(pos), img = nearest(i);
+    if (!img || i === shown) return;
+    ctx.drawImage(img, 0, 0, cv.width, cv.height); shown = frames[i] ? i : -1;
+  };
+  let raf = 0; const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+  const onScroll = () => {
+    if (still) return;
+    // Top of the page = the first frame; the full turn is done as the screenshot scrolls mostly out of view
+    const r = wrap.getBoundingClientRect(), end = Math.max(240, r.top + window.scrollY + r.height * 0.8 - window.innerHeight * 0.25);
+    scrollPos = Math.max(0, Math.min(1, window.scrollY / end)) * (N - 1); queue();
+  };
+  const start = () => {
+    let loaded = 0;
+    for (let i = 0; i < N; i++) {
+      const im = new Image(); im.decoding = 'async';
+      im.onload = () => { frames[i] = im; loaded++; if (i === 0) { draw(); cv.classList.add('ready'); setTimeout(() => hint.classList.add('show'), 600); } queue(); };
+      im.src = `images/landing/turn/${set}${String(i).padStart(2, '0')}.webp`;
+    }
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  };
+  cv.addEventListener('pointerdown', e => { drag = { x: e.clientX, off: dragOff }; cv.classList.add('dragging'); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const per = cv.getBoundingClientRect().width / (N * 0.9);   // drag across the view ≈ the whole turn
+    dragOff = drag.off - (e.clientX - drag.x) / per;
+    dragOff = Math.max(-scrollPos, Math.min(N - 1 - scrollPos, dragOff)); queue();
+    if (!touched) { touched = true; hint.querySelector('span').textContent = 'Open it in the planner to look around.'; }
+  });
+  const end = () => { drag = null; cv.classList.remove('dragging'); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  if (document.readyState === 'complete') setTimeout(start, 200); else window.addEventListener('load', () => setTimeout(start, 200));
 })();
 </script>
 </body>

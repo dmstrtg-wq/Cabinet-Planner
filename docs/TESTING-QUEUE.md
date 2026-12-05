@@ -743,3 +743,11 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - [ ] A small gap (under 3-1/2") gets a casing just that wide; a window with nothing beside it keeps the full trim.
 - [ ] Same on a mirrored wall (south/west).
 - [ ] Landing page: the elevation picture shows the new trim.
+
+### Spinning 3D hero on the landing page (built 2026-12-05, push only)
+- [ ] Home page: the kitchen in the hero screenshot turns as you scroll down (about 105 degrees), and back as you scroll up.
+- [ ] Drag it left/right on a computer; swipe sideways on a phone (scrolling up/down still scrolls the page).
+- [ ] The "Drag to turn it. / Try it in 3D →" pill shows; the button opens the demo.
+- [ ] Phone loads the smaller frames (images/landing/turn/m00–m35, ~450 KB); desktop the larger (d00–d35, ~1 MB), after the page has loaded.
+- [ ] With "Reduce motion" on, it doesn't turn on scroll (drag still works).
+- [ ] Planner: island cabinets flush with the island end no longer flicker/speckle in 3D.
