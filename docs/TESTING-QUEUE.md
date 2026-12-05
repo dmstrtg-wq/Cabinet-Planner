@@ -705,3 +705,11 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - Pricing: its own price row. No price shows until one is on your price list (never copied from B prices).
 - Claude tested locally: four placed on a wall, elevation shows full-height doors, order list BFD9/15/24/30 with hinge SPECIFY on 9 and 15, Catalog tiles present.
 - [ ] After push: add one of each from the Catalog; check elevation, 3D, order list; add BFD prices to a price list and see the quote pick them up.
+
+### Landing page rework (built 2026-12-05, push index.html + images/landing/)
+- [ ] **Hero:** mycabinetplanner.com shows "Design it. Quote it. Close it." with the real 3D screenshot underneath. "Start designing free" opens the demo.
+- [ ] **Signed-in pricing buttons:** while signed in, the Silver and Gold "Get started" buttons go to Profile checkout. Signed out, they go to /app?plan=….
+- [ ] **Photo block** shows the Beta badge, and "Sign up free to try it" opens /app.
+- [ ] **Phone:** after you scroll past the hero, a "Try it free" bar sticks to the bottom. Nothing scrolls sideways.
+- [ ] **Compare every feature** opens the full list for all three plans.
+- Note: images/landing/any-shape.webp (cut corner + turned island) is ready but unused until the room-shape switch is open to everyone.
