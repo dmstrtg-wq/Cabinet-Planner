@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /app
 Disallow: /profile
+Disallow: /social/
 
 Sitemap: https://mycabinetplanner.com/sitemap.xml

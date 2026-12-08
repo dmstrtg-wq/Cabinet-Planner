@@ -44,3 +44,11 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Social media files (Instagram/Facebook posts) live in social/ so the Buffer scheduler can
+# download them from a public address. They are not web pages, so search engines skip them.
+[[headers]]
+  for = "/social/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "public, max-age=86400"
