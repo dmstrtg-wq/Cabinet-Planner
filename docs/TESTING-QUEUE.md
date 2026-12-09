@@ -751,3 +751,8 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - [ ] Phone loads the smaller frames (images/landing/turn/m00–m71, ~950 KB); desktop the larger (d00–d71, ~2.2 MB), after the page has loaded.
 - [ ] With "Reduce motion" on, it doesn't turn on scroll (drag still works).
 - [ ] Planner: island cabinets flush with the island end no longer flicker/speckle in 3D.
+
+### New MCP logo (built 2026-12-08, push only)
+- [ ] New logo in the top bar and footer of every page, the app sidebar, the sign-in screen, and the Project/Profile headers.
+- [ ] Browser tab shows the new favicon (hard refresh); iPhone "Add to Home Screen" uses apple-touch-icon.png.
+- [ ] Link previews (texts, Facebook) show the new logo in og-image.png (may take a while for caches to refresh).
