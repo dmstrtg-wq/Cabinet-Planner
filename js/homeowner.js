@@ -154,7 +154,7 @@ async function acceptLead(id) {
 // minutes, and when the tab comes back into focus.
 let leadInbox = [], leadAlertCount = null, leadAlertTimer = null;
 function leadsVisibleToMe() {
-  return currentUser && !IS_DEMO && (canAccess('silver') || currentUser.email === LEADS_ADMIN);
+  return currentUser && !IS_DEMO && (canListOnFindAPro() || currentUser.email === LEADS_ADMIN);
 }
 async function refreshLeadAlerts() {
   const btn = document.getElementById('lead-alert-btn');

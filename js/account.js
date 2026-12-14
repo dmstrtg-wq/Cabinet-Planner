@@ -168,6 +168,11 @@ function canAccess(requiredTier) {
   return (TIER_RANK[currentTier()] ?? 0) >= (TIER_RANK[requiredTier] ?? 99);
 }
 
+// Find a Pro launch offer (Dan, 2026-12-14): every account can list on Find a Pro and receive
+// homeowner leads for free during launch. Set to false to put the listing back on Silver and Gold.
+const FREE_LISTING_LAUNCH = true;
+function canListOnFindAPro() { return FREE_LISTING_LAUNCH || canAccess('silver'); }
+
 async function loadCompanyProfile() {
   if (!currentUser) return;
   const { data } = await db.from('company_profiles').select('*').eq('user_id', effectiveOwnerId).single();

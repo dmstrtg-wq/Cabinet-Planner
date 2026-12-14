@@ -1,14 +1,14 @@
 // My Cabinet Planner — js/findapro.js
-// Asks each Gold account owner, once, whether to be listed on Find a Pro (/find-a-pro), where
-// homeowners search by ZIP and send quote requests straight to the company (Dan, 2026-10-08:
-// "the best way to fill this space up initially"). Silver can still turn the listing on in
-// Company Settings. The answer is remembered on the login (user_metadata.findapro_asked).
+// Asks each account owner who can list (every account during the launch offer, otherwise Silver
+// and Gold), once, whether to be listed on Find a Pro (/find-a-pro), where homeowners search by
+// ZIP and send quote requests straight to the company (Dan, 2026-10-08: "the best way to fill
+// this space up initially"). The answer is remembered on the login (user_metadata.findapro_asked).
 // Loaded by app.html as a classic script, before shell.js.
 
 async function maybeAskToList() {
   if (IS_DEMO || HOME_PRO || SHARE_TOKEN || !currentUser) return;
   if (typeof myTeamRole !== 'undefined' && myTeamRole !== 'owner') return;
-  if (!canAccess('gold') || (currentUser.user_metadata || {}).findapro_asked) return;
+  if (!canListOnFindAPro() || (currentUser.user_metadata || {}).findapro_asked) return;
   const { data: listing, error } = await db.from('pro_listings').select('listed, blurb').eq('user_id', effectiveOwnerId).maybeSingle();
   if (error || (listing && listing.listed)) return;
   // Not on top of the tips or another window — try again shortly
@@ -29,7 +29,7 @@ function fapShow(listing) {
   const missing = !cp.company_name || (!cp.phone && !cp.email);
   el.innerHTML = `<div class="modal" style="width:480px;max-width:96vw;">
     <h3>Want homeowners near you to find you?</h3>
-    <p style="font-size:14px;color:#475569;line-height:1.6;margin:0 0 12px;">Your Gold plan includes a listing on <b>Find a Pro</b> (mycabinetplanner.com/find-a-pro). Homeowners who search your area see ${escHtml(cp.company_name || 'your company')} and can send you a quote request. Requests land in your Leads, and you get an email.</p>
+    <p style="font-size:14px;color:#475569;line-height:1.6;margin:0 0 12px;">${canAccess('silver') ? 'Your plan includes a listing' : 'During our launch, you can list your company for free'} on <b>Find a Pro</b> (mycabinetplanner.com/find-a-pro). Homeowners who search your area see ${escHtml(cp.company_name || 'your company')} and can send you a quote request. Requests land in your Leads, and you get an email.</p>
     ${missing ? `<p style="font-size:13px;color:#b45309;margin:0 0 12px;">First add your company name and a phone number or email in Company Settings, so homeowners can reach you.</p>` : `
     <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:6px;">
       <div class="form-group" style="margin:0;"><label for="fap-zip">Your ZIP code</label><input id="fap-zip" class="cp-input" inputmode="numeric" maxlength="5" value="${escHtml(String(cp.zip || '').slice(0, 5))}" style="width:130px;"></div>

@@ -760,3 +760,9 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 ### Crown/riser around angled corner uppers (built 2026-12-14, push only)
 - [ ] 3D: with crown (and/or a riser) on, a Diagonal Corner Wall cabinet gets crown that follows its angled front, mitered into the straight runs on both walls, instead of a square slab over the corner.
 - [ ] Quote: crown and riser feet count the angled piece once (not the square corner on both walls).
+
+### Founding Dealer launch: free Find a Pro listing + discount codes (built 2026-12-14, push only, no SQL)
+One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets every account, Free included, list on Find a Pro, see the Leads tab and get lead alerts during launch. Set it to false in both files to put listing back on Silver/Gold. The "Want homeowners near you to find you?" prompt now asks every account owner who can list (was Gold only) and says listing is free during launch. Checkout now shows an "Add promotion code" box (allow_promotion_codes) for the Founding Dealer codes you create in Stripe. Public copy: Find a Pro page "Get listed free during our launch" (links to /app); landing Leads section adds "Listing is free during our launch." Claude tested locally with a simulated Free account: listing form open, Leads tab shows the "turn on your listing" message, prompt shows the free-launch wording, no console errors.
+- [ ] After push: sign in to a Free test account → Company Settings → Find a Pro Listing → turn it on and save → it appears on /find-a-pro for that ZIP.
+- [ ] In Stripe (dashboard): create the Founding Dealer coupons + promotion codes, then start a Silver checkout and check the "Add promotion code" box takes the code.
+- [ ] A Silver/Gold account still lists and gets leads as before.

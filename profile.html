@@ -1290,7 +1290,7 @@ function setLeadsBadge(n) {
   b.textContent = n; b.style.display = n ? '' : 'none';
 }
 async function countNewLeads() {
-  if (!isLeadsAdmin && !canAccess('silver')) return;
+  if (!isLeadsAdmin && !canListOnFindAPro()) return;
   let q = db.from('leads').select('id', { count: 'exact', head: true }).is('project_id', null).eq('contacted', false);
   if (isLeadsAdmin) q = q.or(`company_id.is.null,company_id.eq.${effectiveOwnerId}`);
   const { count, error } = await q;
@@ -1299,8 +1299,8 @@ async function countNewLeads() {
 async function loadLeads() {
   const emptyEl = document.getElementById('leads-empty');
   const loadingEl = document.getElementById('leads-loading');
-  // A free account can't be listed, so it can't receive leads — show the upsell, not an empty table
-  if (!isLeadsAdmin && !canAccess('silver')) {
+  // An account that can't be listed can't receive leads — show the upsell, not an empty table
+  if (!isLeadsAdmin && !canListOnFindAPro()) {
     loadingEl.style.display = 'none';
     emptyEl.style.display = 'block';
     emptyEl.innerHTML = 'Leads from homeowners in your area come with a <strong>Find a Pro</strong> listing, included on Silver and Gold.<div style="margin-top:12px;"><a href="#subscription" class="btn btn-primary" style="font-size:12px;padding:7px 14px;">See Plans</a></div>';
@@ -1388,7 +1388,7 @@ async function loadProListing() {
 }
 
 function renderProListing() {
-  const locked = !canAccess('silver');
+  const locked = !canListOnFindAPro();
   document.getElementById('pl-locked').style.display = locked ? '' : 'none';
   document.getElementById('pl-form').style.display   = locked ? 'none' : '';
   if (locked) return;
@@ -1479,7 +1479,7 @@ async function zipLatLng(zip) {
 async function saveProListing() {
   const statusEl = document.getElementById('pl-save-status');
   if (myTeamRole !== 'owner') { statusEl.style.color = '#b91c1c'; statusEl.textContent = 'Only the account owner can change the listing.'; return; }
-  if (!canAccess('silver')) { showToast('Find a Pro listings are available on the Silver plan and above.'); return; }
+  if (!canListOnFindAPro()) { showToast('Find a Pro listings are available on the Silver plan and above.'); return; }
   const listed = document.getElementById('pl-listed').checked;
   const zip    = document.getElementById('pl-zip').value.trim();
   const blurb  = document.getElementById('pl-blurb').value.trim();
@@ -1889,6 +1889,11 @@ function currentTier() { return companyProfile.subscription_tier || 'free'; }
 function canAccess(requiredTier) {
   return (TIER_RANK[currentTier()] ?? 0) >= (TIER_RANK[requiredTier] ?? 99);
 } // null = no pending change, '' = explicit removal, string = new data URL
+
+// Find a Pro launch offer (Dan, 2026-12-14): every account can list on Find a Pro and receive
+// homeowner leads for free during launch. Set to false to put the listing back on Silver and Gold.
+const FREE_LISTING_LAUNCH = true;
+function canListOnFindAPro() { return FREE_LISTING_LAUNCH || canAccess('silver'); }
 
 function updateLogoPreview(url) {
   const imgEl = document.getElementById('logo-preview-img');
