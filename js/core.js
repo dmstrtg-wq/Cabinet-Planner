@@ -433,6 +433,13 @@ function dismissDemoBanner() {
   if (typeof fitView === 'function' && state.activeProjectId) fitView(state.viewMode === 'elevation' ? 'elev' : 'floor');
   if (state.viewMode === '3d' && typeof resizeIso3D === 'function') resizeIso3D();
 }
+// "Get listed" on Find a Pro sends companies here with ?listing=1: once they're signed in
+// (or have just made an account), take them straight to their Find a Pro listing settings.
+function goToListingIfAsked() {
+  if (new URLSearchParams(location.search).get('listing') !== '1') return false;
+  window.location.href = '/profile#listing';
+  return true;
+}
 async function handleSignIn() {
   const email    = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
@@ -449,6 +456,7 @@ async function handleSignIn() {
       // Auto-confirmed (email confirmation disabled in Supabase)
       currentUser = data.user;
       btn.disabled = false;
+      if (goToListingIfAsked()) return;
       showApp();
       await resolveTeamContext();
       await loadAccountData();
@@ -472,6 +480,7 @@ async function handleSignIn() {
     window.location.href = `/profile?checkout=${planParam}`;
     return;
   }
+  if (goToListingIfAsked()) return;
   showApp();
   await resolveTeamContext();
   await loadAccountData();

@@ -127,6 +127,7 @@ document.addEventListener('keydown', e => {
   const { data: { session } } = await db.auth.getSession();
   if (session) {
     currentUser = session.user;
+    if (goToListingIfAsked()) return;
     showApp();
     await resolveTeamContext();
     await loadAccountData();

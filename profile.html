@@ -383,7 +383,7 @@ body.a11y-high-contrast{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#c
 <div id="auth-gate">
   <h2>Sign in to view your profile</h2>
   <p>Your profile is only available to signed-in subscribers.</p>
-  <a href="/app" class="hdr-btn hdr-btn-primary" style="display:inline-flex;">Go to Sign In</a>
+  <a href="/app" id="auth-gate-link" class="hdr-btn hdr-btn-primary" style="display:inline-flex;">Go to Sign In</a>
 </div>
 
 <div class="page" id="profile-page" style="display:none;">
@@ -609,7 +609,7 @@ body.a11y-high-contrast{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#c
           </div>
         </div>
 
-        <div class="section">
+        <div class="section" id="find-a-pro-listing" style="scroll-margin-top:80px;">
           <div class="section-head">
             <div class="section-title">Find a Pro Listing</div>
             <span id="pl-save-status" style="font-size:12px;font-weight:600;"></span>
@@ -1266,7 +1266,12 @@ function setActiveTab(tab) {
   if (typeof maybeTips === 'function') maybeTips('profile-' + tab);   // first-time tips (js/tips.js)
 }
 function applyHashTab() {
-  const tab = (location.hash || '#overview').slice(1);
+  let tab = (location.hash || '#overview').slice(1);
+  // #listing (from "Get listed" on Find a Pro) = the Company tab, scrolled to the Find a Pro listing
+  if (tab === 'listing') {
+    tab = 'company';
+    setTimeout(() => { const el = document.getElementById('find-a-pro-listing'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
+  }
   const valid = ['overview','projects','calendar','company','files','team','subscription','billing','leads'];
   setActiveTab((valid.includes(tab) && !tabRestrictedForRole(tab)) ? tab : 'overview');
 }
@@ -2316,6 +2321,7 @@ async function init() {
   if (!session) {
     document.getElementById('loading').style.display = 'none';
     document.getElementById('auth-gate').style.display = 'block';
+    if (location.hash === '#listing') document.getElementById('auth-gate-link').href = '/app?listing=1';   // come back to the listing after signing in
     return;
   }
   const user = session.user;

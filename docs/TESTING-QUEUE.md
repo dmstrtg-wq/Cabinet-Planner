@@ -766,3 +766,9 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] After push: sign in to a Free test account → Company Settings → Find a Pro Listing → turn it on and save → it appears on /find-a-pro for that ZIP.
 - [ ] In Stripe (dashboard): create the Founding Dealer coupons + promotion codes, then start a Silver checkout and check the "Add promotion code" box takes the code.
 - [ ] A Silver/Gold account still lists and gets leads as before.
+
+### "Get listed" on Find a Pro goes to the listing settings (built 2026-12-14, push only)
+- [ ] Signed out: Find a Pro → "Get listed free during our launch" → sign in → lands on My Profile → Company, scrolled to "Find a Pro Listing" (not the planner).
+- [ ] Same with a brand-new account (Create Free Account).
+- [ ] Already signed in: the link goes straight to the listing section.
+- [ ] Plain Sign In (no link) still opens the planner as before.
