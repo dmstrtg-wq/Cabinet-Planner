@@ -756,3 +756,7 @@ Claude tested locally at desktop width: every Show checkbox (incl. Work triangle
 - [ ] New logo in the top bar and footer of every page, the app sidebar, the sign-in screen, and the Project/Profile headers.
 - [ ] Browser tab shows the new favicon (hard refresh); iPhone "Add to Home Screen" uses apple-touch-icon.png.
 - [ ] Link previews (texts, Facebook) show the new logo in og-image.png (may take a while for caches to refresh).
+
+### Crown/riser around angled corner uppers (built 2026-12-14, push only)
+- [ ] 3D: with crown (and/or a riser) on, a Diagonal Corner Wall cabinet gets crown that follows its angled front, mitered into the straight runs on both walls, instead of a square slab over the corner.
+- [ ] Quote: crown and riser feet count the angled piece once (not the square corner on both walls).

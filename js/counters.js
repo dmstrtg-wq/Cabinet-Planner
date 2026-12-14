@@ -380,16 +380,17 @@ function buildCountersAndTrim3D(r, p) {
   if (layers.uppers && (ct.crown || riserOn)) {
     const mat = new THREE.MeshStandardMaterial({ color: shade3D(doorStyleInfo(p.style).swatch, -6), roughness: 0.5 });
     const riserMat = new THREE.MeshStandardMaterial({ color: shade3D(doorStyleInfo(p.style).swatch, -2), roughness: 0.5 }), lineKit = {};
+    const done = new Set(), line = m => { if (m && typeof outlineMesh3D === 'function') outlineMesh3D(m, lineKit); };
+    // A strip along the wall, cut back around any angled corner upper, which gets its own piece
+    const strip = (run, A, B, depth, y, h, m, key, outline) => {
+      const d = trimAroundDiag(r, run, A, B, depth);
+      if (d.B - d.A > 0.01) { const R = wallStripRect(r, run.wall, d.A, d.B, depth); if (R) { const s = _shapeBox3D(g, m, R, y, h); if (outline) line(s); } }
+      d.pieces.forEach(pc => { if (done.has(key + pc.id)) return; done.add(key + pc.id); const s = _prism3D(g, m, pc.pts, y, h); if (outline) line(s); });
+    };
     crownRuns(r).forEach(run => {
       const t = runTrim(ct, r, run);
-      if (t.rise > 0.01) {
-        const R = wallStripRect(r, run.wall, t.riserA, t.riserB, run.depth + FRONT_T);
-        if (R) { const m = _shapeBox3D(g, riserMat, R, run.top, t.rise); if (m && typeof outlineMesh3D === 'function') outlineMesh3D(m, lineKit); }
-      }
-      if (ct.crown && t.crownFits) {
-        const R = wallStripRect(r, run.wall, t.crownA, t.crownB, run.depth + FRONT_T + CROWN_PROJ);
-        if (R) _shapeBox3D(g, mat, R, t.crownBottom, CROWN_H);
-      }
+      if (t.rise > 0.01) strip(run, t.riserA, t.riserB, run.depth + FRONT_T, run.top, t.rise, riserMat, 'r', true);
+      if (ct.crown && t.crownFits) strip(run, t.crownA, t.crownB, run.depth + FRONT_T + CROWN_PROJ, t.crownBottom, CROWN_H, mat, 'c', false);
     });
   }
   if (layers.uppers && ct.lightRail) {
@@ -457,6 +458,37 @@ function drawElevCountersAndTrim(ctx, r, p, wall, scale, floorY, eX, PDF) {
   }
 }
 
+// Angled corner uppers (Diagonal Corner Wall, DCW): the crown and riser follow the angled
+// front instead of squaring off the corner (sister, 2026-12-14). A run that covers one stops
+// its straight strip a little past the cabinet, and a five-sided piece fills the corner,
+// mitered to the straight runs. `stripDepth` = how far the strip reaches from the wall.
+function diagCornersOnRun(r, run) {
+  const out = [];
+  (r.cabinets || []).forEach(c => {
+    if (c.type !== 'diagWall') return;
+    const ci = cornerInfo(r, c); if (!ci || !ci.w2) return;
+    let a, atStart;
+    if (run.wall === c.wall) { a = c.offset || 0; atStart = ci.atStart; }
+    else if (run.wall === ci.w2) { a = ci.w2Off; atStart = ci.w2AtStart; }
+    else return;
+    const b = a + c.width;
+    if (run.a > a + 0.5 || run.b < b - 0.5) return;                            // not part of this run
+    if (Math.abs(itemVerticalRange(c)[1] - run.top) > 0.5) return;            // a different top height
+    out.push({ cab: c, ci, a, b, atStart });
+  });
+  return out;
+}
+function trimAroundDiag(r, run, A, B, stripDepth) {
+  const pieces = [];
+  diagCornersOnRun(r, run).forEach(d => {
+    const S = d.ci.S, L = d.ci.leg, e = Math.max(0, stripDepth - L), Sx = S + e * (Math.SQRT2 - 1);
+    if (d.atStart) A = Math.max(A, d.a + Sx); else B = Math.min(B, d.b - Sx);
+    pieces.push({ id: d.cab.id, pts: [[0, 0], [Sx, 0], [Sx, L + e], [L + e, Sx], [0, Sx]].map(q => cornerPt(d.ci, q[0], q[1])),
+      front: Math.SQRT2 * Math.max(0, Sx - L - e) });                         // the angled face, in inches
+  });
+  return { A, B, pieces };
+}
+
 // ════════════════════════════
 // CROWN & RISER ON THE QUOTE (linear feet)
 // ════════════════════════════
@@ -467,12 +499,15 @@ function crownRiserFootage(p) {
   if (!p) return [];
   const ct = projectCounter(p), out = new Map();
   const add = (key, kind, h, inches) => { const e = out.get(key) || { key, kind, h, inches: 0 }; e.inches += inches; out.set(key, e); };
-  p.rooms.forEach(r => crownRuns(r).forEach(run => {
+  p.rooms.forEach(r => { const seen = new Set(); crownRuns(r).forEach(run => {
     const t = runTrim(ct, r, run);
     const ends = (run.startFree ? 1 : 0) + (run.endFree ? 1 : 0);
-    if (ct.crown && t.crownFits) add('crown', 'crownMolding', null, (t.crownB - t.crownA) + ends * (run.depth + FRONT_T + CROWN_PROJ));
-    if (t.rise > 0.01) { const h = Math.round(t.rise * 8) / 8; add('riser:' + h, 'riser', h, (t.riserB - t.riserA) + ends * (run.depth + FRONT_T)); }
-  }));
+    // An angled corner upper: the straight runs stop short of it, plus its angled face once
+    const along = (A, B, depth, key) => { const d = trimAroundDiag(r, run, A, B, depth);
+      let x = Math.max(0, d.B - d.A); d.pieces.forEach(pc => { if (!seen.has(key + pc.id)) { seen.add(key + pc.id); x += pc.front; } }); return x; };
+    if (ct.crown && t.crownFits) add('crown', 'crownMolding', null, along(t.crownA, t.crownB, run.depth + FRONT_T + CROWN_PROJ, 'c') + ends * (run.depth + FRONT_T + CROWN_PROJ));
+    if (t.rise > 0.01) { const h = Math.round(t.rise * 8) / 8; add('riser:' + h, 'riser', h, along(t.riserA, t.riserB, run.depth + FRONT_T, 'r') + ends * (run.depth + FRONT_T)); }
+  }); });
   return [...out.values()].sort((a, b) => (a.kind === b.kind ? (a.h || 0) - (b.h || 0) : a.kind === 'crownMolding' ? -1 : 1));
 }
 // Price per foot from the company's price list, in the project's finish. A list prices crown and
