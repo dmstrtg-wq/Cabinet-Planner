@@ -772,3 +772,11 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] Same with a brand-new account (Create Free Account).
 - [ ] Already signed in: the link goes straight to the listing section.
 - [ ] Plain Sign In (no link) still opens the planner as before.
+
+### Realistic floors, countertops and backsplash with color choices (built 2026-12-15, push only)
+- [ ] 3D, Floor: Wood / LVP / Tile each show realistic boards or 12" × 24" tile; color swatches + color picker appear next to the floor menu and change the floor color.
+- [ ] Countertop & Trim: Granite / Quartz / Butcher block / Laminate each have swatches + a color picker; granite in any shade looks like stone.
+- [ ] Backsplash menu: No backsplash, 4", Subway tile (full height), Painted wall (no tile). Tile and painted show swatches + a color picker.
+- [ ] Elevation view and PDF show the chosen counter and backsplash colors.
+- [ ] Colors save with the project (reload and check).
+- [ ] An older project that had "Full-height tile backsplash" still shows subway tile.

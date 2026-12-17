@@ -296,6 +296,10 @@
               <select id="floor-sel" class="cp-select cam-select" aria-label="Floor" onchange="setScene('floor', this.value)">
                 <option value="plain">Floor: Plain</option><option value="wood">Floor: Wood</option><option value="tile">Floor: Tile</option><option value="lvp">Floor: LVP</option>
               </select>
+              <span id="floor-color-wrap" class="fin-row fin-row-inline" style="display:none">
+                <span id="floor-swatches" class="fin-swatches"></span>
+                <input type="color" id="floor-color" class="fin-picker" aria-label="Floor color" title="Pick any floor color." oninput="finishColor('floor', this.value, true)" onchange="finishColor('floor', this.value)">
+              </span>
             </div>
             <button id="snap-add-btn" class="toolbar-btn snap-btn" onclick="addQuoteSnapshot()" title="Put this exact view on the quote in your PDF (up to 3)">📷 Add to quote</button>
             <span class="cam-hint">Drag to rotate · scroll to zoom · right-drag to pan</span>
@@ -334,9 +338,17 @@
           <select id="ct-material" class="cp-select" aria-label="Countertop material" onchange="setCountertop('material', this.value)">
             <option value="quartz">Quartz</option><option value="granite">Granite</option><option value="butcher">Butcher block</option><option value="laminate">Laminate</option>
           </select>
+          <div class="fin-row">
+            <span id="ct-swatches" class="fin-swatches"></span>
+            <input type="color" id="ct-color" class="fin-picker" aria-label="Countertop color" title="Pick any countertop color." oninput="finishColor('counter', this.value, true)" onchange="finishColor('counter', this.value)">
+          </div>
           <select id="ct-backsplash" class="cp-select" aria-label="Backsplash" onchange="setCountertop('backsplash', this.value)">
-            <option value="none">No backsplash</option><option value="4in">4" backsplash (countertop material)</option><option value="full">Full-height tile backsplash</option>
+            <option value="none">No backsplash</option><option value="4in">4" backsplash (countertop material)</option><option value="subway">Subway tile, full height</option><option value="painted">Painted wall, no tile</option>
           </select>
+          <div class="fin-row" id="bs-color-row" style="display:none">
+            <span id="bs-swatches" class="fin-swatches"></span>
+            <input type="color" id="bs-color" class="fin-picker" aria-label="Backsplash color" title="Pick any backsplash color." oninput="finishColor('backsplash', this.value, true)" onchange="finishColor('backsplash', this.value)">
+          </div>
           <label class="ct-check"><input type="checkbox" id="ct-crown" onchange="setCountertop('crown', this.checked)"> Crown molding on uppers and tall cabinets</label>
           <select id="ct-riser" class="cp-select" aria-label="Riser under the crown" title="A riser is a flat board on top of the cabinets that lifts the crown closer to the ceiling." onchange="setCountertop('riser', this.value)">
             <option value="none">No riser</option><option value="2">2" riser</option><option value="3">3" riser</option><option value="4">4" riser</option><option value="6">6" riser</option><option value="ceiling">Riser up to the ceiling</option>
@@ -1155,6 +1167,7 @@
 <script src="/js/fillgap.js" data-categories="essential"></script>
 <script src="/js/orderlist.js" data-categories="essential"></script>
 <script src="/js/fronts3d.js" data-categories="essential"></script>
+<script src="/js/finishes.js" data-categories="essential"></script>
 <script src="/js/counters.js" data-categories="essential"></script>
 <script src="/js/camera3d.js" data-categories="essential"></script>
 <script src="/js/snapshots.js" data-categories="essential"></script>

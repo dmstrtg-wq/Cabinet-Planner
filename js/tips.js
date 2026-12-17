@@ -70,7 +70,7 @@ const TIP_SETS = {
     { el: 'button[onclick="setCameraPreset(\'hero\')"]', also: ['button[onclick="setCameraPreset(\'overhead\')"]'], title: 'Camera presets',
       body: 'Jump to a 3/4 view, a view from the doorway at eye height, a view straight at any wall, or a view from overhead.' },
     { el: '#light-sel', also: ['#floor-sel'], title: 'Lighting and floor',
-      body: 'Choose daylight or evening light, and a floor that looks like the customer\'s.' },
+      body: 'Choose daylight or evening light, and a floor that looks like the customer\'s. Pick a floor color from the swatches or the color picker.' },
     { el: '#style-current', title: 'Door style',
       body: 'Change the finish for the whole project and watch the 3D view update. To make one cabinet different, double-click it.' },
     { el: '#snap-add-btn', tier: 'silver', title: 'Add to quote',

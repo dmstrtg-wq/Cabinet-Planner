@@ -34,6 +34,12 @@ function syncScenePanel() {
   const sc = projectScene(activeProj());
   const l = document.getElementById('light-sel'); if (l) l.value = sc.lighting;
   const f = document.getElementById('floor-sel'); if (f) f.value = sc.floor;
+  const fc = document.getElementById('floor-color'), fw = document.getElementById('floor-color-wrap');
+  if (fw) fw.style.display = sc.floor === 'plain' || !FLOOR_FINISHES[sc.floor] ? 'none' : '';
+  if (fc && FLOOR_DEFAULT_COLORS[sc.floor]) {
+    fc.value = floorColor(sc);
+    renderFinishSwatches('floor-swatches', 'floor-color', 'floor', FLOOR_COLOR_PRESETS[sc.floor], floorColor(sc));
+  }
   const w = document.getElementById('cam-wall'), r = activeRoom();
   if (w && r) w.innerHTML = '<option value="">Face a wall…</option>' + roomWalls(r)
     .filter(x => wallLength(r, x) > 0).map(x => `<option value="${x}">${escHtml(wallName(r, x))}</option>`).join('');
@@ -51,53 +57,18 @@ function render3DNow() { if (iso3D) { updateCutaway(); iso3D.renderer.render(iso
 // ════════════════════════════
 // FLOOR FINISHES
 // ════════════════════════════
-// Each texture covers 48" × 48" of floor; the floor mesh repeats it to scale.
-const FLOOR_TILE_IN = 48;
-const _floorTex = {};
-function floorTexture(kind) {
-  if (_floorTex[kind] && _floorTex[kind].image) return _floorTex[kind];
-  const S = 256, px = S / FLOOR_TILE_IN;     // pixels per inch
-  const c = document.createElement('canvas'); c.width = c.height = S;
-  const x = c.getContext('2d');
-  const planks = (width, tones, seam) => {
-    x.fillStyle = tones[0]; x.fillRect(0, 0, S, S);          // base color under everything
-    const tone = n => tones[((n % tones.length) + tones.length) % tones.length];   // n can be negative
-    for (let row = 0; row * width * px < S; row++) {
-      let pos = -((row * 37) % 48) * px;     // stagger the end joints
-      while (pos < S) {
-        const k = row * 17 + Math.round(pos / px) * 3;
-      const len = (40 + (((k % 44) + 44) % 44)) * px;         // 40–84" boards (always positive — pos starts negative)
-        x.fillStyle = tone(row + Math.round(pos / px));
-        x.fillRect(pos, row * width * px, len, width * px);
-        for (let gr = 0; gr < 5; gr++) { x.fillStyle = 'rgba(70,45,20,0.06)'; x.fillRect(pos, row * width * px + (gr + 0.5) * width * px / 5, len, 1); }
-        x.fillStyle = seam; x.fillRect(pos, row * width * px, 1, width * px);
-        pos += len;
-      }
-      x.fillStyle = seam; x.fillRect(0, row * width * px, S, 1);
-    }
-  };
-  // Board tones stay close together — real floors read as one color with subtle variation
-  if (kind === 'wood') planks(5, ['#b08860', '#aa835b', '#b48c64', '#a8815a'], 'rgba(70,45,20,0.28)');
-  else if (kind === 'lvp') planks(7, ['#b8aa95', '#b3a590', '#bdaf9b', '#b0a28c'], 'rgba(80,70,55,0.25)');
-  else if (kind === 'tile') {
-    x.fillStyle = '#b9b6b0'; x.fillRect(0, 0, S, S);            // grout
-    const t = 12 * px, g = 0.25 * px;
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
-      x.fillStyle = ['#e9e6e0', '#e3e0d9', '#edeae4'][(i * 3 + j) % 3];
-      x.fillRect(i * t + g, j * t + g, t - 2 * g, t - 2 * g);
-    }
-  }
-  const tex = new THREE.CanvasTexture(c); tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  return (_floorTex[kind] = tex);
-}
+// Textures come from finishes.js (floorFinishTexture), drawn to scale in the chosen color.
 // Material for the floor. `planeW/planeD` given → PlaneGeometry (UVs 0..1); otherwise
 // ShapeGeometry (UVs are inches).
+// The floor's color: the one picked for this finish, or its default (finishes.js)
+function floorColor(sc) { return (sc.floorColors && sc.floorColors[sc.floor]) || FLOOR_DEFAULT_COLORS[sc.floor]; }
 function floorMaterial(p, planeW, planeD) {
-  const kind = projectScene(p).floor;
+  const sc = projectScene(p), kind = sc.floor;
   if (kind === 'plain' || !FLOOR_FINISHES[kind]) return new THREE.MeshStandardMaterial({ color: 0xE8EDF2, roughness: 0.95 });
-  const t = floorTexture(kind).clone(); t.needsUpdate = true;
-  if (planeW) t.repeat.set(planeW / FLOOR_TILE_IN, planeD / FLOOR_TILE_IN); else t.repeat.set(1 / FLOOR_TILE_IN, 1 / FLOOR_TILE_IN);
-  return new THREE.MeshStandardMaterial({ map: t, roughness: kind === 'tile' ? 0.45 : 0.7 });
+  const fin = floorFinishTexture(kind, floorColor(sc)), IN = fin.inches;
+  const t = fin.tex.clone(); t.needsUpdate = true;
+  if (planeW) t.repeat.set(planeW / IN, planeD / IN); else t.repeat.set(1 / IN, 1 / IN);
+  return new THREE.MeshStandardMaterial({ map: t, roughness: kind === 'tile' ? 0.32 : kind === 'lvp' ? 0.6 : 0.5 });
 }
 
 // ════════════════════════════

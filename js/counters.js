@@ -16,10 +16,16 @@
 // ════════════════════════════
 const COUNTER_MATERIALS = {
   quartz:   { label: 'Quartz',        base: '#ece9e3', specks: ['#d6d0c6', '#ffffff', '#c4bdb1'], density: 0.12 },
-  granite:  { label: 'Granite',       base: '#6a645d', specks: ['#2f2b28', '#958c81', '#c2b9ad', '#1f1c1a'], density: 0.55 },
+  granite:  { label: 'Granite',       base: '#4a4a4b', specks: ['#2f2b28', '#958c81', '#c2b9ad', '#1f1c1a'], density: 0.55 },
   butcher:  { label: 'Butcher block', base: '#b98a55', strips: true },
   laminate: { label: 'Laminate',      base: '#d6d2ca' },
 };
+// The chosen color for the project's countertop material (each material keeps its own), and the
+// backsplash: 'none', '4in' (countertop material), 'subway' (tile) or 'painted' (a painted wall),
+// both full height. Older projects saved 'full', which is subway tile.
+function counterColor(ct) { return (ct.colors && ct.colors[ct.material]) || (COUNTER_MATERIALS[ct.material] || COUNTER_MATERIALS.quartz).base; }
+function backsplashKind(ct) { return ct.backsplash === 'full' ? 'subway' : (ct.backsplash || 'none'); }
+function backsplashColor(ct) { const k = backsplashKind(ct); return (ct.bsColors && ct.bsColors[k]) || BACKSPLASH_DEFAULT_COLORS[k] || '#f2f0eb'; }
 const COUNTER_T = 1.5, COUNTER_FRONT = 1, COUNTER_SIDE = 1, END_PANEL_T = 0.75, TOE_RECESS = 3;
 const CROWN_H = 3, CROWN_PROJ = 2, LIGHT_RAIL_H = 1.5;
 
@@ -218,8 +224,8 @@ function updateCountertopStats(p) {
 const BACKSPLASH_4 = 4, BACKSPLASH_FULL = 18;
 // → [{ a, b, y0, y1 }] pieces along `wall` for one countertop run, in inches
 function backsplashPieces(r, p, run) {
-  const kind = projectCounter(p).backsplash;
-  if (kind !== '4in' && kind !== 'full') return [];
+  const kind = backsplashKind(projectCounter(p));
+  if (kind !== '4in' && kind !== 'subway' && kind !== 'painted') return [];
   const y0 = run.top + COUNTER_T;
   const a = run.cabA ?? run.a, b = run.cabB ?? run.b;   // along the cabinets (not the countertop's end overhang)
   if (kind === '4in') return [{ a, b, y0, y1: y0 + BACKSPLASH_4 }];
@@ -247,48 +253,10 @@ function backsplashPieces(r, p, run) {
   }
   return out;
 }
-let _tileTex = null;
-function tileTexture() {
-  if (_tileTex && _tileTex.image) return _tileTex;
-  const c = document.createElement('canvas'); c.width = 128; c.height = 64;   // 2 rows of 3×6 subway tile, 6"×3"
-  const x = c.getContext('2d');
-  x.fillStyle = '#c9c5bd'; x.fillRect(0, 0, 128, 64);                         // grout
-  x.fillStyle = '#f3f1ec';
-  for (let row = 0; row < 2; row++) for (let col = -1; col < 3; col++) {
-    const ox = col * 64 + (row % 2 ? 32 : 0);
-    x.fillRect(ox + 1.5, row * 32 + 1.5, 61, 29);
-  }
-  _tileTex = new THREE.CanvasTexture(c); _tileTex.wrapS = _tileTex.wrapT = THREE.RepeatWrapping;
-  return _tileTex;
-}
 
 // ════════════════════════════
 // 3D
 // ════════════════════════════
-const _counterTex = {};
-function counterTexture(key) {
-  if (_counterTex[key] && _counterTex[key].image) return _counterTex[key];
-  const m = COUNTER_MATERIALS[key] || COUNTER_MATERIALS.quartz;
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const x = c.getContext('2d');
-  x.fillStyle = m.base; x.fillRect(0, 0, 128, 128);
-  if (m.specks) {
-    for (let i = 0; i < 128 * 128 * m.density / 6; i++) {
-      x.fillStyle = m.specks[i % m.specks.length]; x.globalAlpha = 0.35 + Math.random() * 0.5;
-      x.fillRect(Math.random() * 128, Math.random() * 128, 1 + Math.random() * 1.6, 1 + Math.random() * 1.6);
-    }
-    x.globalAlpha = 1;
-  }
-  if (m.strips) {
-    for (let s = 0; s < 128; s += 16) {          // glued-up strips, alternating tone, with grain
-      x.fillStyle = `rgba(${s % 32 ? '120,80,40' : '255,235,200'},0.12)`; x.fillRect(0, s, 128, 16);
-      x.fillStyle = 'rgba(80,50,20,0.25)'; x.fillRect(0, s, 128, 0.7);
-      for (let g = 0; g < 6; g++) { x.fillStyle = 'rgba(90,60,30,0.08)'; x.fillRect(0, s + 2 + g * 2.3, 128, 0.6); }
-    }
-  }
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  return (_counterTex[key] = t);
-}
 function _box3D(group, mat, x, y, z, w, h, d, opts = {}) {
   if (w <= 0.01 || h <= 0.01 || d <= 0.01) return null;
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
@@ -326,13 +294,17 @@ function _prism3D(group, mat, pts, y, h, opts = {}) {
 function buildCountersAndTrim3D(r, p) {
   const g = new THREE.Group();
   const ct = projectCounter(p);
-  const tex = counterTexture(ct.material);
+  const fin = counterFinishTexture(ct.material, counterColor(ct)), IN = fin.inches;
+  const rough = ct.material === 'butcher' ? 0.62 : ct.material === 'laminate' ? 0.5 : ct.material === 'granite' ? 0.22 : 0.28;
+  // Texture to scale (one tile per IN inches). Butcher-block strips run along the longer side.
   const counterMat = (w, d) => {
-    const t = tex.clone(); t.needsUpdate = true; t.repeat.set(Math.max(1, w / 24), Math.max(1, d / 24));
-    return new THREE.MeshStandardMaterial({ map: t, roughness: ct.material === 'butcher' ? 0.75 : ct.material === 'laminate' ? 0.6 : 0.3, metalness: 0.02 });
+    const t = fin.tex.clone(); t.needsUpdate = true;
+    if (d > w) { t.center.set(0.5, 0.5); t.rotation = Math.PI / 2; t.repeat.set(d / IN, w / IN); }
+    else t.repeat.set(w / IN, d / IN);
+    return new THREE.MeshStandardMaterial({ map: t, roughness: rough, metalness: 0.02 });
   };
-  // A mitered top's texture coordinates are in inches: one texture tile per 24"
-  const counterMatInches = () => { const m = counterMat(1, 1); m.map.repeat.set(1 / 24, 1 / 24); return m; };
+  // A mitered top's texture coordinates are in inches
+  const counterMatInches = () => { const m = counterMat(1, 1); m.map.rotation = 0; m.map.repeat.set(1 / IN, 1 / IN); return m; };
   const show = layers.bases;
   if (show) {
     counterRuns(r).forEach(run => {
@@ -354,11 +326,14 @@ function buildCountersAndTrim3D(r, p) {
     // Backsplash: a thin layer on the wall above each run
     counterRuns(r).forEach(run => backsplashPieces(r, p, run).forEach(pc => {
       const R = wallStripRect(r, run.wall, pc.a, pc.b, 0.4); if (!R) return;
-      let mat;
-      if (ct.backsplash === 'full') {
-        const t = tileTexture().clone(); t.needsUpdate = true;
-        t.repeat.set(Math.max(R.w, R.h) / 12, (pc.y1 - pc.y0) / 6);   // 12" texture = two 6" tiles across, 6" = two 3" rows
-        mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.25, metalness: 0.02 });
+      let mat; const bk = backsplashKind(ct);
+      if (bk === 'subway') {
+        const st = subwayTileTexture(backsplashColor(ct)), t = st.tex.clone(); t.needsUpdate = true;
+        t.repeat.set(Math.max(R.w, R.h) / st.w, (pc.y1 - pc.y0) / st.h);      // to scale: 3" × 6" tiles
+        t.offset.set(0, 0);
+        mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.16, metalness: 0.02 });
+      } else if (bk === 'painted') {
+        mat = new THREE.MeshStandardMaterial({ color: backsplashColor(ct), roughness: 0.85 });
       } else mat = counterMat(Math.max(R.w, R.h), pc.y1 - pc.y0);
       _shapeBox3D(g, mat, R, pc.y0, pc.y1 - pc.y0, { cast: false });
     }));
@@ -407,7 +382,7 @@ function buildCountersAndTrim3D(r, p) {
 // ELEVATION
 // ════════════════════════════
 function drawElevCountersAndTrim(ctx, r, p, wall, scale, floorY, eX, PDF) {
-  const ct = projectCounter(p), mat = COUNTER_MATERIALS[ct.material] || COUNTER_MATERIALS.quartz;
+  const ct = projectCounter(p), mat = { base: counterColor(ct) }, bk = backsplashKind(ct), bsCol = backsplashColor(ct);
   const band = (a, b, bottom, top, fill, stroke) => {
     const x = eX(a, b - a), y = floorY - top * scale;
     ctx.fillStyle = fill; ctx.fillRect(x, y, (b - a) * scale, (top - bottom) * scale);
@@ -430,14 +405,14 @@ function drawElevCountersAndTrim(ctx, r, p, wall, scale, floorY, eX, PDF) {
     endPanels(r).filter(pn => pn.wall === wall && pn.bottom < 40).forEach(pn => band(pn.a, pn.b, pn.bottom, pn.top, finish, PDF ? '#1a1a1a' : '#64748B'));
     counterRuns(r).filter(run => run.wall === wall).forEach(run => {
       band(run.fullA, run.fullB, run.top, run.top + COUNTER_T, PDF ? '#E5E5E5' : mat.base, PDF ? '#1a1a1a' : '#475569');
-      // Backsplash: 4" in the counter color, or tile (light, with a subway-tile pattern)
+      // Backsplash: 4" in the counter color, subway tile (with the tile pattern) or a painted wall
       backsplashPieces(r, p, run).forEach(pc => {
-        const full = ct.backsplash === 'full';
-        band(pc.a, pc.b, pc.y0, pc.y1, PDF ? (full ? '#F7F7F7' : '#EFEFEF') : (full ? '#F3F1EC' : mat.base), PDF ? '#555555' : '#94A3B8');
+        const full = bk === 'subway';
+        band(pc.a, pc.b, pc.y0, pc.y1, PDF ? (full ? '#F7F7F7' : '#EFEFEF') : (bk === '4in' ? mat.base : bsCol), PDF ? '#555555' : '#94A3B8');
         if (full) {
           const x0 = eX(pc.a, pc.b - pc.a), x1 = x0 + (pc.b - pc.a) * scale, yb = floorY - pc.y0 * scale, yt = floorY - pc.y1 * scale;
           ctx.save(); ctx.beginPath(); ctx.rect(x0, yt, x1 - x0, yb - yt); ctx.clip();
-          ctx.strokeStyle = PDF ? '#CCCCCC' : 'rgba(148,163,184,0.45)'; ctx.lineWidth = 0.6;
+          ctx.strokeStyle = PDF ? '#CCCCCC' : (finLum(finRgb(bsCol)) > 0.5 ? 'rgba(100,110,125,0.45)' : 'rgba(230,230,230,0.55)'); ctx.lineWidth = 0.6;
           for (let row = 0, yy = yb; yy > yt; row++, yy -= 3 * scale) {
             ctx.beginPath(); ctx.moveTo(x0, yy); ctx.lineTo(x1, yy); ctx.stroke();
             for (let xx = x0 + (row % 2 ? 3 : 0) * scale; xx < x1; xx += 6 * scale) { ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy - 3 * scale); ctx.stroke(); }
@@ -552,6 +527,32 @@ function crownRiserTotal(p) { return crownRiserLines(p).reduce((t, l) => t + (l.
 // ════════════════════════════
 // PANEL: Countertop & Trim
 // ════════════════════════════
+// Color of a finish, from the swatches or the color picker. `live` = the picker is still being
+// dragged: redraw (at most every 150 ms) but save once it's let go.
+let _finLiveTimer = null;
+function finishColor(target, hex, live) {
+  const p = activeProj(); if (!p || !/^#[0-9a-f]{6}$/i.test(hex)) return;
+  if (target === 'floor') {
+    const sc = projectScene(p); p.scene = { ...sc, floorColors: { ...(sc.floorColors || {}), [sc.floor]: hex } };
+  } else {
+    const ct = projectCounter(p);
+    if (target === 'counter') p.countertop = { ...ct, colors: { ...(ct.colors || {}), [ct.material]: hex } };
+    else p.countertop = { ...ct, bsColors: { ...(ct.bsColors || {}), [backsplashKind(ct)]: hex } };
+  }
+  const redraw = () => { _finLiveTimer = null; if (state.viewMode === '3d') renderIsometric(); else renderAll(); };
+  if (live) { if (!_finLiveTimer) _finLiveTimer = setTimeout(redraw, 150); return; }
+  clearTimeout(_finLiveTimer); _finLiveTimer = null;
+  persist(); syncCountertopPanel(); if (typeof syncScenePanel === 'function') syncScenePanel();
+  renderAll(); if (state.viewMode === '3d') renderIsometric();
+}
+// Swatch buttons + the color picker for one finish
+function renderFinishSwatches(elId, pickerId, target, presets, current) {
+  const el = document.getElementById(elId), pk = document.getElementById(pickerId);
+  if (pk) pk.value = current;
+  if (!el) return;
+  el.innerHTML = (presets || []).map(([label, hex]) =>
+    `<button type="button" class="fin-swatch${hex.toLowerCase() === String(current).toLowerCase() ? ' active' : ''}" style="background:${hex}" title="${escHtml(label)}" aria-label="${escHtml(label)}" onclick="finishColor('${target}', '${hex}')"></button>`).join('');
+}
 function setCountertop(key, value) {
   const p = activeProj(); if (!p) return;
   p.countertop = { ...projectCounter(p), [key]: value };
@@ -562,7 +563,11 @@ function syncCountertopPanel() {
   const p = activeProj(); if (!p) return;
   const ct = projectCounter(p);
   const sel = document.getElementById('ct-material'); if (sel) sel.value = ct.material;
-  const bs = document.getElementById('ct-backsplash'); if (bs) bs.value = ct.backsplash || 'none';
+  const bs = document.getElementById('ct-backsplash'); if (bs) bs.value = backsplashKind(ct);
+  renderFinishSwatches('ct-swatches', 'ct-color', 'counter', COUNTER_COLOR_PRESETS[ct.material], counterColor(ct));
+  const bk = backsplashKind(ct), bsRow = document.getElementById('bs-color-row');
+  if (bsRow) bsRow.style.display = bk === 'subway' || bk === 'painted' ? '' : 'none';
+  if (bk === 'subway' || bk === 'painted') renderFinishSwatches('bs-swatches', 'bs-color', 'backsplash', BACKSPLASH_COLOR_PRESETS[bk], backsplashColor(ct));
   const cr = document.getElementById('ct-crown'); if (cr) cr.checked = !!ct.crown;
   const rs = document.getElementById('ct-riser'); if (rs) rs.value = RISER_CHOICES.includes(String(ct.riser)) ? String(ct.riser) : 'none';
   const lr = document.getElementById('ct-lightrail'); if (lr) lr.checked = !!ct.lightRail;
