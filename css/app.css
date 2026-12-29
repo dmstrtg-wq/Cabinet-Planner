@@ -465,6 +465,17 @@ body.a11y-reduce-motion *, body.a11y-reduce-motion *::before, body.a11y-reduce-m
 #sidebar { transition: width 0.22s ease; }
 body.sb-collapsed #sidebar { width: 0 !important; overflow: hidden; }
 .sb-collapse-btn { background: none; border: none; color: rgba(255,255,255,0.65); cursor: pointer; font-size: 18px; font-weight: 700; padding: 0 4px; line-height: 1; margin-left: auto; flex-shrink: 0; transition: color 0.1s; }
+/* The name gives way before the arrow does, so the arrow always stays inside the sidebar */
+.sb-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.sb-brand-row > a { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; cursor: pointer; }
+.sb-brand-row > a > div { min-width: 0; }
+.sb-name { font-size: 16px; color: #fff; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1100px) {
+  .sidebar-brand { padding: 16px 12px; }
+  .sb-brand-row, .sb-brand-row > a { gap: 8px; }
+  .sb-brand-row img { width: 30px; height: 30px; }
+  .sb-name { font-size: 14px; }
+}
 .sb-collapse-btn:hover { color: rgba(255,255,255,0.8); }
 .sb-expand-tab { display: none; position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 400; width: 18px; height: 52px; background: var(--surface); border: 1px solid var(--border); border-left: none; border-radius: 0 8px 8px 0; cursor: pointer; align-items: center; justify-content: center; font-size: 13px; color: var(--text-muted); box-shadow: 2px 0 8px rgba(0,0,0,0.10); transition: background 0.1s; }
 .sb-expand-tab:hover { background: var(--bg); }
@@ -567,6 +578,7 @@ body.panel-collapsed .panel-expand-tab { display: flex; }
 .form-group { margin-bottom: 12px; }
 .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
 .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; transition: border-color 0.12s; }
+.form-group input[type="radio"], .form-group input[type="checkbox"] { width: auto; padding: 0; flex: none; }   /* sit beside their label, not stretched above it */
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .form-hint { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
