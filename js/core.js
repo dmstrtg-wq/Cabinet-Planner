@@ -1138,6 +1138,7 @@ function setViewMode(m) {
   document.getElementById('vt-floor').classList.toggle('active', m === 'floor');
   document.getElementById('vt-elev').classList.toggle('active', m === 'elevation');
   document.getElementById('vt-3d').classList.toggle('active', m === '3d');
+  if (typeof markPhoneTab === 'function' && !document.getElementById('phone-quote-panel')?.classList.contains('pq-open')) markPhoneTab({ floor: 'plan', elevation: 'elev', '3d': '3d' }[m]);
   // Re-frame on every switch: the view that was hidden couldn't be fitted while it
   // had no size, and the user expects to land on the whole drawing, centered.
   if (m === 'elevation') { renderElevation(); fitView('elev'); }

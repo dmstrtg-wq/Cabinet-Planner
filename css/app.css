@@ -140,6 +140,18 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   #cabinet-panel { width: 240px; }
 }
 
+/* ── PHONE PROJECT LIST (shown by the ≤767px rules below) ── */
+#phone-projects, #phone-back { display: none; }
+#phone-back { align-items: center; flex-shrink: 0; background: #fff; border: 1px solid var(--border); color: #0f766e; font-weight: 700; padding: 6px 12px; }
+#phone-projects { width: 100%; max-width: 520px; }
+#phone-projects h3 { font-size: 13px; font-weight: 700; color: #475569; margin: 8px 0; }
+.pp-item { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; width: 100%; min-height: 56px; text-align: left; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; cursor: pointer; font-family: inherit; }
+.pp-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; color: #1e293b; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-meta { width: 100%; font-size: 12px; color: #475569; }
+.pp-account { display: flex; justify-content: center; gap: 24px; padding: 12px 0 24px; }
+.pp-account a, .pp-account button { background: none; border: none; color: #0f766e; font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: underline; cursor: pointer; min-height: 38px; display: inline-flex; align-items: center; }
+body.home-mode .pp-account, body.share-mode #phone-projects { display: none !important; }
+
 /* ── PHONE (≤767px) ────────────────────────────────────────────────────────── */
 @media (max-width: 767px) {
   /* Full-viewport height respecting browser chrome on iOS/Android */
@@ -187,6 +199,16 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   /* 3D view: no wrapper chrome, fills area */
   #view-3d { height: 100%; }
   #iso-wrapper { border-radius: 0; border: none; }
+
+  /* The first screen doubles as the project list, since the sidebar is hidden */
+  #phone-projects { display: block; }
+  body #welcome { justify-content: flex-start; overflow-y: auto; padding: 24px 16px; }
+  #welcome.has-projects > div:first-child { padding: 0 !important; }
+  #welcome.has-projects > div:first-child p { display: none; }
+  #welcome.has-projects > div:first-child img { width: 48px; height: 48px; margin-bottom: 8px !important; }
+  #phone-back { display: inline-flex; }
+  body.share-mode #phone-back { display: none; }
+  body:has(#project-view.hidden) #phone-bottomnav { display: none !important; }
 
   /* Phone-only elements (hidden on desktop) */
   #phone-bottomnav { display: flex !important; }

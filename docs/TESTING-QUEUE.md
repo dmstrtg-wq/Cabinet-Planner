@@ -790,3 +790,9 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] Order list (CSV and print): a "Materials (estimate)" section, for flooring when a floor other than Plain is picked and for subway tile.
 - [ ] Not on the customer's quote, PDF, share link or homeowner design page.
 - [ ] Pick a backsplash in a room with no base cabinets: a note under the menu says to add base cabinets first.
+
+### Project list on phones and narrow windows (built 2026-12-29, push only)
+- [ ] On a phone, sign in: your projects are listed on the first screen. Tap one and it opens.
+- [ ] "‹ Projects" at the top of a job goes back to the list.
+- [ ] My Profile and Sign Out are at the bottom of the list.
+- [ ] On a computer nothing changes, apart from the first screen's button, which says "New Project" once you have projects.

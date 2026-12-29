@@ -157,10 +157,13 @@
       <p style="font-size:14px;color:#8a6440;margin:16px 0 28px;line-height:1.6;">Design beautiful cabinet layouts, generate professional quotes, and impress your customers — all in one place.</p>
       <button class="btn btn-primary" onclick="openNewProjectModal()" style="padding:12px 28px;font-size:14px;border-radius:10px;">＋ Create Your First Project</button>
     </div>
+    <!-- Phones and narrow windows have no sidebar, so the project list lives here (renderPhoneProjects) -->
+    <div id="phone-projects"></div>
   </div>
 
   <div id="project-view" class="hidden">
     <div class="project-header">
+      <button type="button" id="phone-back" class="btn" onclick="showWelcome()">‹ Projects</button>
       <div class="project-header-info">
         <h2 id="pv-name">—</h2>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">

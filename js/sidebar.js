@@ -33,7 +33,24 @@ function projectThumbSVG(p) {
   }
   return `<svg class="project-thumb" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path d="${path}" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.35)" stroke-width="1.5"/></svg>`;
 }
+// Phones and narrow windows hide the sidebar, so the first screen lists the projects instead
+function renderPhoneProjects() {
+  const box = document.getElementById('phone-projects'); if (!box) return;
+  const has = state.projects.length > 0;
+  document.getElementById('welcome').classList.toggle('has-projects', has);
+  const start = document.querySelector('#welcome .btn-primary');
+  if (start && !document.body.classList.contains('home-mode')) start.textContent = has ? '＋ New Project' : '＋ Create Your First Project';
+  box.innerHTML = (has ? `<h3>My Projects</h3>` + state.projects.map(p => {
+    const st = p.status || 'Lead';
+    return `<button type="button" class="pp-item" onclick="openProject('${p.id}')">
+      <span class="pp-name">${escHtml(p.customer)}</span>
+      <span class="proj-status-dot dot-${st.replace(/\s/g,'')}"></span>
+      <span class="pp-meta">${p.type} · ${st} · ${new Date(p.createdAt).toLocaleDateString()}</span>
+    </button>`;
+  }).join('') : '') + `<div class="pp-account"><a href="/profile">My Profile</a><button type="button" onclick="handleSignOut()">Sign Out</button></div>`;
+}
 function renderSidebar() {
+  renderPhoneProjects();
   const list = document.getElementById('project-list');
   if (!state.projects.length) { list.innerHTML = '<div class="empty-msg">No projects yet.<br>Click + New Project above.</div>'; return; }
   list.innerHTML = state.projects.map(p => {

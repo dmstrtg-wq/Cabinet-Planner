@@ -6,8 +6,8 @@
 // ════════════════════════════
 // PHONE MODE
 // ════════════════════════════
-function phoneTab(tab) {
-  // Update bottom nav active state
+// Highlight the bottom-bar button for the view that's showing (also called by setViewMode)
+function markPhoneTab(tab) {
   ['plan','elev','3d','quote'].forEach(t => {
     const btn = document.getElementById('pnav-' + t);
     if (btn) {
@@ -16,7 +16,9 @@ function phoneTab(tab) {
       if (svg) svg.style.stroke = t === tab ? '#0f766e' : '#6b7280';
     }
   });
-
+}
+function phoneTab(tab) {
+  markPhoneTab(tab);
   const qp = document.getElementById('phone-quote-panel');
   if (tab === 'quote') {
     // Show quote panel over the canvas
