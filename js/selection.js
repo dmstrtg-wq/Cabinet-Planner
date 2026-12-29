@@ -236,6 +236,7 @@ function openOpeningPopover(op, clientX, clientY) {
   pop.addEventListener('change', e => {
     const f = e.target.dataset.f; if (!f) return;
     const len = wallLength(r, op.wall) || 0, ceiling = r.ceilingHeight || 96, v = parseInches(e.target.value);
+    const was = { width: op.width, height: op.height, sillHeight: op.sillHeight, offset: op.offset }, wasBlocked = openingIssue(r, op);
     if (f === 'trim') { if (e.target.checked) delete op.noTrim; else op.noTrim = true; }
     else if (f === 'width' && v > 0) op.width = Math.min(v, len || v);
     else if (f === 'height' && v > 0) op.height = Math.min(v, ceiling);
@@ -244,8 +245,15 @@ function openOpeningPopover(op, clientX, clientY) {
     // keep it on the wall and under the ceiling
     op.offset = Math.max(0, Math.min(op.offset || 0, Math.max(0, len - op.width)));
     if (op.type === 'window') op.sillHeight = Math.max(0, Math.min(op.sillHeight ?? 36, Math.max(0, ceiling - op.height)));
-    redraw();
+    const inWay = f === 'trim' || wasBlocked ? null : openingIssue(r, op);
+    if (inWay) Object.assign(op, was);             // it would go behind a cabinet: keep it as it was
+    else redraw();
     if (f !== 'trim') { const b = pop.getBoundingClientRect(); openOpeningPopover(op, b.left - 12, b.top - 12); }   // show the cleaned-up numbers
+    if (inWay && _popover) {
+      const msg = document.createElement('div'); msg.setAttribute('role', 'alert');
+      msg.style.cssText = 'color:#b91c1c;font-size:12px;font-weight:600;line-height:1.4;margin-top:8px;';
+      msg.textContent = `That would put it behind the ${itemLabel(inWay)}, so it was not changed.`; _popover.appendChild(msg);
+    }
   });
   pop.addEventListener('click', e => {
     const act = e.target.dataset.act; if (!act) return;
@@ -257,6 +265,7 @@ function openOpeningPopover(op, clientX, clientY) {
 }
 
 function applyItemEdit(item, field, value) {
+  const room = activeRoom(), before = room && item.wall && !openingBlockedBy(room, item) ? JSON.parse(JSON.stringify(item)) : null;
   const filler = isFiller(item.type);
   if (field === 'note') item.note = value.trim();
   else if (field === 'styleOverride') item.styleOverride = value || null;
@@ -302,6 +311,12 @@ function applyItemEdit(item, field, value) {
     const upper = value === 'wall' || value === 'diagWall';
     item.wallBottom = upper ? (item.wallBottom ?? 54) : null;
     if (!upper) item.glassDoors = false;
+  }
+  // A new size or type can't cover a door, window or opening
+  const covers = before && openingBlockedBy(room, item);
+  if (covers) {
+    Object.keys(item).forEach(k => { if (!(k in before)) delete item[k]; }); Object.assign(item, before);
+    alert(`That would cover the ${(OPENING_LABELS[covers.type] || 'opening').toLowerCase()} on this wall, so the ${itemLabel(item)} was not changed.`);
   }
   persist();
   renderAll(); renderCutList();

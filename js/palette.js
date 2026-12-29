@@ -44,14 +44,52 @@ function placementIssue(r, item) {
   if (isFiller(item.type)) return null;
   if (corner) return 'Hits ' + itemLabel(corner) + ' in the corner';
   // Doors and windows on this wall
-  const blocked = (r.openings || []).find(o => {
-    if (o.wall !== item.wall || !(off < o.offset + o.width - 0.01 && o.offset < off + item.width - 0.01)) return false;
-    if (o.type === 'door' || o.type === 'arch') return rangesOverlap(vr, [0, o.height]);
-    if (o.type === 'window') { const sill = o.sillHeight ?? 36; return rangesOverlap(vr, [sill, sill + o.height]); }
-    return false;
-  });
+  const blocked = openingBlockedBy(r, item);
   if (blocked) return 'Blocks the ' + (OPENING_LABELS[blocked.type] || 'opening').toLowerCase();
   return null;
+}
+
+// ── A door, window or opening can't sit behind a cabinet or appliance (Dan, 2026-12-29) ──
+// One rule, used both ways: placementIssue (cabinet onto an opening) and openingIssue (the reverse).
+function openingVRange(o) {
+  if (o.type === 'door' || o.type === 'arch') return [0, o.height];
+  if (o.type === 'window') { const sill = o.sillHeight ?? 36; return [sill, sill + o.height]; }
+  return null;                                   // a sink marker isn't a hole in the wall
+}
+// The stretch of `wall` a piece stands against: its own wall, or the next one when its end
+// (or a corner cabinet's other leg) is up against it. → [[a, b], …]
+function itemSpansOnWall(r, item, wall) {
+  if (item.wall === wall && !cornerInfo(r, item)) return [[item.offset || 0, (item.offset || 0) + item.width]];
+  if (!item.wall || isIslandWall(item.wall) || isIslandWall(wall)) return [];
+  const f = wallFrame(r, wall), g = wallFrame(r, item.wall); if (!f || !g) return [];
+  if (item.wall !== wall && Math.abs(f.dir[0] * g.dir[0] + f.dir[1] * g.dir[1]) > 0.02) return [];
+  return itemRects(r, item).map(b => shapeSpan(f, shapePts(b))).filter(sp => sp.o0 > -1 && sp.o0 < 1 && sp.o1 > 1).map(sp => [sp.a0, sp.a1]);
+}
+const _spanHits = (a, b, o) => a < o.offset + o.width - 0.01 && o.offset < b - 0.01;
+function openingBlockedBy(r, item) {             // the opening this piece would cover, if any
+  if (isFiller(item.type)) return null;          // fillers are scribed to casings
+  const vr = itemVerticalRange(item);
+  return (r.openings || []).find(o => { const ov = openingVRange(o); return ov && rangesOverlap(vr, ov) && itemSpansOnWall(r, item, o.wall).some(([a, b]) => _spanHits(a, b, o)); }) || null;
+}
+// Everything at this opening's height on its wall: [{ item, a, b }]
+function openingObstacles(r, op) {
+  const ov = openingVRange(op); if (!ov) return [];
+  return roomItems(r).filter(i => i.wall && !isFiller(i.type) && rangesOverlap(itemVerticalRange(i), ov))
+    .flatMap(item => itemSpansOnWall(r, item, op.wall).map(([a, b]) => ({ item, a, b })));
+}
+function openingIssue(r, op) {                   // the piece in front of it, or null
+  const o = { ...op, offset: op.offset || 0 }, hit = openingObstacles(r, o).find(x => _spanHits(x.a, x.b, o));
+  return hit ? hit.item : null;
+}
+// The free spot nearest `target` on its wall, or null when there isn't one
+function freeOpeningOffset(r, op, target) {
+  const max = (wallLength(r, op.wall) || 0) - op.width; if (max < 0) return null;
+  const ov = openingVRange(op) || [0, 0];
+  const taken = (r.openings || []).filter(o => o !== op && o.id !== op.id && o.wall === op.wall && openingVRange(o) && rangesOverlap(openingVRange(o), ov)).map(o => [o.offset || 0, (o.offset || 0) + o.width]);
+  const ok = off => { const o = { ...op, offset: off }; return !openingIssue(r, o) && !taken.some(([a, b]) => _spanHits(a, b, o)); };   // nor on top of another door or window
+  const t = Math.max(0, Math.min(max, target)); if (ok(t)) return t;
+  const spots = openingObstacles(r, op).map(x => [x.a, x.b]).concat(taken).flatMap(([a, b]) => [b, a - op.width]).concat(0, max).filter(c => c >= 0 && c <= max && ok(c));
+  return spots.length ? spots.sort((m, n) => Math.abs(m - t) - Math.abs(n - t))[0] : null;
 }
 
 // Snap an offset to wall ends, the edges of neighbours on this wall, and the edge of the
@@ -136,12 +174,23 @@ function resolveOpeningOffset(r, op, raw, free) {
   const near = free ? null : cands.filter(c => c.at >= 0 && c.at <= max && Math.abs(c.at - raw) <= 2)
     .sort((x, y) => (y.first ? 1 : 0) - (x.first ? 1 : 0) || Math.abs(x.at - raw) - Math.abs(y.at - raw))[0];   // centering wins
   const offset = near ? Math.round(near.at * 8) / 8 : Math.max(0, Math.min(max, Math.round(raw * 2) / 2));
+  // It stops beside a cabinet or appliance; drag past into open wall and it hops over. One already
+  // behind something (older projects) moves freely so it can be fixed.
+  const cur = op.offset || 0, hit = openingIssue(r, op) ? null : openingIssue(r, { ...op, offset });
+  if (hit) {
+    const lo = Math.min(cur, offset), hi = Math.max(cur, offset);
+    const stop = openingObstacles(r, op).flatMap(x => [x.b, x.a - op.width]).filter(c => c >= lo - 0.01 && c <= hi + 0.01 && c >= 0 && c <= max && !openingIssue(r, { ...op, offset: c }))
+      .concat(cur).sort((x, y) => Math.abs(x - offset) - Math.abs(y - offset))[0];
+    return { offset: stop, why: `${itemLabel(hit)} is in the way` };
+  }
   return { offset, why: near ? near.why : '' };
 }
 // A window's height off the floor while it's dragged up or down: 1/2" steps, never below the floor or through the ceiling
 function resolveWindowSill(r, op, raw) {
   const top = (r.ceilingHeight || 96) - op.height;
-  return Math.max(0, Math.min(Math.max(0, top), Math.round(raw * 2) / 2));
+  const sill = Math.max(0, Math.min(Math.max(0, top), Math.round(raw * 2) / 2)), cur = op.sillHeight ?? 36;
+  if (openingIssue(r, op) || !openingIssue(r, { ...op, sillHeight: sill })) return sill;
+  return cur;   // it would slide behind a cabinet
 }
 function openingDragText(op, res) {
   const up = op.type === 'window' ? ` · ${fmtFrac(op.sillHeight ?? 36)} off the floor` : '';

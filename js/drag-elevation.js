@@ -122,7 +122,7 @@
       if (op) {
         const res = resolveOpeningOffset(info.r, op, raw, e.altKey);   // Option/Alt: no snapping
         // A window also moves up and down (doors and openings stay on the floor)
-        const sill = op.type === 'window' ? resolveWindowSill(info.r, op, elevDrag.startSill - (my - elevDrag.startMY) / elevDrag.scale) : op.sillHeight;
+        const sill = op.type === 'window' ? resolveWindowSill(info.r, { ...op, offset: res.offset }, elevDrag.startSill - (my - elevDrag.startMY) / elevDrag.scale) : op.sillHeight;
         if (res.offset !== op.offset || sill !== op.sillHeight) { op.offset = res.offset; if (op.type === 'window') op.sillHeight = sill; persist(); renderElevation(); renderCanvas(); renderCabinetList(); }
         tooltip.style.display = 'block'; tooltip.textContent = openingDragText(op, res);
         return;
@@ -231,7 +231,7 @@
       const op = (info.r.openings||[]).find(o => o.id === elevDrag.cabId);
       if (op) {
         const res = resolveOpeningOffset(info.r, op, elevDrag.startOffset + (flip ? -delta : delta) / elevDrag.scale);
-        const sill = op.type === 'window' ? resolveWindowSill(info.r, op, elevDrag.startSill - (t.clientY - rect.top - elevDrag.startMY) / elevDrag.scale) : op.sillHeight;
+        const sill = op.type === 'window' ? resolveWindowSill(info.r, { ...op, offset: res.offset }, elevDrag.startSill - (t.clientY - rect.top - elevDrag.startMY) / elevDrag.scale) : op.sillHeight;
         if (res.offset !== op.offset || sill !== op.sillHeight) { op.offset = res.offset; if (op.type === 'window') op.sillHeight = sill; persist(); renderElevation(); renderCanvas(); renderCabinetList(); }
         tooltip.style.display='block'; tooltip.textContent = openingDragText(op, res);
         e.preventDefault(); return;

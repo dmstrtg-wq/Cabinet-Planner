@@ -796,3 +796,14 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] "‹ Projects" at the top of a job goes back to the list.
 - [ ] My Profile and Sign Out are at the bottom of the list.
 - [ ] On a computer nothing changes, apart from the first screen's button, which says "New Project" once you have projects.
+
+### Backsplash cut short by a doorway (built 2026-12-29, push only)
+- [ ] Open a job with a door or opening saved behind base cabinets or the range and pick a backsplash: the note under the menu names it and offers a Remove button. Removing it fills in the tile, and Undo brings it back.
+
+### Openings can't go behind cabinets or appliances (built 2026-12-29, push only)
+- [ ] Add a door where a cabinet stands: it lands in the nearest free spot and a message says why. On a full wall it isn't added.
+- [ ] Drag a door or opening toward a cabinet (floor plan and elevation): it stops beside it, and hops over once there is room on the far side.
+- [ ] Double-click an opening and make it wider or move it into a cabinet: it stays as it was, with a red note.
+- [ ] A window still fits above base cabinets, but not behind an upper.
+- [ ] Make a cabinet or appliance wider so it would cover a door: it isn't changed.
+- [ ] In an older job where an opening is already behind a cabinet, it can still be dragged out or removed.

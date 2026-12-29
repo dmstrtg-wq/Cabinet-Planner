@@ -891,13 +891,23 @@ function addOpening() {
   if (!r.openings) r.openings = [];
   const sillHeight = parseInt(document.getElementById('opening-sill').value) || 36;
   const trimEl = document.getElementById('opening-trim');
-  r.openings.push({ id: uid(), type: state.activeOpeningType, wall: state.activeWall, width: w, height: h, offset, sillHeight,
+  // Never behind a cabinet or appliance: use the nearest free spot, or say there isn't one
+  const want = { type: state.activeOpeningType, wall: state.activeWall, width: w, height: h, offset, sillHeight }, what = (OPENING_LABELS[want.type] || 'Opening').toLowerCase();
+  const inWay = openingIssue(r, want); let at = offset;
+  if (inWay) {
+    at = freeOpeningOffset(r, want, offset);
+    if (at == null) { alert(`This ${what} doesn't fit on this wall. The ${itemLabel(inWay)} is in the way, and there is no other open spot wide enough. Move the cabinets first, or make the ${what} smaller.`); return; }
+  }
+  r.openings.push({ id: uid(), type: state.activeOpeningType, wall: state.activeWall, width: w, height: h, offset: at, sillHeight,
     ...(trimEl && !trimEl.checked && state.activeOpeningType !== 'sink-loc' ? { noTrim: true } : {}) });
   document.getElementById('opening-width').value  = '';
   document.getElementById('opening-height').value = '';
   document.getElementById('opening-offset').value = '0';
   document.getElementById('opening-sill').value   = '36';
   persist(); renderCabinetList(); renderCanvas(); renderElevation();
+  if (state.viewMode === '3d' && typeof renderIsometric === 'function') renderIsometric();
+  syncCountertopPanel();
+  if (inWay) showMoveTip(`The ${itemLabel(inWay)} is in the way there, so the ${what} was placed ${fmtFrac(at)} from the left.`);
 }
 // Casing / stool / apron around a window, door or cased opening — on unless turned off
 function setOpeningTrim(id, on) {
@@ -910,6 +920,8 @@ function removeOpening(id) {
   const r = activeRoom(); if (!r || !r.openings) return;
   r.openings = r.openings.filter(o => o.id !== id);
   persist(); renderCabinetList(); renderCanvas(); renderElevation();
+  if (state.viewMode === '3d' && typeof renderIsometric === 'function') renderIsometric();
+  syncCountertopPanel();   // backsplash and material footage
 }
 
 // ════════════════════════════
@@ -1092,6 +1104,8 @@ function refreshPlacementOffsets() {
 function confirmNoOverlap(r, item, offset, width) {
   const islIssue = islandFitIssue({ ...item, wall: state.activeWall, offset, width });
   if (islIssue) { alert(islIssue + '. Pick a base cabinet, drawer base, filler or under-counter appliance.'); return false; }
+  const covers = openingBlockedBy(r, { ...item, wall: state.activeWall, offset, width });
+  if (covers) { alert(`This would cover the ${(OPENING_LABELS[covers.type] || 'opening').toLowerCase()} on this wall (${fmtFrac(covers.offset || 0)} to ${fmtFrac((covers.offset || 0) + covers.width)} from left). Choose a different spot, or move the ${(OPENING_LABELS[covers.type] || 'opening').toLowerCase()} first.`); return false; }
   const hits = overlappingItems(r, state.activeWall, itemVerticalRange(item), offset, width, null, item.type);
   if (!hits.length) return true;
   return confirm(`This overlaps ${hits.map(itemLabel).join(', ')} on this wall (${offset}" to ${offset + width}" from left).\n\nAdd it anyway?`);
@@ -1372,6 +1386,7 @@ function saveEditApplianceModal() {
   const id  = document.getElementById('edit-app-id').value;
   const app = (r.appliances||[]).find(a => a.id === id); if (!app) return;
   const acat = APPLIANCES[app.type];
+  const before = openingBlockedBy(r, app) ? null : JSON.parse(JSON.stringify(app));
   app.width  = parseFloat(document.getElementById('edit-app-width').value) || app.width;
   app.offset = parseInches(document.getElementById('edit-app-offset').value) || 0;
   app.note   = document.getElementById('edit-app-note').value.trim();
@@ -1389,6 +1404,12 @@ function saveEditApplianceModal() {
   else if (pickedBottom != null) app.customElevBottom = pickedBottom;
   if (APPLIANCE_VARIANTS[app.type]) app.variant = document.getElementById('edit-app-variant').value || null;
   if (FINISHED_APPLIANCES.includes(app.type)) app.finish = document.getElementById('edit-app-finish').value || null;
+  const covers = before && openingBlockedBy(r, app);   // can't end up in front of a door, window or opening
+  if (covers) {
+    Object.keys(app).forEach(k => { if (!(k in before)) delete app[k]; }); Object.assign(app, before);
+    const what = (OPENING_LABELS[covers.type] || 'opening').toLowerCase();
+    alert(`That would cover the ${what} on this wall, so nothing was changed. Choose a different size or spot, or move the ${what} first.`); return;
+  }
   closeModal('modal-edit-appliance');
   persist(); renderCabinetList(); renderCanvas();
   if (state.viewMode === 'elevation') renderElevation();
@@ -1493,6 +1514,7 @@ function saveEditModal() {
   const r = activeRoom(); if (!r) return;
   const id  = document.getElementById('edit-cab-id').value;
   const cab = r.cabinets.find(c => c.id === id); if (!cab) return;
+  const before = openingBlockedBy(r, cab) ? null : JSON.parse(JSON.stringify(cab));
   if (isFiller(cab.type)) {
     cab.width  = cleanFillerDim(document.getElementById('edit-cab-width-num').value, cab.width);
     cab.height = cleanFillerDim(document.getElementById('edit-cab-height-num').value, cab.height);
@@ -1515,6 +1537,13 @@ function saveEditModal() {
   setItemOffset(r, cab, parseInches(document.getElementById('edit-cab-offset').value) || 0);   // was parseInt: dropped fractions (built-ins move with it)
   cab.note          = document.getElementById('edit-cab-note').value.trim();
   cab.styleOverride = document.getElementById('edit-cab-style').value || null;
+  const covers = before && openingBlockedBy(r, cab);   // can't end up in front of a door, window or opening
+  if (covers) {
+    setItemOffset(r, cab, before.offset || 0);          // (its built-ins go back with it)
+    Object.keys(cab).forEach(k => { if (!(k in before)) delete cab[k]; }); Object.assign(cab, before);
+    const what = (OPENING_LABELS[covers.type] || 'opening').toLowerCase();
+    alert(`That would cover the ${what} on this wall, so nothing was changed. Choose a different size or spot, or move the ${what} first.`); return;
+  }
   closeModal('modal-edit-cabinet');
   persist(); renderCabinetList(); renderCanvas();
   if (state.viewMode === 'elevation') renderElevation();
