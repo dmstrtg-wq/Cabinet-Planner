@@ -2,6 +2,16 @@
 
 Claude can't sign in or create accounts, so these checks wait for Dan. Work top to bottom, tick each box, and note anything odd next to it.
 
+## Right panel in three tabs: Add, Finishes, Check (2026-12-29)
+- [ ] Add: pick a wall in "Adding to", or click a wall on the floor plan. Drag a cabinet from Cabinets, then click one to add it.
+- [ ] Add: open Appliances & fixtures, Doors & windows and Islands, and add one of each. Try "Type an exact size".
+- [ ] Add: search "fridge" under Cabinets and click "Show them" to jump to the appliances.
+- [ ] Finishes: change each of the six rows. The closed row shows your choice. Flooring is here now, not on the 3D toolbar.
+- [ ] Check: the number on the tab matches the Design Check problems and warnings. Try Fill under Open space, and enter sq ft per box under Flooring & tile to buy.
+- [ ] Open a company design link: homeowners see only Add and Finishes.
+- [ ] Open a customer share link: no panel, and the floor choice is still on the 3D toolbar.
+- [ ] On an iPad: tap through the three tabs.
+
 ## One-time setup (skip once done)
 - [ ] Create two test accounts on mycabinetplanner.com: `dmstrtg+free@gmail.com` and `dmstrtg+gold@gmail.com`.
 - [ ] Make the second one Gold in the Supabase SQL editor:

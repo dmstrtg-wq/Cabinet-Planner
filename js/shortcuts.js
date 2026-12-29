@@ -25,6 +25,7 @@ const SHORTCUTS = [
 // lands on the 36" base cabinets.
 function openPaletteCategory(cat) {
   if (document.body.classList.contains('panel-collapsed') && typeof togglePanel === 'function') togglePanel();
+  panelTab('add'); panelOpen('add', cat === 'app' ? 'appliances' : 'cabinets');
   setPaletteCategory(cat);
   const search = document.getElementById('palette-search');
   if (search) { search.value = ''; renderPalette(); search.focus(); }

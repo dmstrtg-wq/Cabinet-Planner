@@ -269,7 +269,7 @@ function wallBacksplash(r, p, wall, runs = counterRuns(r)) {
 // A doorway saved behind the cabinets or range cuts the backsplash short: which one (or undefined)
 function backsplashDoor(r, p) {
   const area = rm => roomBacksplash(rm, p).reduce((t, x) => t + (x.b - x.a) * (x.y1 - x.y0), 0), now = area(r);
-  return (r.openings || []).find(d => (d.type === 'door' || d.type === 'arch') && area({ ...r, openings: r.openings.filter(x => x !== d) }) > now + 1);
+  return (r.openings || []).find(d => (d.type === 'door' || d.type === 'arch') && openingIssue(r, d) && area({ ...r, openings: r.openings.filter(x => x !== d) }) > now + 1);
 }
 function roomBacksplash(r, p) { const runs = counterRuns(r); return roomWalls(r).flatMap(w => wallBacksplash(r, p, w, runs)); }
 
@@ -545,7 +545,7 @@ function crownRiserLines(p) {
 function crownRiserTotal(p) { return crownRiserLines(p).reduce((t, l) => t + (l.total || 0), 0); }
 
 // ════════════════════════════
-// PANEL: Countertop & Trim
+// PANEL: Finishes tab (countertop, backsplash, crown and trim)
 // ════════════════════════════
 // Color of a finish, from the swatches or the color picker. `live` = the picker is still being
 // dragged: redraw (at most every 150 ms) but save once it's let go.
@@ -597,7 +597,9 @@ function syncCountertopPanel() {
   if (cut) bh.innerHTML = `<span style="color:#b45309;font-weight:600;">The backsplash stops at a ${escHtml(fmtFrac(cut.width))} ${cut.type === 'door' ? 'door' : 'opening'} behind the cabinets on the ${escHtml(wallName(rm, cut.wall).replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase()))}.</span> If there is no ${cut.type === 'door' ? 'door' : 'opening'} there, remove it.${READ_ONLY ? '' : ` <button type="button" class="btn btn-secondary btn-sm" style="margin-top:4px;" onclick="removeOpening('${cut.id}')">Remove ${cut.type === 'door' ? 'door' : 'opening'}</button>`}`;
   else if (bh) bh.textContent = bk === 'none' || !rm ? '' : roomBacksplash(rm, p).length ? 'The backsplash shows in the Elevation and 3D views.'
     : 'This room has no countertop against a wall yet. Add base cabinets, and the backsplash will appear above them.';
+  if (typeof syncFloorPanel === 'function') syncFloorPanel();           // camera3d.js
   if (typeof syncMaterialsPanel === 'function') syncMaterialsPanel();   // materials.js
+  if (typeof syncPanelValues === 'function') syncPanelValues();         // panel.js
   const st = document.getElementById('ct-stats');
   if (st) st.textContent = ct.linearFt ? `≈ ${ct.linearFt} linear ft · ${ct.sqFt} sq ft of countertop (all rooms)` : 'No base cabinets yet.';
 }

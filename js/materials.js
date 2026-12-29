@@ -135,5 +135,5 @@ function syncMaterialsPanel() {
   el.innerHTML = lines.map(l => `<div class="mat-line"><div class="mat-head"><span>${escHtml(l.label)}</span><b>${_sf1(l.sqFt)} sq ft</b></div>`
     + (l.withWaste != null ? `<div class="mat-buy">With ${l.waste}% waste: <b>${_sf1(l.withWaste)} sq ft</b>${l.boxes != null ? ` = <b>${l.boxes} box${l.boxes === 1 ? '' : 'es'}</b>` : ''}</div>` : '')
     + (l.rooms.length > 1 ? `<div class="mat-rooms">${l.rooms.map(x => `${escHtml(x.name)}: ${_sf1(x.sqFt)}`).join(' · ')}</div>` : '') + '</div>').join('')
-    + (backsplashKind(projectCounter(p)) === 'none' ? '<div class="form-hint">Choose a backsplash under Countertop &amp; Trim to measure it.</div>' : '');
+    + (backsplashKind(projectCounter(p)) === 'none' ? '<div class="form-hint">Choose a backsplash on the Finishes tab to measure it.</div>' : '');
 }

@@ -28,11 +28,20 @@ function setScene(key, value) {
   const p = activeProj(); if (!p) return;
   p.scene = { ...projectScene(p), [key]: value };
   persist(); syncScenePanel();
-  if (key === 'lighting') { applyLighting(); render3DNow(); } else renderIsometric();
+  if (key === 'lighting') { applyLighting(); render3DNow(); return; }
+  syncCountertopPanel();                          // the panel's flooring row and square footage
+  if (state.viewMode === '3d') renderIsometric();
 }
 function syncScenePanel() {
   const sc = projectScene(activeProj());
   const l = document.getElementById('light-sel'); if (l) l.value = sc.lighting;
+  syncFloorPanel();
+  const w = document.getElementById('cam-wall'), r = activeRoom();
+  if (w && r) w.innerHTML = '<option value="">Face a wall…</option>' + roomWalls(r)
+    .filter(x => wallLength(r, x) > 0).map(x => `<option value="${x}">${escHtml(wallName(r, x))}</option>`).join('');
+}
+function syncFloorPanel() {
+  const sc = projectScene(activeProj());
   const f = document.getElementById('floor-sel'); if (f) f.value = sc.floor;
   const fc = document.getElementById('floor-color'), fw = document.getElementById('floor-color-wrap');
   if (fw) fw.style.display = sc.floor === 'plain' || !FLOOR_FINISHES[sc.floor] ? 'none' : '';
@@ -40,9 +49,6 @@ function syncScenePanel() {
     fc.value = floorColor(sc);
     renderFinishSwatches('floor-swatches', 'floor-color', 'floor', FLOOR_COLOR_PRESETS[sc.floor], floorColor(sc));
   }
-  const w = document.getElementById('cam-wall'), r = activeRoom();
-  if (w && r) w.innerHTML = '<option value="">Face a wall…</option>' + roomWalls(r)
-    .filter(x => wallLength(r, x) > 0).map(x => `<option value="${x}">${escHtml(wallName(r, x))}</option>`).join('');
 }
 function applyLighting() {
   if (!iso3D || !iso3D.ambient) return;

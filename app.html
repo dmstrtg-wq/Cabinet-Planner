@@ -296,13 +296,6 @@
               <select id="light-sel" class="cp-select cam-select" aria-label="Lighting" onchange="setScene('lighting', this.value)">
                 <option value="daylight">Light: Daylight</option><option value="warm">Light: Warm interior</option><option value="studio">Light: Studio</option>
               </select>
-              <select id="floor-sel" class="cp-select cam-select" aria-label="Floor" onchange="setScene('floor', this.value)">
-                <option value="plain">Floor: Plain</option><option value="wood">Floor: Wood</option><option value="tile">Floor: Tile</option><option value="lvp">Floor: LVP</option>
-              </select>
-              <span id="floor-color-wrap" class="fin-row fin-row-inline" style="display:none">
-                <span id="floor-swatches" class="fin-swatches"></span>
-                <input type="color" id="floor-color" class="fin-picker" aria-label="Floor color" title="Pick any floor color." oninput="finishColor('floor', this.value, true)" onchange="finishColor('floor', this.value)">
-              </span>
             </div>
             <button id="snap-add-btn" class="toolbar-btn snap-btn" onclick="addQuoteSnapshot()" title="Put this exact view on the quote in your PDF (up to 3)">📷 Add to quote</button>
             <span class="cam-hint">Drag to rotate · scroll to zoom · right-drag to pan</span>
@@ -316,70 +309,27 @@
         <div id="cutlist-panel"></div>
       </div>
 
-      <div id="cabinet-panel" role="complementary" aria-label="Cabinet controls panel">
-        <button class="panel-collapse-btn" onclick="togglePanel()" title="Collapse panel" aria-label="Collapse panel">› Collapse Panel</button>
-        <div class="cp-section" style="flex-shrink:0">
-          <div class="cp-label">Door Style</div>
-          <div class="style-current" id="style-current" onclick="toggleStylePicker()">
-            <div class="style-current-swatch" id="style-current-swatch"></div>
-            <div class="style-current-text">
-              <div class="style-current-code" id="style-current-code"></div>
-              <div class="style-current-name" id="style-current-name">Loading…</div>
-            </div>
-            <div class="style-current-action" id="style-current-action">Change ▾</div>
+      <div id="cabinet-panel" role="complementary" aria-label="Design panel">
+        <div class="pt-top">
+          <div class="pt-tabs" role="tablist" aria-label="Design panel">
+            <button type="button" role="tab" id="ptt-add" data-tab="add" aria-controls="ptp-add" aria-selected="true" onclick="panelTab('add')">Add</button>
+            <button type="button" role="tab" id="ptt-finishes" data-tab="finishes" aria-controls="ptp-finishes" aria-selected="false" tabindex="-1" onclick="panelTab('finishes')">Finishes</button>
+            <button type="button" role="tab" id="ptt-check" data-tab="check" aria-controls="ptp-check" aria-selected="false" tabindex="-1" onclick="panelTab('check')">Check <span id="dc-badge"></span></button>
           </div>
-          <div id="style-container" class="hidden"></div>
-          <div class="hw-row" role="group" aria-label="Cabinet hardware">
-            <span>Hardware</span>
-            <button type="button" data-hw="pulls" onclick="setHardware('pulls')">Bar pulls</button>
-            <button type="button" data-hw="knobs" onclick="setHardware('knobs')">Knobs on doors</button>
-            <button type="button" data-hw="allKnobs" onclick="setHardware('allKnobs')">All knobs</button>
-          </div>
+          <button type="button" class="panel-collapse-btn" onclick="togglePanel()" title="Hide this panel" aria-label="Hide this panel">›</button>
         </div>
-        <div class="cp-section" id="countertop-section" style="flex-shrink:0">
-          <div class="cp-label">Countertop &amp; Trim</div>
-          <select id="ct-material" class="cp-select" aria-label="Countertop material" onchange="setCountertop('material', this.value)">
-            <option value="quartz">Quartz</option><option value="granite">Granite</option><option value="butcher">Butcher block</option><option value="laminate">Laminate</option>
-          </select>
-          <div class="fin-row">
-            <span id="ct-swatches" class="fin-swatches"></span>
-            <input type="color" id="ct-color" class="fin-picker" aria-label="Countertop color" title="Pick any countertop color." oninput="finishColor('counter', this.value, true)" onchange="finishColor('counter', this.value)">
-          </div>
-          <select id="ct-backsplash" class="cp-select" aria-label="Backsplash" onchange="setCountertop('backsplash', this.value)">
-            <option value="none">No backsplash</option><option value="4in">4" backsplash (countertop material)</option><option value="subway">Subway tile, full height</option><option value="painted">Painted wall, no tile</option>
-          </select>
-          <div id="bs-hint" class="form-hint" style="margin:0 0 6px;" aria-live="polite"></div>
-          <div class="fin-row" id="bs-color-row" style="display:none">
-            <span id="bs-swatches" class="fin-swatches"></span>
-            <input type="color" id="bs-color" class="fin-picker" aria-label="Backsplash color" title="Pick any backsplash color." oninput="finishColor('backsplash', this.value, true)" onchange="finishColor('backsplash', this.value)">
-          </div>
-          <label class="ct-check"><input type="checkbox" id="ct-crown" onchange="setCountertop('crown', this.checked)"> Crown molding on uppers and tall cabinets</label>
-          <select id="ct-riser" class="cp-select" aria-label="Riser under the crown" title="A riser is a flat board on top of the cabinets that lifts the crown closer to the ceiling." onchange="setCountertop('riser', this.value)">
-            <option value="none">No riser</option><option value="2">2" riser</option><option value="3">3" riser</option><option value="4">4" riser</option><option value="6">6" riser</option><option value="ceiling">Riser up to the ceiling</option>
-          </select>
-          <label class="ct-check"><input type="checkbox" id="ct-lightrail" onchange="setCountertop('lightRail', this.checked)"> Light rail under uppers</label>
-          <div id="ct-stats" class="form-hint" style="margin-top:4px;"></div>
-        </div>
-        <div class="cp-section" id="materials-section" style="flex-shrink:0">
-          <div class="cp-label">Materials</div>
-          <div id="mat-lines" aria-live="polite"></div>
-          <select id="mat-floor-mode" class="cp-select" aria-label="How to measure the flooring" onchange="setMaterial('floorMode', this.value)">
-            <option value="around">Flooring around the cabinets</option><option value="whole">Flooring for the whole room</option>
-          </select>
-          <div class="mat-row"><span>Flooring</span>
-            <label>Waste % <input type="number" id="mat-floor-waste" class="cp-input" min="0" max="50" step="1" onchange="setMaterial('floorWaste', this.value)"></label>
-            <label>Sq ft per box <input type="number" id="mat-floor-box" class="cp-input" min="0" step="0.01" onchange="setMaterial('floorBox', this.value)"></label></div>
-          <div class="mat-row" id="mat-tile-row" style="display:none"><span>Tile</span>
-            <label>Waste % <input type="number" id="mat-tile-waste" class="cp-input" min="0" max="50" step="1" onchange="setMaterial('tileWaste', this.value)"></label>
-            <label>Sq ft per box <input type="number" id="mat-tile-box" class="cp-input" min="0" step="0.01" onchange="setMaterial('tileBox', this.value)"></label></div>
-          <div class="form-hint">This is an estimate. Confirm it with a field measure before you buy. Customers don't see it.</div>
-        </div>
-        <div class="cp-section" id="designcheck-section" style="flex-shrink:0">
-          <div class="cp-label">Design Check <span id="dc-badge"></span></div>
-          <div id="dc-list" aria-live="polite"></div>
-        </div>
-        <div class="cp-section" id="palette-section" style="flex-shrink:0">
-          <div class="cp-label">Catalog <span class="palette-hint">drag onto a wall · click to add at the end</span></div>
+
+        <!-- ADD: what goes in the room -->
+        <div class="pt-pane" id="ptp-add" role="tabpanel" aria-labelledby="ptt-add">
+          <div class="pt-wall"><label for="wall-select">Adding to</label>
+            <select id="wall-select" class="cp-select" onchange="selectWall(this.value)"></select></div>
+          <div class="form-hint pt-wall-hint">You can also click a wall on the floor plan.</div>
+          <section class="pt-sec open" data-sec="cabinets">
+            <h3><button type="button" class="pt-head" aria-expanded="true" aria-controls="ptb-cabinets" onclick="panelToggle('cabinets')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M12 3v18M9.5 11v2M14.5 11v2"/></svg>
+              <span class="pt-name">Cabinets</span><span class="pt-val" id="ptv-cabinets"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-cabinets">
+            <div id="palette-section">
           <input type="search" id="palette-search" class="cp-input" placeholder='Search — e.g. "B36", "sink", "30"' aria-label="Search catalog" autocomplete="off">
           <div id="palette-cats" class="palette-cats" role="group" aria-label="Catalog categories">
             <button type="button" data-cat="all" class="active" onclick="setPaletteCategory('all')">All</button>
@@ -395,47 +345,9 @@
             <button type="button" data-cat="extras" onclick="setPaletteCategory('extras')">Extras</button>
           </div>
           <div id="palette-items" class="palette-items"></div>
-        </div>
-        <div class="cp-section" style="flex-shrink:0">
-          <div class="cp-label">Active Wall</div>
-          <div class="wall-grid" id="wall-grid">
-            <button class="wall-btn active" data-wall="north" onclick="selectWall('north')">↑ North</button>
-            <button class="wall-btn" data-wall="east" onclick="selectWall('east')">→ East</button>
-            <button class="wall-btn" data-wall="south" onclick="selectWall('south')">↓ South</button>
-            <button class="wall-btn" data-wall="west" onclick="selectWall('west')">← West</button>
-          </div>
-        </div>
-        <div class="cp-section" style="flex-shrink:0">
-          <div class="cp-label">Wall Openings</div>
-          <div class="opening-type-row" id="opening-type-btns">
-            <button class="opening-type-btn active" data-otype="door" onclick="selectOpeningType('door')">Door</button>
-            <button class="opening-type-btn" data-otype="window" onclick="selectOpeningType('window')">Window</button>
-            <button class="opening-type-btn" data-otype="sink" onclick="selectOpeningType('sink-loc')">Sink</button>
-            <button class="opening-type-btn" data-otype="arch" onclick="selectOpeningType('arch')">Opening</button>
-          </div>
-          <div class="opening-inputs" style="margin-bottom:5px;">
-            <label style="font-size:11px;white-space:nowrap;">W:</label>
-            <input type="number" id="opening-width" aria-label="Opening width (inches)" placeholder='36"' min="6" style="width:52px;">
-            <label style="font-size:11px;white-space:nowrap;">H:</label>
-            <input type="number" id="opening-height" aria-label="Opening height (inches)" placeholder='80"' min="6" style="width:52px;">
-          </div>
-          <div class="opening-inputs" id="sill-height-row" style="margin-bottom:5px;display:none;">
-            <label style="font-size:11px;white-space:nowrap;">Sill ht:</label>
-            <input type="number" id="opening-sill" aria-label="Sill height from floor (inches)" placeholder='36"' min="0" value="36" style="width:52px;">
-            <span style="font-size:10px;color:#64748b;white-space:nowrap;">in. from floor</span>
-          </div>
-          <div class="opening-inputs" id="opening-trim-row">
-            <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="opening-trim" checked> Trim (casing, plus sill and apron on windows)</label>
-          </div>
-          <div class="opening-inputs" style="margin-bottom:4px;">
-            <label style="font-size:11px;white-space:nowrap;">From left:</label>
-            <input type="number" id="opening-offset" step="any" aria-label="Opening distance from left (inches)" placeholder='0"' min="0" value="0" style="width:52px;">
-            <button class="btn btn-secondary" style="padding:5px 9px;font-size:11px;flex-shrink:0" onclick="addOpening()">＋ Add</button>
-          </div>
-          <div style="font-size:10px;color:#64748b;margin-top:2px;">Inches from the left end of the wall. It can't go behind a cabinet or appliance. Not sure? Add it, then drag it into place on the floor plan or elevation. Double-click it to change its size or trim.</div>
-        </div>
-        <div class="cp-section" style="flex-shrink:0">
-          <div class="cp-label" id="wall-add-label">Add Cabinet — North</div>
+        
+            </div>
+            <details class="pt-exact"><summary>Type an exact size or position</summary>
           <select id="cab-type" class="cp-select" onchange="onTypeChange()">
             <option value="">— Cabinet Type —</option>
             <option value="base">Base Cabinet</option>
@@ -488,10 +400,16 @@
           </select>
           <input type="text" id="cab-note-input" class="cp-input" placeholder="Notes (optional)" autocomplete="off">
           <button class="add-cab-btn" onclick="addCabinet()">＋ Add to Wall</button>
-        </div>
-        <!-- Add appliance -->
-        <div class="cp-section" style="flex-shrink:0">
-          <div class="cp-label">Add Appliance</div>
+        
+            </details>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="appliances">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-appliances" onclick="panelToggle('appliances')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M5 9h14M8.5 5v2M8.5 12v4"/></svg>
+              <span class="pt-name">Appliances &amp; fixtures</span><span class="pt-val" id="ptv-appliances"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-appliances" hidden>
+            <details class="pt-exact"><summary>Type an exact size, position or price</summary>
           <select id="app-type" class="cp-select" onchange="onAppTypeChange()">
             <option value="">— Appliance Type —</option>
             <option value="refrigerator">Refrigerator</option>
@@ -525,10 +443,48 @@
           </div>
           <input type="text" id="app-note" class="cp-input" placeholder="Notes (optional)" autocomplete="off">
           <button class="add-cab-btn" onclick="addAppliance()">＋ Add Appliance</button>
-        </div>
-        <!-- Add Island -->
-        <div class="cp-section" style="flex-shrink:0">
-          <div class="cp-label">Add Island</div>
+        
+            </details>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="openings">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-openings" onclick="panelToggle('openings')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6 21V3h12v18M3 21h18M14.5 12v1.5"/></svg>
+              <span class="pt-name">Doors &amp; windows</span><span class="pt-val" id="ptv-openings"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-openings" hidden>
+          <div class="opening-type-row" id="opening-type-btns">
+            <button class="opening-type-btn active" data-otype="door" onclick="selectOpeningType('door')">Door</button>
+            <button class="opening-type-btn" data-otype="window" onclick="selectOpeningType('window')">Window</button>
+            <button class="opening-type-btn" data-otype="sink-loc" onclick="selectOpeningType('sink-loc')">Sink</button>
+            <button class="opening-type-btn" data-otype="arch" onclick="selectOpeningType('arch')">Opening</button>
+          </div>
+          <div class="opening-inputs" style="margin-bottom:5px;">
+            <label style="font-size:11px;white-space:nowrap;">W:</label>
+            <input type="number" id="opening-width" aria-label="Opening width (inches)" placeholder='36"' min="6" style="width:52px;">
+            <label style="font-size:11px;white-space:nowrap;">H:</label>
+            <input type="number" id="opening-height" aria-label="Opening height (inches)" placeholder='80"' min="6" style="width:52px;">
+          </div>
+          <div class="opening-inputs" id="sill-height-row" style="margin-bottom:5px;display:none;">
+            <label style="font-size:11px;white-space:nowrap;">Sill ht:</label>
+            <input type="number" id="opening-sill" aria-label="Sill height from floor (inches)" placeholder='36"' min="0" value="36" style="width:52px;">
+            <span style="font-size:10px;color:#64748b;white-space:nowrap;">in. from floor</span>
+          </div>
+          <div class="opening-inputs" id="opening-trim-row">
+            <label style="display:flex;align-items:center;gap:6px;font-weight:600;cursor:pointer;"><input type="checkbox" id="opening-trim" checked> Trim (casing, plus sill and apron on windows)</label>
+          </div>
+          <div class="opening-inputs" style="margin-bottom:4px;">
+            <label style="font-size:11px;white-space:nowrap;">From left:</label>
+            <input type="number" id="opening-offset" step="any" aria-label="Opening distance from left (inches)" placeholder='0"' min="0" value="0" style="width:52px;">
+            <button class="btn btn-secondary" style="padding:5px 9px;font-size:11px;flex-shrink:0" onclick="addOpening()">＋ Add</button>
+          </div>
+          <div style="font-size:10px;color:#64748b;margin-top:2px;">Inches from the left end of the wall. It can't go behind a cabinet or appliance. Not sure? Add it, then drag it into place on the floor plan or elevation. Double-click it to change its size or trim.</div>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="islands">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-islands" onclick="panelToggle('islands')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="7" width="18" height="10" rx="1.5"/><path d="M6.5 10.5h11v3h-11z"/></svg>
+              <span class="pt-name">Islands</span><span class="pt-val" id="ptv-islands"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-islands" hidden>
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
             <label style="font-size:11px;color:var(--text-muted);white-space:nowrap;">Width:</label>
             <input type="number" id="island-width" aria-label="Island width (inches)" class="cp-input" placeholder='36"' min="12" value="36" style="margin-bottom:0;flex:1;">
@@ -541,12 +497,133 @@
           </div>
           <input type="text" id="island-label" class="cp-input" placeholder="Label (optional)" autocomplete="off">
           <button class="add-cab-btn" onclick="addIsland()" style="background:linear-gradient(135deg,#0f766e,#0f766e);box-shadow:0 2px 6px rgba(13,148,136,0.3);">＋ Add Island</button>
+            </div>
+          </section>
+          <div class="pt-list-head" id="wall-list-label">On this wall</div>
+          <div id="cabinet-list"></div>
         </div>
 
-        <div class="cp-section" style="flex-shrink:0;padding-bottom:5px;border-bottom:none;">
-          <div class="cp-label" id="wall-list-label">North Wall</div>
+        <!-- FINISHES: how it looks -->
+        <div class="pt-pane" id="ptp-finishes" role="tabpanel" aria-labelledby="ptt-finishes" hidden>
+          <section class="pt-sec" data-sec="style">
+            <h3><button type="button" class="pt-head" id="style-current" aria-expanded="false" aria-controls="ptb-style" onclick="panelToggle('style')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="1"/><rect x="8" y="6" width="8" height="12"/></svg>
+              <span class="pt-name">Door style</span><span class="pt-val" id="ptv-style"><span class="pt-dot" id="style-current-swatch"></span><span id="style-current-code"></span> <span id="style-current-name"></span></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-style" hidden>
+            <div id="style-container"></div>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="handles">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-handles" onclick="panelToggle('handles')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 9v3a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9"/></svg>
+              <span class="pt-name">Handles</span><span class="pt-val" id="ptv-handles"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-handles" hidden>
+            <div class="hw-row" role="group" aria-label="Cabinet handles">
+<button type="button" data-hw="pulls" onclick="setHardware('pulls')">Bar pulls</button>
+            <button type="button" data-hw="knobs" onclick="setHardware('knobs')">Knobs on doors</button>
+            <button type="button" data-hw="allKnobs" onclick="setHardware('allKnobs')">All knobs</button>
+            </div>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="counter" id="countertop-section">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-counter" onclick="panelToggle('counter')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18v3H3zM5 11v9M19 11v9"/></svg>
+              <span class="pt-name">Countertop</span><span class="pt-val" id="ptv-counter"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-counter" hidden>
+          <select id="ct-material" class="cp-select" aria-label="Countertop material" onchange="setCountertop('material', this.value)">
+            <option value="quartz">Quartz</option><option value="granite">Granite</option><option value="butcher">Butcher block</option><option value="laminate">Laminate</option>
+          </select>
+          <div class="fin-row">
+            <span id="ct-swatches" class="fin-swatches"></span>
+            <input type="color" id="ct-color" class="fin-picker" aria-label="Countertop color" title="Pick any countertop color." oninput="finishColor('counter', this.value, true)" onchange="finishColor('counter', this.value)">
+          </div>
+          <div id="ct-stats" class="form-hint" style="margin-top:4px;"></div>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="backsplash">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-backsplash" onclick="panelToggle('backsplash')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 9.7h18M3 14.3h18M12 5v4.7M8 9.7v4.6M16 9.7v4.6M12 14.3V19"/></svg>
+              <span class="pt-name">Backsplash</span><span class="pt-val" id="ptv-backsplash"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-backsplash" hidden>
+<select id="ct-backsplash" class="cp-select" aria-label="Backsplash" onchange="setCountertop('backsplash', this.value)">
+            <option value="none">No backsplash</option><option value="4in">4" backsplash (countertop material)</option><option value="subway">Subway tile, full height</option><option value="painted">Painted wall, no tile</option>
+          </select>
+          <div id="bs-hint" class="form-hint" style="margin:0 0 6px;" aria-live="polite"></div>
+          <div class="fin-row" id="bs-color-row" style="display:none">
+            <span id="bs-swatches" class="fin-swatches"></span>
+            <input type="color" id="bs-color" class="fin-picker" aria-label="Backsplash color" title="Pick any backsplash color." oninput="finishColor('backsplash', this.value, true)" onchange="finishColor('backsplash', this.value)">
+          </div>
+                      <div class="pt-sqft" id="pt-sqft-tile"></div>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="floor">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-floor" onclick="panelToggle('floor')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 6h10l5 12H2zM10.3 6L8.7 18M13.7 6l1.6 12"/></svg>
+              <span class="pt-name">Flooring</span><span class="pt-val" id="ptv-floor"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-floor" hidden>
+              <select id="floor-sel" class="cp-select" aria-label="Flooring" onchange="setScene('floor', this.value)">
+                <option value="plain">Plain</option><option value="wood">Wood</option><option value="tile">Tile</option><option value="lvp">LVP</option>
+              </select>
+              <span id="floor-color-wrap" class="fin-row" style="display:none">
+                <span id="floor-swatches" class="fin-swatches"></span>
+                <input type="color" id="floor-color" class="fin-picker" aria-label="Floor color" title="Pick any floor color." oninput="finishColor('floor', this.value, true)" onchange="finishColor('floor', this.value)">
+              </span>
+            <div class="form-hint">Flooring shows in the 3D view.</div>
+            <div class="pt-sqft" id="pt-sqft-floor"></div>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="trim">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-trim" onclick="panelToggle('trim')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 5h18M5 5c0 4 3 3 3 7h8c0-4 3-3 3-7M8 12v7h8v-7"/></svg>
+              <span class="pt-name">Crown &amp; trim</span><span class="pt-val" id="ptv-trim"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-trim" hidden>
+<label class="ct-check"><input type="checkbox" id="ct-crown" onchange="setCountertop('crown', this.checked)"> Crown molding on uppers and tall cabinets</label>
+          <select id="ct-riser" class="cp-select" aria-label="Riser under the crown" title="A riser is a flat board on top of the cabinets that lifts the crown closer to the ceiling." onchange="setCountertop('riser', this.value)">
+            <option value="none">No riser</option><option value="2">2" riser</option><option value="3">3" riser</option><option value="4">4" riser</option><option value="6">6" riser</option><option value="ceiling">Riser up to the ceiling</option>
+          </select>
+          <label class="ct-check"><input type="checkbox" id="ct-lightrail" onchange="setCountertop('lightRail', this.checked)"> Light rail under uppers</label>
+            </div>
+          </section>
         </div>
-        <div id="cabinet-list"></div>
+
+        <!-- CHECK: is it right, and what to buy -->
+        <div class="pt-pane" id="ptp-check" role="tabpanel" aria-labelledby="ptt-check" hidden>
+          <section class="pt-sec open" data-sec="check" id="designcheck-section">
+            <h3><button type="button" class="pt-head" aria-expanded="true" aria-controls="ptb-check" onclick="panelToggle('check')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg>
+              <span class="pt-name">Design check</span><span class="pt-val" id="ptv-check"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-check">
+            <div id="dc-list" aria-live="polite"></div>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="space">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-space" onclick="panelToggle('space')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 7v10M21 7v10M3 12h18M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>
+              <span class="pt-name">Open space</span><span class="pt-val" id="ptv-space"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-space" hidden>
+            <div class="form-hint">These are the gaps left on each wall. Choose Fill to add cabinets that fit.</div>
+            <div id="open-space-list"></div>
+            </div>
+          </section>
+          <section class="pt-sec" data-sec="buy" id="materials-section">
+            <h3><button type="button" class="pt-head" aria-expanded="false" aria-controls="ptb-buy" onclick="panelToggle('buy')">
+              <svg class="pt-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10"/></svg>
+              <span class="pt-name">Flooring &amp; tile to buy</span><span class="pt-val" id="ptv-buy"></span><span class="pt-chev" aria-hidden="true"></span></button></h3>
+            <div class="pt-body" id="ptb-buy" hidden>
+          <div id="mat-lines" aria-live="polite"></div>
+          <select id="mat-floor-mode" class="cp-select" aria-label="How to measure the flooring" onchange="setMaterial('floorMode', this.value)">
+            <option value="around">Flooring around the cabinets</option><option value="whole">Flooring for the whole room</option>
+          </select>
+          <div class="mat-row"><span>Flooring</span>
+            <label>Waste % <input type="number" id="mat-floor-waste" class="cp-input" min="0" max="50" step="1" onchange="setMaterial('floorWaste', this.value)"></label>
+            <label>Sq ft per box <input type="number" id="mat-floor-box" class="cp-input" min="0" step="0.01" onchange="setMaterial('floorBox', this.value)"></label></div>
+          <div class="mat-row" id="mat-tile-row" style="display:none"><span>Tile</span>
+            <label>Waste % <input type="number" id="mat-tile-waste" class="cp-input" min="0" max="50" step="1" onchange="setMaterial('tileWaste', this.value)"></label>
+            <label>Sq ft per box <input type="number" id="mat-tile-box" class="cp-input" min="0" step="0.01" onchange="setMaterial('tileBox', this.value)"></label></div>
+          <div class="form-hint">This is an estimate. Confirm it with a field measure before you buy. Customers don't see it.</div>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   </div>
@@ -1128,7 +1205,7 @@
     <div class="faq-section">
       <button class="faq-q" onclick="toggleFaq(this)">Designing <span class="faq-arrow">▾</span></button>
       <div class="faq-a">
-        <p><strong>How do I add a cabinet?</strong><br>Drag it from the <strong>Catalog</strong> in the right panel onto the floor plan or an elevation. It snaps to the wall and its neighbors. Clicking a tile adds it to the end of the selected wall. Search by code ("B36") or word ("sink").</p>
+        <p><strong>How do I add a cabinet?</strong><br>Open <strong>Add</strong> in the right panel and drag it from <strong>Cabinets</strong> onto the floor plan or an elevation. It snaps to the wall and its neighbors. Clicking a tile adds it to the end of the selected wall. Search by code ("B36") or word ("sink").</p>
         <p><strong>How do I move, edit or delete a cabinet?</strong><br>Click it to select it, then drag it or use the arrow keys (Shift = 1/8", Option/Alt = 3"). Press Delete to remove it. Double-click it to change size, door style, notes and more.</p>
         <p><strong>I can't see my upper cabinets on the floor plan.</strong><br>Use the <strong>Show</strong> menu in the toolbar to choose what's shown (for example, uppers only), or switch to <strong>Elevation</strong> to see each wall straight on.</p>
         <p><strong>What do Dims and Measure do?</strong><br><strong>Dims</strong> shows measurements and the open space left on each wall. <strong>Measure</strong> lets you click two points to measure anything.</p>
@@ -1197,6 +1274,7 @@
 <script src="/js/furniture.js" data-categories="essential"></script>
 <script src="/js/homeowner.js" data-categories="essential"></script>
 <script src="/js/share.js" data-categories="essential"></script>
+<script src="/js/panel.js" data-categories="essential"></script>
 <script src="/js/tips.js" data-categories="essential"></script>
 <script src="/js/findapro.js" data-categories="essential"></script>
 <script src="/js/schedule.js" data-categories="essential"></script>

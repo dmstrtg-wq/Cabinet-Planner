@@ -151,7 +151,7 @@ function applyFillPlan(i) {
 }
 
 // Side-panel list of open stretches on the active wall, each with a Fill… button
-function openSpaceListHTML(r, wall) {
+function openSpaceListHTML(r, wall, title) {
   if (!wallFrame(r, wall)) return '';
   const rows = [];
   [['base', 'Base run'], ['upper', 'Upper run']].forEach(([level, label]) => {
@@ -160,5 +160,5 @@ function openSpaceListHTML(r, wall) {
         <button class="btn btn-secondary open-space-fill" onclick="openFillGap('${wall}','${level}',${a},${b})">Fill…</button></div>`);
     });
   });
-  return rows.length ? '<div class="cab-wall-header">Open space</div>' + rows.join('') : '';
+  return rows.length ? `<div class="cab-wall-header">${escHtml(title || 'Open space')}</div>` + rows.join('') : '';
 }

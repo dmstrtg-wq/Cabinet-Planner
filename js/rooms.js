@@ -663,29 +663,6 @@ function caseInFridge(r, fridge) {
   return did;
 }
 
-function renderWallButtons() {
-  const r = activeRoom();
-  const container = document.getElementById('wall-grid');
-  if (!container) return;
-  const ld = r ? getLShapeData(r) : null;
-  const names = r ? outlineWallNames(r) : null;       // a room that has switched over: its own walls
-  const allWalls = names ? roomWalls(r).map(id => ({ id, label: names[id] + (wallKind(r, id) === 'open' ? ' (open)' : wallKind(r, id) === 'half' ? ' (half)' : '') })) : [
-    {id:'north', label:'↑ North'},
-    {id:'east',  label:'→ East'},
-    {id:'south', label:'↓ South'},
-    {id:'west',  label:'← West'},
-  ];
-  if (ld) {
-    allWalls.push({id:'step1', label: ld.step1.label + ' Wall'});
-    allWalls.push({id:'step2', label: ld.step2.label + ' Wall'});
-  }
-  const btn = w => `<button class="wall-btn${w.id===state.activeWall?' active':''}" data-wall="${w.id}" onclick="selectWall('${w.id}')">${w.label}</button>`;
-  // Island sides: base cabinets and drawers go on these like on a wall
-  const isl = (r ? r.islands || [] : []).map(i => `<div class="wall-grid-sub">${escHtml(i.label || 'Island')} sides</div>` +
-    [['n', '↑ North'], ['e', '→ East'], ['s', '↓ South'], ['w', '← West']].map(([sd, l]) => btn({ id: islandWallId(i, sd), label: l })).join('')).join('');
-  container.innerHTML = allWalls.map(btn).join('') + isl;
-}
-
 // The room shape cards in New Project and Add Room: Rectangle, L-shape, and Draw it (the new
 // room model: any shape, drawn on the floor plan; shown with the switch on for now)
 const SHAPE_CARDS = [
@@ -844,9 +821,8 @@ function selectWall(wall) {
   };
   const lbl = (r && outlineWallNames(r) && !isIslandWall(wall)) ? wallName(r, wall).replace(/ wall$/, ' Wall')
     : labels[wall] || (isIslandWall(wall) ? wallName(r, wall) : wall);
-  document.querySelectorAll('.wall-btn').forEach(b => b.classList.toggle('active', b.dataset.wall === wall));
-  document.getElementById('wall-list-label').textContent = lbl;
-  document.getElementById('wall-add-label').textContent  = 'Add Cabinet — ' + lbl;
+  renderWallButtons();                           // panel.js: "Adding to"
+  document.getElementById('wall-list-label').textContent = 'Already on the ' + (r ? wallName(r, wall).replace(/^[A-Z](?=[a-z]+ wall$)/, c => c.toLowerCase()) : lbl);
   refreshPlacementOffsets();
   renderCabinetList(); renderCanvas();
 }
@@ -1305,7 +1281,7 @@ function islandSideCabinets(sd) {
   selectWall(wall);
   state.elevWall = wall;
   if (typeof setViewMode === 'function' && state.viewMode !== 'elevation') setViewMode('elevation'); else renderElevation();
-  showMoveTip(`Adding to the ${wallName(r, wall)}. Drag base cabinets and drawers from the catalog, or use Add Cabinet in the side panel.`);
+  showMoveTip(`Adding to the ${wallName(r, wall)}. Drag base cabinets and drawers from the catalog, or click one in the Add tab.`);
 }
 function saveEditIslandModal() {
   const r = activeRoom(); if (!r) return;
@@ -1618,9 +1594,6 @@ function selectStyle(code) {
   renderProjectMeta(p);
   document.querySelectorAll('.style-opt').forEach(el => el.classList.toggle('selected', el.dataset.code === code));
   syncStyleCurrent(code);
-  document.getElementById('style-container').classList.add('hidden');
-  const action = document.getElementById('style-current-action');
-  if (action) action.textContent = 'Change ▾';
   renderCanvas(); if (state.viewMode === 'elevation') renderElevation();
   if (state.viewMode === '3d') renderIsometric();
 }
@@ -1634,7 +1607,8 @@ function setHardware(v) {
 }
 function syncHardwareButtons() {
   const hw = projectHardware(activeProj());
-  document.querySelectorAll('.hw-row [data-hw]').forEach(b => b.classList.toggle('active', b.dataset.hw === hw));
+  document.querySelectorAll('.hw-row [data-hw]').forEach(b => { b.classList.toggle('active', b.dataset.hw === hw); b.setAttribute('aria-pressed', b.dataset.hw === hw ? 'true' : 'false'); });
+  if (typeof syncPanelValues === 'function') syncPanelValues();   // panel.js
 }
 function syncStylePanel() {
   syncHardwareButtons();
@@ -1656,11 +1630,5 @@ function syncStyleCurrent(code) {
   // finish (e.g. Ice White Shaker). Say so instead, so it gets fixed with one click.
   if (nm) nm.textContent = found ? s.name : 'Not one of your finishes — pick one';
   document.getElementById('style-current')?.classList.toggle('style-missing', !found);
-}
-function toggleStylePicker() {
-  const container = document.getElementById('style-container');
-  const open = container.classList.toggle('hidden') === false;
-  const action = document.getElementById('style-current-action');
-  if (action) action.textContent = open ? 'Close ▴' : 'Change ▾';
 }
 

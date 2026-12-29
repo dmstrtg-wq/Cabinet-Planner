@@ -25,8 +25,8 @@ const TIP_SETS = {
       body: 'Nothing is guessed: a cabinet only gets a price from a price list you add (My Profile → My Pricing). Until then, it shows N/A.' },
   ]},
   planner: { name: 'Designing', steps: [
-    { el: '#palette-section', title: 'The catalog',
-      body: 'Drag any cabinet onto the floor plan, and it snaps to the wall and its neighbors. You can also click a tile to add it to the end of the selected wall. Search by code ("B36") or by word ("sink").' },
+    { el: '#palette-section', title: 'Add cabinets',
+      body: 'The panel has three tabs: Add, Finishes and Check. Start on Add. Drag any cabinet onto the floor plan, and it snaps to the wall and its neighbors. You can also click a tile to add it to the wall shown at the top. Search by code ("B36") or by word ("sink").' },
     { el: '#floor-plan', title: 'Select, move, edit',
       body: 'Click a cabinet to select it. Then drag it or use the arrow keys to move it, or press Delete to remove it. Double-click it to change its size, door style or notes.' },
     { el: '.add-room-btn', title: 'Rooms',
@@ -69,8 +69,8 @@ const TIP_SETS = {
       body: 'Drag to spin the kitchen. Scroll or pinch to zoom.' },
     { el: 'button[onclick="setCameraPreset(\'hero\')"]', also: ['button[onclick="setCameraPreset(\'overhead\')"]'], title: 'Camera presets',
       body: 'Jump to a 3/4 view, a view from the doorway at eye height, a view straight at any wall, or a view from overhead.' },
-    { el: '#light-sel', also: ['#floor-sel'], title: 'Lighting and floor',
-      body: 'Choose daylight or evening light, and a floor that looks like the customer\'s. Pick a floor color from the swatches or the color picker.' },
+    { el: '#light-sel', title: 'Lighting',
+      body: 'Choose daylight or evening light. Countertop, backsplash and flooring colors are on the Finishes tab.' },
     { el: '#style-current', title: 'Door style',
       body: 'Change the finish for the whole project and watch the 3D view update. To make one cabinet different, double-click it.' },
     { el: '#snap-add-btn', tier: 'silver', title: 'Add to quote',
@@ -282,6 +282,7 @@ function _tipsGo(i, dir) {
   if (i < 0) i = 0;
   if (i >= T.steps.length) { endTips(); return; }
   T.i = i;
+  if (typeof panelReveal === 'function') panelReveal(T.steps[i].el);   // opens the panel tab it's on
   const R = _tipsRect(T.steps[i]);
   if (R && (R.y1 < 0 || R.y2 > innerHeight)) {
     R.el.scrollIntoView({ block: R.y2 - R.y1 > innerHeight * 0.7 ? 'start' : 'center' });
@@ -297,7 +298,7 @@ function showTips(ids, opts) {
   const seen = opts && opts.unseenOnly ? _tipsState().seen : null;
   ids.forEach(id => TIP_SETS[id].steps.forEach((s, k) => {
     const key = id + '.' + k;
-    if ((!seen || !seen.has(key)) && _tipsFind(s.el)) steps.push({ ...s, setName: TIP_SETS[id].name, set: id, key });
+    if ((!seen || !seen.has(key)) && (_tipsFind(s.el) || (typeof panelCanReveal === 'function' && panelCanReveal(s.el)))) steps.push({ ...s, setName: TIP_SETS[id].name, set: id, key });
   }));
   if (!steps.length) {
     if (opts && opts.replay) _tipsToast('No tips for this screen yet.');
@@ -307,7 +308,7 @@ function showTips(ids, opts) {
   ['tips-block', 'tips-hl', 'tips-bubble'].forEach(id => { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); });
   document.getElementById('tips-bubble').setAttribute('role', 'dialog');
   document.getElementById('tips-bubble').setAttribute('aria-label', 'Tips');
-  _tips = { steps, i: 0, ids: [...new Set(steps.map(s => s.set))], keys: steps.map(s => s.key) };
+  _tips = { steps, i: 0, ids: [...new Set(steps.map(s => s.set))], keys: steps.map(s => s.key), tab: typeof panelTabNow === 'string' ? panelTabNow : null };
   addEventListener('resize', _tipsRender); addEventListener('keydown', _tipsOnKey, true);
   _tipsGo(0);
   return true;
@@ -322,7 +323,8 @@ function _tipsOnKey(e) {
 // Ending (Done, Skip or Esc) marks the tips that were on the list as seen.
 function endTips(silent) {
   if (!_tips) return;
-  const ids = _tips.ids, keys = _tips.keys; _tips = null;
+  const ids = _tips.ids, keys = _tips.keys, tab = _tips.tab; _tips = null;
+  if (tab && typeof panelTab === 'function' && panelTabNow !== tab) panelTab(tab);   // back to the tab they were on
   removeEventListener('resize', _tipsRender); removeEventListener('keydown', _tipsOnKey, true);
   ['tips-block', 'tips-hl', 'tips-bubble'].forEach(id => { const d = document.getElementById(id); if (d) d.remove(); });
   const st = _tipsState();

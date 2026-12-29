@@ -133,6 +133,10 @@
         }
         function onUp() {
           if (!panned && selectedItemId) selectItem(null); // plain click on empty space clears the selection
+          if (!panned && !READ_ONLY) {                     // …and a click on a wall makes it the one you're adding to
+            const near = wallNearPoint(info.r, { x: ((e.clientX-rect.left)/z - info.RX) / info.scale, y: ((e.clientY-rect.top)/z - info.RY) / info.scale });
+            if (near && near !== state.activeWall) selectWall(near);
+          }
           vp.classList.remove('panning');
           window.removeEventListener('mousemove', onMove);
           window.removeEventListener('mouseup', onUp);
