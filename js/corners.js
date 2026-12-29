@@ -104,7 +104,7 @@ function drawCornerOnFloor(ctx, r, cab, ci, scale, RX, RY, isActive) {
   // label in the middle of the shape
   const [lx, ly] = cornerPt(ci, ci.S * 0.42, ci.leg * (cab.type === 'diagWall' ? 0.5 : 0.55)).map((q, k) => (k ? RY : RX) + q * scale);
   ctx.fillStyle = cab.type === 'diagWall' ? '#0d223c' : '#fff';
-  ctx.font = `bold ${Math.max(8, Math.min(scale * 2.0, 11))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${Math.max(8, Math.min(scale * 2.0, 11))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(`${cat.abbr}${fmtFrac(cab.width).replace('"', '')}`, lx, ly);
   ctx.restore();
 }
@@ -143,7 +143,7 @@ function drawElevCorner(ctx, r, cab, ci, wall, scale, floorY, eX, PDF, style, da
   // label across the whole cabinet
   const all = seg(0, ci.S);
   ctx.fillStyle = PDF ? '#1a1a1a' : (dark ? '#fff' : '#334155');
-  ctx.font = `600 ${Math.max(8, Math.min(scale * 1.9, 11))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${Math.max(8, Math.min(scale * 1.9, 11))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(`${CATALOG[cab.type].abbr}${fmtFrac(cab.width).replace('"', '')}`, A.x + A.w / 2, yTop + h / 2);
   if (wall === cab.wall && showItemNumbers && cab.itemNum) drawItemHexagon(ctx, all.x + all.w / 2, yTop, cab.itemNum, PDF);
 }

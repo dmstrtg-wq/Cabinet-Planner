@@ -60,7 +60,7 @@ function renderElevation() {
   if (['kitchen', 'laundry'].includes(roomKind(r)) && !isIslandWall(wall)) {     // (a kitchen guide — not drawn in baths, living rooms, halls, or on an island, which has its top)
     ctx.strokeStyle = PDF ? '#555555' : '#94A3B8'; ctx.lineWidth = PDF ? 1.5 : 1; ctx.setLineDash([4,4]);
     ctx.beginPath(); ctx.moveTo(WX,counterY); ctx.lineTo(WX+WW,counterY); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = PDF ? '#555555' : '#94A3B8'; ctx.font = '500 9px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillStyle = PDF ? '#555555' : '#94A3B8'; ctx.font = '9px Impact, Anton, sans-serif'; ctx.textAlign = 'left';
     ctx.fillText('Counter Height 36"', WX+4, counterY-4);
   }
 
@@ -103,7 +103,7 @@ function renderElevation() {
   const TRIM = PDF ? '#FFFFFF' : '#FFFFFF', TRIM_LINE = PDF ? '#1a1a1a' : '#94A3B8';
   const trimRect = (x, y, w, h) => { ctx.fillStyle = TRIM; ctx.fillRect(x, y, w, h); ctx.strokeStyle = TRIM_LINE; ctx.lineWidth = 1; ctx.strokeRect(x, y, w, h); };
   const opLabel = (text, x, y, color) => {
-    ctx.fillStyle = PDF ? '#1a1a1a' : color; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = PDF ? '#1a1a1a' : color; ctx.font = '9px Impact, Anton, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     ctx.fillText(text, x, y);
   };
   // Room for casing beside an opening: the gap to the nearest cabinet / wall-hung item that sits
@@ -147,7 +147,7 @@ function renderElevation() {
       ctx.strokeRect(ox + sash, top + sash, oW - 2*sash, oH/2 - 1.5*sash);
       ctx.strokeRect(ox + sash, top + oH/2 + sash/2, oW - 2*sash, oH/2 - 1.5*sash);
       // label inside the glass, under the head (above it may sit on the soffit band)
-      ctx.fillStyle = PDF ? '#FFFFFF' : 'rgba(255,255,255,0.8)'; ctx.font = 'bold 9px sans-serif';
+      ctx.fillStyle = PDF ? '#FFFFFF' : 'rgba(255,255,255,0.8)'; ctx.font = '9px Impact, Anton, sans-serif';
       const wl = `W ${fmtFrac(op.width)} × ${fmtFrac(op.height)}, sill ${fmtFrac(sill)}`, wlw = ctx.measureText(wl).width + 6;
       ctx.fillRect(ox + oW/2 - wlw/2, top + 3, wlw, 13);
       opLabel(wl, ox + oW/2, top + 15, '#0369A1');
@@ -167,7 +167,7 @@ function renderElevation() {
       ctx.fillStyle='#E0F2FE'; ctx.fillRect(ox,counterY-12,oW,12);
       ctx.strokeStyle='#0284C7'; ctx.lineWidth=1.5; ctx.setLineDash([]); ctx.strokeRect(ox,counterY-12,oW,12);
       ctx.strokeStyle='#0284C7'; ctx.lineWidth=1; ctx.strokeRect(ox+4,counterY-10,oW-8,8);
-      ctx.fillStyle='#0284C7'; ctx.font='bold 9px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='bottom';
+      ctx.fillStyle='#0284C7'; ctx.font='9px Impact, Anton, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='bottom';
       ctx.fillText('S '+op.width+'"', ox+oW/2, counterY-14);
     } else {                                           // cased opening (arch)
       const top = floorY - oH;
@@ -193,7 +193,7 @@ function renderElevation() {
     if (bot === 0) { ctx.fillStyle = PDF ? '#888888' : '#94A3B8'; ctx.fillRect(x, floorY-TOE_KICK_H*scale, cW, TOE_KICK_H*scale); }   // toe kick
     const label = 'FL ' + fmtFrac(cab.width);
     ctx.fillStyle = PDF ? '#1a1a1a' : (swatchIsDark(si.swatch) ? '#fff' : '#334155');
-    ctx.font = `600 ${Math.max(8, Math.min(scale*1.7, 10))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `${Math.max(8, Math.min(scale*1.7, 10))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.save(); ctx.translate(x + cW/2, y + cH/2);
     if (ctx.measureText(label).width > cW - 2) ctx.rotate(-Math.PI/2);   // narrow filler: label runs up the board
     ctx.fillText(label, 0, 0); ctx.restore();
@@ -247,7 +247,7 @@ function renderElevation() {
         if (drawerKnobs) { ctx.beginPath(); ctx.arc(fx + fw/2, hy, 0.65*scale, 0, Math.PI*2); ctx.fill(); }
         else { ctx.beginPath(); ctx.roundRect(fx + fw/2 - len/2, hy - 0.3*scale, len, 0.6*scale, 0.3*scale); ctx.fill(); }
         if (f.trash) {                                  // mark it as a trash pull-out
-          ctx.font = `600 ${Math.max(7, Math.min(scale*1.3, 8))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+          ctx.font = `${Math.max(7, Math.min(scale*1.3, 8))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
           ctx.fillText(f.trash === 'double' ? 'trash + recycle' : 'trash', fx + fw/2, fy + fh - 3);
         }
       } else if (f.kind === 'door') {
@@ -265,7 +265,7 @@ function renderElevation() {
           ctx.beginPath(); ctx.moveTo(openX, fy + 2); ctx.lineTo(hingeX, fy + fh/2); ctx.lineTo(openX, fy + fh - 2); ctx.stroke();
           ctx.restore();
         } else {
-          ctx.fillStyle = PDF ? '#1a1a1a' : swatchIsDark(si.swatch) ? '#FBBF24' : '#B45309'; ctx.font = `700 ${Math.max(7, Math.min(scale*1.4, 9))}px sans-serif`;
+          ctx.fillStyle = PDF ? '#1a1a1a' : swatchIsDark(si.swatch) ? '#FBBF24' : '#B45309'; ctx.font = `${Math.max(7, Math.min(scale*1.4, 9))}px Impact, Anton, sans-serif`;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText('Hinge L/R?', fx + fw/2, fy + fh - 9);
         }
@@ -277,7 +277,7 @@ function renderElevation() {
       if (!o.filled) {
         const ox = x + 1.5*scale, oy = sy(o.y1), ow = cW - 3*scale, oh = (o.y1 - o.y0)*scale;
         ctx.fillStyle = PDF ? '#EEEEEE' : '#1F2328'; ctx.fillRect(ox, oy, ow, oh);
-        ctx.fillStyle = PDF ? '#555555' : '#CBD5E1'; ctx.font = `600 ${Math.max(7, Math.min(scale*1.5, 9))}px sans-serif`;
+        ctx.fillStyle = PDF ? '#555555' : '#CBD5E1'; ctx.font = `${Math.max(7, Math.min(scale*1.5, 9))}px Impact, Anton, sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(cab.type === 'ovenTall' ? 'Oven opening' : 'Microwave opening', ox + ow/2, oy + oh/2);
       }
@@ -286,19 +286,19 @@ function renderElevation() {
     const big = fronts.filter(f => f.kind === 'door' || f.kind === 'drawer').sort((a, b) => (b.x1-b.x0)*(b.y1-b.y0) - (a.x1-a.x0)*(a.y1-a.y0))[0];
     // (in a drawer, sit under its pull so the two don't cross)
     const lx = big ? sx((big.x0 + big.x1) / 2) : x + cW/2, ly = (big ? sy((big.y0 + big.y1) / 2) : y + cH/2) + (big && big.kind === 'drawer' ? 9 : 0);
-    ctx.font = `600 ${Math.max(8, Math.min(scale*1.9, 11))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `${Math.max(8, Math.min(scale*1.9, 11))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const lbl = orderSku(cab), tw = ctx.measureText(lbl).width + 6;
     ctx.fillStyle = PDF ? '#FFFFFF' : swatchIsDark(si.swatch) ? 'rgba(13,34,60,0.35)' : 'rgba(255,255,255,0.7)'; ctx.fillRect(lx - tw/2, ly - 7, tw, 14);
     ctx.fillStyle = txtColor; ctx.fillText(lbl, lx, ly);
     if (cab.wallOffset > 0) {          // 7.1: set out from the wall (casing filler behind)
-      ctx.font = '600 8px sans-serif'; ctx.fillStyle = PDF ? '#333333' : '#1a6690'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = '8px Impact, Anton, sans-serif'; ctx.fillStyle = PDF ? '#333333' : '#1a6690'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.fillText(`out ${fmtFrac(cab.wallOffset)} from wall`, x + cW/2, y + 3);
     }
     if (upper) {
       const bIn = cab.wallBottom != null ? cab.wallBottom : 54;
-      if (bIn !== 54) { ctx.font = '600 8px sans-serif'; ctx.fillStyle = PDF ? '#333333' : '#f59e0b'; ctx.textBaseline = 'top'; ctx.fillText(`↑${bIn}" from floor`, x + cW/2, y + cH + 3); }
+      if (bIn !== 54) { ctx.font = '8px Impact, Anton, sans-serif'; ctx.fillStyle = PDF ? '#333333' : '#f59e0b'; ctx.textBaseline = 'top'; ctx.fillText(`↑${bIn}" from floor`, x + cW/2, y + cH + 3); }
     }
-    if (cab.note) { ctx.font = `italic ${Math.max(7, Math.min(scale*1.6, 10))}px sans-serif`; ctx.fillStyle = PDF ? '#333333' : '#64748B'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(cab.note, x + cW/2, y - 6); }
+    if (cab.note) { ctx.font = `italic ${Math.max(7, Math.min(scale*1.6, 10))}px Impact, Anton, sans-serif`; ctx.fillStyle = PDF ? '#333333' : '#64748B'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(cab.note, x + cW/2, y - 6); }
     if (showItemNumbers && cab.itemNum) drawItemHexagon(ctx, x + cW/2, y, cab.itemNum, PDF);
   });
 
@@ -360,7 +360,7 @@ function renderElevation() {
         }
         const fs = Math.max(7, Math.min(scale * 1.5, 9));
         ctx.fillStyle = PDF ? '#475569' : (swatchIsDark(si.swatch) ? '#fff' : '#475569');
-        ctx.font = `600 ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.font = `${fs}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText(cat.abbr || '', x + cW / 2, y + cH / 2);
       });
     });
@@ -378,7 +378,7 @@ function renderElevation() {
 
     drawApplianceFace(ctx, app, acat, x, y, aW, aH, scale, { PDF, styleCode: p.style, ceilY: WY, r });
     if (app.note) {
-      ctx.font=`italic ${Math.max(7,scale*1.4)}px sans-serif`; ctx.fillStyle='#64748B';
+      ctx.font=`italic ${Math.max(7,scale*1.4)}px Impact, Anton, sans-serif`; ctx.fillStyle='#64748B';
       ctx.textBaseline='bottom'; ctx.fillText(app.note, x+aW/2, y-4);
     }
     if (showItemNumbers && app.itemNum) drawItemHexagon(ctx, x+aW/2, y, app.itemNum, PDF);
@@ -413,7 +413,7 @@ function renderElevation() {
     ctx.fillStyle=PDF?'#888888':'#94A3B8'; ctx.fillRect(WX,WY-3,WW,3);
   }
   ctx.fillStyle=PDF?'#1a1a1a':'#475569';
-  const df=Math.max(10,scale*2.2); ctx.font=`700 ${df}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  const df=Math.max(10,scale*2.2); ctx.font=`${df}px Impact, Anton, sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText((ownedOutline(r) ? fmtWallLen : fmtIn)(wallLength), WX+WW/2, _onIsland ? floorY - 36*scale - (dimsOn ? 50 : 22) : WY-(dimsOn?66:20));
   if (!_onIsland) { ctx.save(); ctx.translate(dimsOn ? WX-66 : WX-28, WY+WH/2); ctx.rotate(-Math.PI/2); ctx.fillText(fmtIn(ceiling),0,0); ctx.restore(); }
   const wallLabels = {north:'North',south:'South',east:'East',west:'West'};
@@ -455,7 +455,7 @@ function drawElevDimensionStrings(ctx, r, wall, scale, WX, WY, WW, WH, floorY, e
   };
   const hLine = (segs, y, labelAbove) => {
     ctx.save(); ctx.lineWidth = PDF ? 0.8 : 1; ctx.setLineDash([]);
-    ctx.font = `700 ${PDF ? 9 : 9}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = labelAbove ? 'bottom' : 'top';
+    ctx.font = `${PDF ? 9 : 9}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = labelAbove ? 'bottom' : 'top';
     let lastRight = -Infinity;
     segs.forEach(sg => {
       const xa = eX(sg.a, 0), xb = eX(sg.b, 0), x1 = Math.min(xa, xb), x2 = Math.max(xa, xb);
@@ -477,7 +477,7 @@ function drawElevDimensionStrings(ctx, r, wall, scale, WX, WY, WW, WH, floorY, e
   };
   const vLine = (pairs, x) => {                        // pairs: [{ y0, y1 }] in inches from the floor
     ctx.save(); ctx.lineWidth = PDF ? 0.8 : 1; ctx.strokeStyle = INK; ctx.fillStyle = INK;
-    ctx.font = '700 9px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.font = '9px Impact, Anton, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     pairs.forEach(({ y0, y1 }) => {
       if (y1 - y0 < 0.24) return;
       const ya = floorY - y0 * scale, yb = floorY - y1 * scale;
@@ -524,7 +524,7 @@ function drawElevDimensionStrings(ctx, r, wall, scale, WX, WY, WW, WH, floorY, e
   vLine([{ y0: 0, y1: ceiling }], WX - 44);
 
   // Legend for the door marks
-  ctx.save(); ctx.fillStyle = MUTED; ctx.font = 'italic 9px sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+  ctx.save(); ctx.fillStyle = MUTED; ctx.font = 'italic 9px Impact, Anton, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
   ctx.fillText('Dashed lines on a door meet at its hinge side.  Dimensions in inches.', WX, floorY + 62);
   ctx.restore();
 }

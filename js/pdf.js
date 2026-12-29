@@ -168,6 +168,31 @@ async function pkgAuto3D(p) {
   return out;
 }
 
+// PDFs cannot use the Impact on the reader's computer, so they carry Antonio Bold, a free near-match.
+// If the font file does not load, the PDF is still made, in Helvetica.
+let brandFontData = null;
+async function addBrandFont(doc) {
+  doc.brandFont = 'helvetica';
+  try {
+    if (!brandFontData) {
+      const res = await fetch('/fonts/Antonio-Bold.ttf');
+      if (!res.ok) throw new Error('font file: ' + res.status);
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      if (bytes[0] !== 0 || bytes[1] !== 1) throw new Error('not a font file');
+      let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
+      brandFontData = btoa(bin);
+    }
+    doc.addFileToVFS('Antonio-Bold.ttf', brandFontData);
+    ['normal', 'bold', 'italic'].forEach(st => doc.addFont('Antonio-Bold.ttf', 'Antonio', st));
+    doc.brandFont = 'Antonio';
+    // Antonio's space is narrow ("34 1/2" would read as "341/2"), and it lacks a few signs
+    const swap = { '⅛':'1/8', '⅜':'3/8', '⅝':'5/8', '⅞':'7/8', '→':'-', '✓':'', '′':"'", '″':'"', '\u2011':'-', '\u2009':' ' };
+    const fix = t => String(t).replace(/(\d)([⅛⅜⅝⅞])/g, '$1 $2').replace(/[⅛⅜⅝⅞→✓′″\u2011\u2009]/g, c => swap[c]).replace(/(\d) (\d+\/\d)/g, '$1   $2');
+    const draw = doc.text;
+    doc.text = function (t, ...rest) { return draw.call(this, Array.isArray(t) ? t.map(fix) : fix(t), ...rest); };
+  } catch (e) { console.warn('PDF font not loaded, using Helvetica', e); }
+}
+
 async function buildExportPackage(btn, sizeKey, inc) {
   inc = inc || { plans: true, views: true, cut: true, quote: true };
   const p = activeProj(); if (!p) return;
@@ -185,6 +210,7 @@ async function buildExportPackage(btn, sizeKey, inc) {
   const SZ = PKG_SIZES[sizeKey] || PKG_SIZES.letter;
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ orientation:'portrait', unit:'mm', format: sizeKey === 'tabloid' ? 'tabloid' : 'letter' });
+  await addBrandFont(doc);
   const PW = SZ.w, PH = SZ.h, MAR = 16, CW = PW - MAR*2;
   const cp = companyProfile;
   const coName = p.company || cp.company_name || 'My Cabinet Planner';
@@ -213,10 +239,10 @@ async function buildExportPackage(btn, sizeKey, inc) {
   const fit = (iw, ih, maxW, maxH) => { const k = Math.min(maxW / iw, maxH / ih); return { w: iw * k, h: ih * k }; };
   const toc = [];     // [title, page] for the cover's contents list
   function hdr(title) {
-    doc.setFillColor(44,31,20); doc.rect(0,0,PW,9,'F');
-    doc.setFontSize(7); doc.setTextColor(255,255,255); doc.setFont('helvetica','bold');
-    doc.text(coName.toUpperCase(), MAR, 6);
-    doc.text(title.toUpperCase(), PW/2, 6, {align:'center'});
+    doc.setFillColor(13,34,60); doc.rect(0,0,PW,9,'F');
+    doc.setFontSize(8.5); doc.setTextColor(255,255,255); doc.setFont(doc.brandFont,'bold');
+    doc.text(coName, MAR, 6);
+    doc.text(title, PW/2, 6, {align:'center'});
     doc.setTextColor(30,30,30);
   }
   function newPage(title, tocTitle) {
@@ -225,10 +251,16 @@ async function buildExportPackage(btn, sizeKey, inc) {
     return 16;
   }
   function heading(text, sub, y) {
-    doc.setFontSize(13); doc.setFont('helvetica','bold'); doc.setTextColor(28,16,8);
-    doc.text(text, MAR, y); y += 4.5;
-    if (sub) { doc.setFontSize(8); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100); doc.text(sub, MAR, y); y += 2; }
-    doc.setDrawColor(180,83,9); doc.setLineWidth(0.4); doc.line(MAR, y, PW-MAR, y);
+    doc.setFontSize(13); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(13,34,60);
+    doc.text(text, MAR, y);
+    const headW = doc.getTextWidth(text);
+    doc.setFontSize(10); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(71,85,105);
+    // The details sit beside the heading when they fit, otherwise as text below the line
+    const beside = sub && headW + 8 + doc.getTextWidth(sub) <= CW;
+    if (beside) doc.text(sub, PW-MAR, y, {align:'right'});
+    y += 3;
+    doc.setDrawColor(26,102,144); doc.setLineWidth(0.4); doc.line(MAR, y, PW-MAR, y);
+    if (sub && !beside) { const lines = doc.splitTextToSize(sub, CW); doc.text(lines, MAR, y + 6); y += 2 + lines.length * 4.2; }
     return y + 5;
   }
   const len = n => { const ft = Math.floor(n/12), ins = n % 12; return ft > 0 ? `${ft}'-${fmtFrac(ins)}` : fmtFrac(ins); };   // (fmtFrac adds the ")
@@ -241,17 +273,17 @@ async function buildExportPackage(btn, sizeKey, inc) {
     const d = fit(logo.w, logo.h, Math.min(90, CW), 30);
     doc.addImage(logo.url, 'PNG', MAR, y, d.w, d.h, undefined, 'FAST'); y += d.h + 8;
   }
-  doc.setFontSize(22); doc.setFont('helvetica','bold'); doc.setTextColor(28,16,8);
+  doc.setFontSize(22); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(13,34,60);
   doc.text(coName, MAR, y); y += 6;
-  doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(110,110,110);
-  if (cp.tagline) { doc.text(cp.tagline.toUpperCase(), MAR, y); y += 5; }
+  doc.setFontSize(10); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(110,110,110);
+  if (cp.tagline) { doc.text(cp.tagline, MAR, y); y += 5; }
   const coAddr = [cp.address, [cp.city, cp.state].filter(Boolean).join(' '), cp.zip].filter(Boolean).join(', ');
   [coAddr, [cp.phone, cp.email, cp.website].filter(Boolean).join('  ·  ')].filter(Boolean).forEach(l => { doc.text(l, MAR, y); y += 4.5; });
   y += 14;
-  doc.setDrawColor(180,83,9); doc.setLineWidth(0.8); doc.line(MAR, y, PW-MAR, y); y += 14;
-  doc.setFontSize(26); doc.setFont('helvetica','bold'); doc.setTextColor(28,16,8);
+  doc.setDrawColor(26,102,144); doc.setLineWidth(0.8); doc.line(MAR, y, PW-MAR, y); y += 14;
+  doc.setFontSize(26); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(13,34,60);
   doc.text(`${p.type || 'Cabinet'} ${inc.quote ? 'Design' : 'Plans'}`, MAR, y); y += 9;
-  doc.setFontSize(12); doc.setFont('helvetica','normal'); doc.setTextColor(180,83,9);
+  doc.setFontSize(12); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(26,102,144);
   if (inc.quote) doc.text(Q.label, MAR, y);
   y += 16;
   const custAddr = [p.address, [p.city, p.state].filter(Boolean).join(' ')].filter(Boolean).join(', ');
@@ -259,9 +291,9 @@ async function buildExportPackage(btn, sizeKey, inc) {
    ['Door style', p.style ? `${styleName} (${p.style})` : '—'], ['Rooms', p.rooms.map(r => r.name).join(', ')],
    ...(inc.quote ? [['Quote total', fmtMoney(T.total) + (T.unpriced ? ` (${T.unpriced} item${T.unpriced === 1 ? '' : 's'} not priced)` : '')]] : [])
   ].forEach(([k, v]) => {
-    doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(120,97,79);
-    doc.text(k.toUpperCase(), MAR, y);
-    doc.setFontSize(11); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
+    doc.setFontSize(9.5); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(71,85,105);
+    doc.text(k, MAR, y);
+    doc.setFontSize(11); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(30,30,30);
     const lines = doc.splitTextToSize(String(v), CW - 40);
     doc.text(lines, MAR + 40, y); y += Math.max(1, lines.length) * 5 + 3;
   });
@@ -330,7 +362,7 @@ async function buildExportPackage(btn, sizeKey, inc) {
     y += Math.max(0, (area - used) / 2);
     group.forEach((im, n) => {
       const d = sizes[n];
-      if (im.label) { doc.setFontSize(10); doc.setFont('helvetica','bold'); doc.setTextColor(28,16,8); doc.text(im.label, MAR + (CW - d.w) / 2, y + 4); y += labelH; }
+      if (im.label) { doc.setFontSize(10); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(13,34,60); doc.text(im.label, MAR + (CW - d.w) / 2, y + 4); y += labelH; }
       doc.addImage(im.url, 'JPEG', MAR + (CW - d.w) / 2, y, d.w, d.h);
       doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3); doc.rect(MAR + (CW - d.w) / 2, y, d.w, d.h);   // thin frame
       y += d.h + gap;
@@ -338,7 +370,7 @@ async function buildExportPackage(btn, sizeKey, inc) {
   }
 
   // ── Cut list — every numbered item, matching the hexagon tags on the drawings ──
-  const tableStyle = { styles:{fontSize:7.5,cellPadding:2}, headStyles:{fillColor:[44,31,20],textColor:255,fontStyle:'bold',fontSize:7.5}, theme:'grid', margin:{left:MAR,right:MAR, top:16} };
+  const tableStyle = { styles:{font:doc.brandFont,fontSize:9,cellPadding:1.7}, headStyles:{fillColor:[13,34,60],textColor:255,fontStyle:'bold',fontSize:9}, theme:'grid', margin:{left:MAR,right:MAR, top:16} };
   const roomsWithItems = p.rooms.filter(room => { ensureItemNumbers(room); return room.cabinets.length || (room.appliances||[]).length; });
   if (inc.cut && roomsWithItems.length) {
     y = newPage('Cut List', 'Cut list');
@@ -348,7 +380,7 @@ async function buildExportPackage(btn, sizeKey, inc) {
         .filter(i => i.itemNum).sort((a,b) => a.itemNum - b.itemNum);
       if (!items.length) return;
       if (y > PH - 40) y = newPage('Cut List');
-      doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setTextColor(28,16,8);
+      doc.setFontSize(10); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(13,34,60);
       doc.text(room.name, MAR, y); y += 3;
       doc.autoTable({ ...tableStyle, startY: y,
         head:[['#','Item','Size','Wall']],
@@ -371,7 +403,7 @@ async function buildExportPackage(btn, sizeKey, inc) {
       (Q.revision > 1 && Q.prevTotal != null ? `  ·  Revised: previous total ${fmtMoney(Q.prevTotal)}` : ''), y);
     const qTable = (title, head, body, colStyles) => {
       if (!body.length) return;
-      if (title) { if (y > PH - 30) y = newPage('Quote'); doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(100,75,42); doc.text(title, MAR, y); y += 3; }
+      if (title) { if (y > PH - 42) y = newPage('Quote'); doc.setFontSize(9.5); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(13,34,60); doc.text(title, MAR, y); y += 3; }
       doc.autoTable({ ...tableStyle, startY: y, head: [head], body, columnStyles: colStyles || {}, didDrawPage: () => hdr('Quote') });
       y = doc.lastAutoTable.finalY + 5;
     };
@@ -380,7 +412,7 @@ async function buildExportPackage(btn, sizeKey, inc) {
     p.rooms.forEach(room => {
       const cabs = quoteCabinets(room);          // incl. bump-out casing filler (7.1)
       if (!cabs.length) return;
-      cabRows.push([{content:room.name,colSpan:5,styles:{fillColor:[240,232,224],fontStyle:'bold',fontSize:8,textColor:[100,75,42]}}]);
+      cabRows.push([{content:room.name,colSpan:5,styles:{fillColor:[217,240,253],fontStyle:'bold',fontSize:9.5,textColor:[13,34,60]}}]);
       cabs.forEach(c => {
         const cat = CATALOG[c.type];
         cabRows.push([String(c.itemNum || ''),
@@ -400,11 +432,11 @@ async function buildExportPackage(btn, sizeKey, inc) {
       const hoodInfo = isWoodHood(a) ? `, ${woodHoodStyle(a).label.toLowerCase()}` : '';
       appRows.push([String(a.itemNum || ''), (ac.label || a.type) + shelfInfo + hoodInfo, fmtFrac(a.width), wallName(a.wall), a.note || '—', priceCell(appliancePrice(a))]);
     }));
-    qTable('APPLIANCES', ['#','Appliance','Width','Wall','Notes','Price'], appRows, {0:{cellWidth:8,halign:'center',textColor:[100,116,139]}});
-    if (hardwareQuoteLines(p).length) { if (y > PH - 30) y = newPage('Quote'); y = addHardwareToPdf(doc, p, MAR, y); }
-    qTable('ADDITIONAL JOB COSTS', ['Description','Amount'],
+    qTable('Appliances', ['#','Appliance','Width','Wall','Notes','Price'], appRows, {0:{cellWidth:8,halign:'center',textColor:[100,116,139]}});
+    if (hardwareQuoteLines(p).length) { if (y > PH - 42) y = newPage('Quote'); y = addHardwareToPdf(doc, p, MAR, y); }
+    qTable('Additional job costs', ['Description','Amount'],
       quoteJobCosts(p).map(jc => [jc.label || 'Additional Cost', {content:'$'+(parseFloat(jc.amount)||0).toFixed(2),styles:{halign:'right'}}]), {1:{cellWidth:35}});
-    qTable('TRIM & MATERIALS', ['Item','Qty','Unit Price','Total'],
+    qTable('Trim & materials', ['Item','Qty','Unit Price','Total'],
       crownRiserLines(p).map(l => [l.label, `${l.feet} ft`, l.each != null ? '$'+l.each.toFixed(2)+'/ft' : 'N/A',
         {content: l.total != null ? '$'+l.total.toFixed(2) : 'N/A', styles:{halign:'right'}}]).concat(
       quoteTrimItems(p).map(t => [t.label || 'Trim Item', t.qty || 1, '$'+(parseFloat(t.unitPrice)||0).toFixed(2),
@@ -418,32 +450,32 @@ async function buildExportPackage(btn, sizeKey, inc) {
     const totX = PW - MAR - 70;
     doc.setDrawColor(220,220,220); doc.setLineWidth(0.3); doc.line(totX, y, PW-MAR, y); y += 5;
     totLines.forEach(([lbl, amt]) => {
-      doc.setFontSize(9); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100); doc.text(lbl, totX, y);
-      doc.setFont('helvetica','bold'); doc.setTextColor(30,30,30); doc.text('$'+amt.toFixed(2), PW-MAR, y, {align:'right'}); y += 5;
+      doc.setFontSize(10); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(100,100,100); doc.text(lbl, totX, y);
+      doc.setFont(doc.brandFont,'bold'); doc.setTextColor(30,30,30); doc.text('$'+amt.toFixed(2), PW-MAR, y, {align:'right'}); y += 5;
     });
-    doc.setDrawColor(22,163,74); doc.setLineWidth(0.5); doc.line(totX, y, PW-MAR, y); y += 5;
-    doc.setFontSize(12); doc.setFont('helvetica','bold'); doc.setTextColor(22,163,74);
-    doc.text('TOTAL', totX, y); doc.text('$'+T.total.toFixed(2), PW-MAR, y, {align:'right'}); y += 12;
+    doc.setDrawColor(13,34,60); doc.setLineWidth(0.5); doc.line(totX, y, PW-MAR, y); y += 5;
+    doc.setFontSize(12); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(13,34,60);
+    doc.text('Total', totX, y); doc.text('$'+T.total.toFixed(2), PW-MAR, y, {align:'right'}); y += 12;
 
     // ── Terms (the company's own profile terms only — none are imposed) + signatures ──
     if (cp.terms_and_conditions) {
       const lines = doc.splitTextToSize(cp.terms_and_conditions, CW - 6);
       if (y > PH - 40) y = newPage('Terms & Authorization', 'Terms & signatures');
       else toc.push(['Terms & signatures', doc.internal.getNumberOfPages()]);
-      doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(100,75,42);
-      doc.text('TERMS & CONDITIONS', MAR, y); y += 4;
-      doc.setFont('helvetica','normal'); doc.setTextColor(110,110,110); doc.setFontSize(7.5);
-      lines.forEach(l => { if (y > PH - MAR - 8) { y = newPage('Terms & Authorization'); doc.setFont('helvetica','normal'); doc.setTextColor(110,110,110); doc.setFontSize(7.5); } doc.text(l, MAR + 3, y); y += 3.8; });
+      doc.setFontSize(9.5); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(13,34,60);
+      doc.text('Terms & conditions', MAR, y); y += 4;
+      doc.setFont(doc.brandFont,'normal'); doc.setTextColor(110,110,110); doc.setFontSize(9);
+      lines.forEach(l => { if (y > PH - MAR - 8) { y = newPage('Terms & Authorization'); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(110,110,110); doc.setFontSize(9); } doc.text(l, MAR + 3, y); y += 3.8; });
       y += 8;
     }
     if (y > PH - 70) y = newPage('Authorization', cp.terms_and_conditions ? null : 'Signatures');
     else if (!cp.terms_and_conditions) toc.push(['Signatures', doc.internal.getNumberOfPages()]);
-    doc.setFontSize(9); doc.setFont('helvetica','bold'); doc.setTextColor(30,30,30);
-    doc.text('AUTHORIZATION', MAR, y); y += 6;
+    doc.setFontSize(10); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(30,30,30);
+    doc.text('Authorization', MAR, y); y += 6;
     doc.setDrawColor(55,65,81); doc.setLineWidth(0.4);
     const sigW = Math.min(82, CW/2 - 8);
     [[MAR, 'Customer Signature'], [PW/2 + 4, `${coName} Representative`]].forEach(([x, lbl]) => {
-      doc.setFontSize(7.5); doc.setFont('helvetica','normal'); doc.setTextColor(100,100,100);
+      doc.setFontSize(9); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(100,100,100);
       doc.line(x, y+14, x+sigW, y+14); doc.text(lbl, x, y+18);
       doc.line(x, y+30, x+sigW, y+30); doc.text('Print Name / Title', x, y+34);
       doc.line(x, y+46, x+sigW, y+46); doc.text('Date', x, y+50);
@@ -454,15 +486,15 @@ async function buildExportPackage(btn, sizeKey, inc) {
   const nPages = doc.internal.getNumberOfPages();
   doc.setPage(1);
   let ty = Math.min(tocY, PH - MAR - 12 - toc.length * 5.5);
-  doc.setFontSize(8); doc.setFont('helvetica','bold'); doc.setTextColor(120,97,79);
-  doc.text('CONTENTS', MAR, ty); ty += 5.5;
-  doc.setFontSize(10); doc.setFont('helvetica','normal'); doc.setTextColor(30,30,30);
+  doc.setFontSize(9.5); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(71,85,105);
+  doc.text('Contents', MAR, ty); ty += 5.5;
+  doc.setFontSize(10); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(30,30,30);
   toc.forEach(([t, pg]) => { doc.text(t, MAR, ty); doc.text(String(pg), MAR + 110, ty, {align:'right'}); ty += 5.5; });
   for (let i = 1; i <= nPages; i++) {
     doc.setPage(i);
-    doc.setFontSize(7); doc.setFont('helvetica','bold'); doc.setTextColor(255,255,255);
+    doc.setFontSize(8.5); doc.setFont(doc.brandFont,'bold'); doc.setTextColor(255,255,255);
     doc.text(`Page ${i} of ${nPages}`, PW-MAR, 6, {align:'right'});
-    doc.setFont('helvetica','normal'); doc.setTextColor(150,150,150);
+    doc.setFont(doc.brandFont,'normal'); doc.setTextColor(150,150,150);
     doc.text(`${coName}  ·  ${Q.num ? 'Quote #' + Q.num : 'Plans'}  ·  ${today}`, PW/2, PH-5, {align:'center'});
   }
 
@@ -472,7 +504,7 @@ async function buildExportPackage(btn, sizeKey, inc) {
     for (let i = 1; i <= nPages; i++) {
       doc.setPage(i);
       if (doc.GState) doc.setGState(new doc.GState({ opacity: 0.13 }));
-      doc.setFont('helvetica', 'bold'); doc.setTextColor(100, 116, 139);
+      doc.setFont(doc.brandFont, 'bold'); doc.setTextColor(100, 116, 139);
       doc.setFontSize(Math.max(28, Math.min(64, (PW * 1.25) / Math.max(8, wm.length) * 2.2)));
       doc.text(wm, PW / 2, PH / 2, { align: 'center', angle: 45, baseline: 'middle' });
       if (doc.GState) doc.setGState(new doc.GState({ opacity: 1 }));

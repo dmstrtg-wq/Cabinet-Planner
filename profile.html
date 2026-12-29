@@ -22,7 +22,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
   :root {
     --accent: #1a6690; --accent-hover: #143d5c;
@@ -30,7 +30,7 @@
     --surface: #fff; --bg: #f8fafc;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Figtree', sans-serif; color: var(--text); background: var(--bg); }
+  body { font-family: Impact,'Anton',sans-serif; color: var(--text); background: var(--bg); }
 
   /* ── HEADER ── */
   header {
@@ -39,7 +39,7 @@
     position: sticky; top: 0; z-index: 100;
   }
   .hdr-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-  .hdr-brand span { color: #fff; font-size: 12px; font-weight: 700; font-family: 'Unbounded', sans-serif; }
+  .hdr-brand span { color: #fff; font-size:15px; font-weight: 700; font-family:Impact,'Anton',sans-serif; }
   .hdr-actions { display: flex; gap: 10px; align-items: center; }
   .hdr-btn {
     padding: 7px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
@@ -52,7 +52,7 @@
 
   /* ── LAYOUT ── */
   .page { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
-  .page-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -0.4px; margin-bottom: 6px; }
+  .page-title { font-family:Impact,'Anton',sans-serif; font-size:28px; font-weight: 900; letter-spacing:0.01em; margin-bottom: 6px; }
   .page-sub { font-size: 14px; color: var(--muted); }
 
   /* ── SIDEBAR + TABS ── */
@@ -78,7 +78,7 @@
   .profile-content { flex: 1; min-width: 0; }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
-  .tab-title { font-family: 'Unbounded', sans-serif; font-size: 17px; font-weight: 700; letter-spacing: -0.2px; margin-bottom: 18px; }
+  .tab-title { font-family:Impact,'Anton',sans-serif; font-size:22px; font-weight: 700; letter-spacing:0.01em; margin-bottom: 18px; }
   .tab-desc { font-size: 15px; line-height: 1.55; color: var(--text); max-width: 640px; margin-bottom: 24px; }
 
   /* ── SECTION ── */
@@ -186,7 +186,7 @@
   .count-list > div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px; }
   .count-list > div + div { border-top: 1px solid var(--border); }
   .count-list dt { font-size: 15px; color: var(--text); }
-  .count-list dd { margin: 0; font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; }
+  .count-list dd { margin: 0; font-family:Impact,'Anton',sans-serif; font-size:23px; font-weight: 700; }
 
   /* ── EDIT BTN / GENERIC BUTTONS ── */
   .edit-btn {
@@ -207,8 +207,8 @@
   /* ── SUBSCRIPTION CARD ── */
   .plan-card { padding: 26px 28px; }
   .plan-card-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; }
-  .plan-card-name { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 900; letter-spacing: -0.5px; margin: 4px 0 6px; }
-  .plan-card-price { font-family: 'Unbounded', sans-serif; font-size: 30px; font-weight: 900; text-align: right; }
+  .plan-card-name { font-family:Impact,'Anton',sans-serif; font-size:31px; font-weight: 900; letter-spacing:0.01em; margin: 4px 0 6px; }
+  .plan-card-price { font-family:Impact,'Anton',sans-serif; font-size:38px; font-weight: 900; text-align: right; }
   .plan-card-price span { font-size: 13px; font-weight: 600; color: var(--muted); }
   .plan-banner { margin-top: 18px; padding: 12px 16px; border-radius: 10px; font-size: 13px; line-height: 1.5; }
   .plan-banner.warn { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; }
@@ -243,7 +243,7 @@
   }
   .modal-overlay.open { display: flex; }
   .modal-box { background: #fff; border-radius: 14px; padding: 28px; max-width: 440px; width: 100%; box-shadow: 0 24px 64px rgba(0,0,0,0.25); }
-  .modal-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.2px; }
+  .modal-box h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; letter-spacing:0.01em; }
   .modal-box p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 4px; }
   .form-group { margin-bottom: 14px; }
@@ -258,7 +258,7 @@
   .cal-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
   .cal-nav { display: flex; gap: 4px; }
   .cal-nav .btn { padding: 7px 11px; }
-  .cal-title { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -0.2px; min-width: 160px; }
+  .cal-title { font-family:Impact,'Anton',sans-serif; font-size:19px; font-weight: 700; letter-spacing:0.01em; min-width: 160px; }
   .cal-seg { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-left: auto; }
   .cal-seg button { padding: 7px 12px; font-size: 12px; font-weight: 700; border: none; background: #fff; color: var(--muted); cursor: pointer; font-family: inherit; }
   .cal-seg button.active { background: var(--accent); color: #fff; }
@@ -277,7 +277,7 @@
   .cal-list-day { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 16px; }
   .cal-list-day:last-child { border-bottom: none; }
   .cal-list-date { width: 56px; flex-shrink: 0; text-align: center; }
-  .cal-list-date .d { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 900; line-height: 1; }
+  .cal-list-date .d { font-family:Impact,'Anton',sans-serif; font-size:26px; font-weight: 900; line-height: 1; }
   .cal-list-date .m { font-size: 11px; font-weight: 700; color: var(--muted); }
   .cal-list-date.today .d { color: var(--accent); }
   .cal-list-items { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -372,6 +372,12 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
 .a11y-row{color:var(--text);}
 body.a11y-high-contrast{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#cccccc;--accent:#38bdf8;--border:#888888;}
   @media (max-width: 680px) { .page-sub { display: none; } }
+
+/* Impact has one weight, so never let the browser fake a bold (docs/DESIGN-RULES.md) */
+*{font-synthesis:none;}
+body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-spacing:0.03em;}
+/* Impact draws the small angle arrows like brackets, so arrow-only buttons use Arial */
+.arrow{font-family:Arial,sans-serif;}
 </style>
 </head>
 <body>
@@ -528,9 +534,9 @@ body.a11y-high-contrast{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#c
           <div class="cal-notice" id="cal-notice" style="display:none;"></div>
           <div class="cal-toolbar">
             <div class="cal-nav">
-              <button class="btn btn-ghost" onclick="calShift(-1)" aria-label="Previous month">‹</button>
+              <button class="btn btn-ghost arrow" onclick="calShift(-1)" aria-label="Previous month">‹</button>
               <button class="btn btn-ghost" onclick="calToday()">Today</button>
-              <button class="btn btn-ghost" onclick="calShift(1)" aria-label="Next month">›</button>
+              <button class="btn btn-ghost arrow" onclick="calShift(1)" aria-label="Next month">›</button>
             </div>
             <div class="cal-title" id="cal-title"></div>
             <div class="cal-seg" role="tablist">

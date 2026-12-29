@@ -507,7 +507,7 @@ function drawGhostBox(ctx, x, y, w, h, bad, label) {
   ctx.strokeStyle = bad ? '#dc2626' : '#1a6690'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
   ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
   ctx.setLineDash([]); ctx.fillStyle = bad ? '#991b1b' : '#143d5c';
-  ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '12px Impact, Anton, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(label, x + w / 2, y + h / 2);
   ctx.restore();
 }

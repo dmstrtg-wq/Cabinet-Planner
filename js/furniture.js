@@ -96,7 +96,7 @@ function drawFurnitureOnFloor(ctx, r, scale, RX, RY) {
       else if (f.face === 'e') ctx.fillRect(x, y, t, h); else ctx.fillRect(x + w - t, y, t, h);
     }
     if (f.type.startsWith('table')) {
-      ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(7, Math.min(scale * 1.6, 10))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fff'; ctx.font = `${Math.max(7, Math.min(scale * 1.6, 10))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(`${fmtFrac(f.width)}×${fmtFrac(f.depth)}`, x + w / 2, y + h / 2);
     }
     ctx.restore();

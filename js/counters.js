@@ -416,7 +416,7 @@ function drawElevCountersAndTrim(ctx, r, p, wall, scale, floorY, eX, PDF) {
     band(-L, len + R, 34.5, 34.5 + COUNTER_T, PDF ? '#E5E5E5' : mat.base, PDF ? '#1a1a1a' : '#475569');
     const oh = islandOverhang(isl, sd);
     if (oh && !wallItems(r, wall).length) {        // (on the panel; a side with cabinets has no room for it)
-      ctx.fillStyle = PDF ? '#333333' : '#92400E'; ctx.font = '600 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = PDF ? '#333333' : '#92400E'; ctx.font = '10px Impact, Anton, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(`Seating: ${fmtFrac(oh)} overhang toward you`, eX(0, len) + len * scale / 2, floorY - 26 * scale);
     }
   }

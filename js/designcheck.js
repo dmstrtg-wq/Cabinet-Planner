@@ -388,7 +388,7 @@ function drawDesignCheckOnFloor(ctx, r, scale, RX, RY) {
     const bx = RX + (R0.x + R0.w) * scale, by = RY + R0.y * scale;
     ctx.setLineDash([]); ctx.globalAlpha = 1;
     ctx.beginPath(); ctx.arc(bx, by, focus ? 8 : 6, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = `bold ${focus ? 11 : 9}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff'; ctx.font = `${focus ? 11 : 9}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('!', bx, by + 0.5);
   });
   ctx.restore();

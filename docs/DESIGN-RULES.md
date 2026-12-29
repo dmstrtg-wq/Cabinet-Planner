@@ -27,8 +27,12 @@ Cabinet type colors on the plan, and red, amber and green for problems, are part
 
 ## Fonts
 
-- Headings, prices and the brand name: **Unbounded**.
-- Everything else: **Figtree**. Use it for text on the drawings too.
+- **Impact, for everything.** Headings, body text, buttons, form fields, drawings and emails.
+- Phones often do not have Impact, so the font list is always `Impact, 'Anton', sans-serif`. Anton is a free near-match loaded from Google Fonts.
+- Impact has one weight. Do not use bold for emphasis; use size or color. `font-synthesis: none` stops the browser from faking a bold.
+- Add a little letter spacing (0.03em) to small text so it stays readable.
+- Buttons that show only a small angle arrow use Arial (class `arrow`), because Impact draws those arrows like brackets.
+- PDFs use Antonio Bold (`fonts/Antonio-Bold.ttf`), a free near-match, because a PDF must carry its own font file and Impact is licensed.
 - Write labels in normal sentence or title case, not all capitals. The legal pages keep their own capitals.
 
 ## Before handing off a new screen

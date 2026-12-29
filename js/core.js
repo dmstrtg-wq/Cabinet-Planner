@@ -132,7 +132,7 @@ function drawViewportRulers(view) {
   const hx = setup(rh, vpW, RULER_PX);
   const vx = setup(rv, RULER_PX, vpH);
   const BG = '#f8fafc', BAND = '#ffffff', LINE = '#cbd5e1', MAJOR = '#475569', MINOR = '#94a3b8', OUTSIDE = '#d6dde6', TEXT = '#334155', CURSOR = '#1a6690';
-  const FONT = '600 10px Figtree, "Segoe UI", -apple-system, sans-serif';
+  const FONT = '10px Impact, Anton, "Segoe UI", -apple-system, sans-serif';
 
   hx.fillStyle = BG; hx.fillRect(0, 0, vpW, RULER_PX);
   vx.fillStyle = BG; vx.fillRect(0, 0, RULER_PX, vpH);

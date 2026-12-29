@@ -26,7 +26,7 @@
 <meta property="og:image" content="https://mycabinetplanner.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <!-- data-categories="essential" tells Termly's cookie auto-blocker these are app code, not
      trackers. Without it, declining the cookie banner blocked OrbitControls (unpkg was
      "unclassified") and the 3D view threw "THREE.OrbitControls is not a constructor". -->
@@ -119,7 +119,7 @@
       <a href="/" title="Back to My Cabinet Planner" style="display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;opacity:0.9;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
       <img src="/images/brand/logo-192.png" width="36" height="36" alt="" style="flex-shrink:0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
       <div>
-        <div style="font-size:14px;font-weight:800;color:#fff;letter-spacing:-0.3px;line-height:1.2;white-space:nowrap;">My Cabinet Planner</div>
+        <div style="font-size:16px;color:#fff;letter-spacing:0.02em;line-height:1.2;white-space:nowrap;">My Cabinet Planner</div>
       </div>
       </a>
       <button class="sb-collapse-btn" onclick="toggleSidebar()" title="Collapse sidebar" aria-label="Collapse sidebar">‹</button>
@@ -149,7 +149,7 @@
   <div id="welcome">
     <div style="text-align:center;max-width:420px;padding:24px;">
       <img src="/images/brand/logo-192.png" width="80" height="80" alt="" style="border-radius:14px;margin:0 auto 20px;display:block;filter:drop-shadow(0 8px 24px rgba(13,34,60,0.25));">
-      <h2 style="font-size:26px;font-weight:800;color:#0d223c;letter-spacing:-0.5px;margin-bottom:8px;">My Cabinet Planner</h2>
+      <h2 style="font-size:26px;font-weight:800;color:#0d223c;letter-spacing:0.01em;margin-bottom:8px;">My Cabinet Planner</h2>
       <p style="font-size:14px;color:#475569;margin:16px 0 28px;line-height:1.6;">Design beautiful cabinet layouts, generate professional quotes, and impress your customers — all in one place.</p>
       <button class="btn btn-primary" onclick="openNewProjectModal()" style="padding:12px 28px;font-size:14px;border-radius:10px;">＋ Create Your First Project</button>
     </div>
@@ -159,7 +159,7 @@
 
   <div id="project-view" class="hidden">
     <div class="project-header">
-      <button type="button" id="phone-back" class="btn" onclick="showWelcome()">‹ Projects</button>
+      <button type="button" id="phone-back" class="btn" onclick="showWelcome()"><span class="arrow">‹</span> Projects</button>
       <div class="project-header-info">
         <h2 id="pv-name">—</h2>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1037,7 +1037,7 @@
     <div style="width:56px;height:56px;background:#d9f0fd;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
     </div>
-    <h3 id="upgrade-modal-title" style="font-size:20px;font-weight:800;margin-bottom:10px;letter-spacing:-0.3px;">This is a Pro feature</h3>
+    <h3 id="upgrade-modal-title" style="font-size:20px;font-weight:800;margin-bottom:10px;letter-spacing:0.01em;">This is a Pro feature</h3>
     <p id="upgrade-modal-body" style="font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:28px;">You're in demo mode. Pricing and quote export come with the Silver and Gold plans. Sign up to use them and to save your designs.</p>
     <div style="display:flex;flex-direction:column;gap:10px;">
       <a href="/#pricing" target="_blank" style="display:block;padding:13px 24px;background:#1a6690;color:white;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#1a6690'" onmouseout="this.style.background='#1a6690'">View Pricing &amp; Subscribe &rarr;</a>

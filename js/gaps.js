@@ -77,7 +77,7 @@ const GAP_COLOR = '#1a6690', OPEN_COLOR = '#64748b';
 
 function drawDimLabel(ctx, text, x, y, color, bold) {
   ctx.save();
-  ctx.font = `${bold ? 700 : 600} ${bold ? 12 : 10}px sans-serif`;
+  ctx.font = `${bold ? 700 : 600} ${bold ? 12 : 10}px Impact, Anton, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const w = ctx.measureText(text).width + 8, h = bold ? 17 : 14;
   ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillRect(x - w / 2, y - h / 2, w, h);

@@ -18,14 +18,14 @@
 <title>Terms of Service — My Cabinet Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
   --ink:#0d223c; --accent:#1a6690; --accent-light:#38bdf8;
   --bg:#f8fafc; --border:#e2e8f0; --muted:#64748b; --white:#ffffff;
 }
-body{font-family:'Figtree',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden;}
+body{font-family:Impact,'Anton',sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden;}
 a{text-decoration:none;color:var(--accent);}
 
 /* ── NAV ── */
@@ -36,7 +36,7 @@ nav{
   padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:60px;
 }
 .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-logo-text{white-space:nowrap;font-size:12px;font-weight:700;color:white;font-family:'Unbounded',sans-serif;}
+.nav-logo-text{white-space:nowrap;font-size:15px;font-weight:700;color:white;font-family:Impact,'Anton',sans-serif;}
 .nav-links{display:flex;align-items:center;gap:32px;}
 .nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,0.7);transition:color 0.12s;text-decoration:none;}
 .nav-links a:hover{color:white;}
@@ -58,16 +58,16 @@ main{max-width:860px;margin:0 auto;padding:100px 24px 100px;}
 
 /* Termly custom class overrides — use site fonts/colors */
 [data-custom-class='body'],[data-custom-class='body'] *{background:transparent !important;}
-[data-custom-class='title'],[data-custom-class='title'] *{font-family:'Unbounded',sans-serif !important;font-size:26px !important;color:var(--ink) !important;}
-[data-custom-class='subtitle'],[data-custom-class='subtitle'] *{font-family:'Figtree',sans-serif !important;color:var(--muted) !important;font-size:14px !important;}
-[data-custom-class='heading_1'],[data-custom-class='heading_1'] *{font-family:'Figtree',sans-serif !important;font-size:17px !important;color:var(--ink) !important;}
-[data-custom-class='heading_2'],[data-custom-class='heading_2']*{font-family:'Figtree',sans-serif !important;font-size:15px !important;color:var(--ink) !important;}
-[data-custom-class='body_text'],[data-custom-class='body_text'] *{color:#595959 !important;font-size:14px !important;font-family:'Figtree',sans-serif !important;}
-[data-custom-class='link'],[data-custom-class='link'] *{color:var(--accent) !important;font-size:14px !important;font-family:'Figtree',sans-serif !important;word-break:break-word !important;}
+[data-custom-class='title'],[data-custom-class='title'] *{font-family:Impact,'Anton',sans-serif !important;font-size:33px !important;color:var(--ink) !important;}
+[data-custom-class='subtitle'],[data-custom-class='subtitle'] *{font-family:Impact,'Anton',sans-serif !important;color:var(--muted) !important;font-size:14px !important;}
+[data-custom-class='heading_1'],[data-custom-class='heading_1'] *{font-family:Impact,'Anton',sans-serif !important;font-size:17px !important;color:var(--ink) !important;}
+[data-custom-class='heading_2'],[data-custom-class='heading_2']*{font-family:Impact,'Anton',sans-serif !important;font-size:15px !important;color:var(--ink) !important;}
+[data-custom-class='body_text'],[data-custom-class='body_text'] *{color:#595959 !important;font-size:14px !important;font-family:Impact,'Anton',sans-serif !important;}
+[data-custom-class='link'],[data-custom-class='link'] *{color:var(--accent) !important;font-size:14px !important;font-family:Impact,'Anton',sans-serif !important;word-break:break-word !important;}
 
-.policy-wrap h1{font-family:'Unbounded',sans-serif;font-size:clamp(20px,3vw,28px);font-weight:900;letter-spacing:-0.5px;line-height:1.15;margin-bottom:6px;color:var(--ink);}
-.policy-wrap h2{font-family:'Figtree',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-top:32px;margin-bottom:10px;padding-top:8px;border-top:1px solid var(--border);}
-.policy-wrap h3{font-family:'Figtree',sans-serif;font-size:15px;font-weight:700;color:var(--ink);margin-top:24px;margin-bottom:8px;}
+.policy-wrap h1{font-family:Impact,'Anton',sans-serif;font-size:clamp(26px,3.8vw,36px);font-weight:900;letter-spacing:0.01em;line-height:1.15;margin-bottom:6px;color:var(--ink);}
+.policy-wrap h2{font-family:Impact,'Anton',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin-top:32px;margin-bottom:10px;padding-top:8px;border-top:1px solid var(--border);}
+.policy-wrap h3{font-family:Impact,'Anton',sans-serif;font-size:15px;font-weight:700;color:var(--ink);margin-top:24px;margin-bottom:8px;}
 .policy-wrap ul{padding-left:22px;margin:10px 0 10px;}
 .policy-wrap ul li{margin-bottom:6px;font-size:14px;color:#595959;}
 .policy-wrap ol{padding-left:22px;margin:10px 0 10px;}
@@ -121,6 +121,11 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
 body.a11y-high-contrast{--bg:#000000;--ink:#ffffff;--muted:#cccccc;--accent:#38bdf8;--border:#888888;}
 body.a11y-high-contrast nav{background:rgba(0,0,0,0.98);}
 h1,h2{text-wrap:balance;}
+
+/* Impact has one weight, so never let the browser fake a bold (docs/DESIGN-RULES.md) */
+*{font-synthesis:none;}
+body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-spacing:0.03em;}
+.policy-wrap *{font-family:Impact,'Anton',sans-serif !important;}
 </style>
 </head>
 <body>

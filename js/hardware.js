@@ -167,14 +167,14 @@ function removeHardwareExtra(i) {
 // jsPDF + autotable; returns the new y
 function addHardwareToPdf(doc, p, MAR, qy) {
   const lines = hardwareQuoteLines(p); if (!lines.length) return qy;
-  doc.setFontSize(8); doc.setFont('helvetica', 'bold'); doc.setTextColor(100, 75, 42);
-  doc.text('HARDWARE & ACCESSORIES', MAR, qy); qy += 3;
+  doc.setFontSize(9.5); doc.setFont(doc.brandFont, 'bold'); doc.setTextColor(13, 34, 60);
+  doc.text('Hardware & accessories', MAR, qy); qy += 3;
   doc.autoTable({ startY: qy, margin: { left: MAR, right: MAR },
     head: [['Item', 'Qty', 'Each', 'Total']],
     body: lines.map(l => [l.label, l.qty, l.each != null ? '$' + l.each.toFixed(2) : 'N/A',
       { content: l.total != null ? '$' + l.total.toFixed(2) : 'N/A', styles: { halign: 'right' } }]),
-    styles: { fontSize: 7.5, cellPadding: 2 },
-    headStyles: { fillColor: [44, 31, 20], textColor: 255, fontStyle: 'bold', fontSize: 7.5 },
+    styles: { font: doc.brandFont, fontSize: 9, cellPadding: 1.7 },
+    headStyles: { fillColor: [13, 34, 60], textColor: 255, fontStyle: 'bold', fontSize: 9 },
     theme: 'grid', columnStyles: { 3: { cellWidth: 35 } },
   });
   return doc.lastAutoTable.finalY + 4;

@@ -35,7 +35,7 @@
 <meta name="twitter:image" content="https://mycabinetplanner.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 :root{
@@ -50,7 +50,7 @@
   --orange:#f59e0b;
 }
 html{scroll-behavior:smooth;}
-body{font-family:'Figtree',sans-serif;color:var(--ink);background:var(--white);overflow-x:hidden;}
+body{font-family:Impact,'Anton',sans-serif;color:var(--ink);background:var(--white);overflow-x:hidden;}
 a{text-decoration:none;color:inherit;}
 img{display:block;max-width:100%;height:auto;}
 :focus-visible{outline:3px solid var(--accent-light);outline-offset:2px;}
@@ -63,7 +63,7 @@ nav{
   padding:0 6%;display:flex;align-items:center;justify-content:space-between;height:60px;
 }
 .nav-logo{display:flex;align-items:center;gap:10px;}
-.nav-logo-text{font-size:12px;font-weight:700;color:white;font-family:'Unbounded',sans-serif;}
+.nav-logo-text{font-size:15px;font-weight:700;color:white;font-family:Impact,'Anton',sans-serif;}
 .nav-links{display:flex;align-items:center;gap:32px;}
 .nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,0.75);transition:color 0.12s;}
 .nav-links a:hover{color:white;}
@@ -88,7 +88,7 @@ nav{
 /* ── HERO ── */
 .hero{background:var(--ink);padding:130px 6% 0;text-align:center;position:relative;overflow:hidden;}
 .hero > *{position:relative;}
-.hero h1{font-family:'Unbounded',sans-serif;font-weight:900;color:white;font-size:clamp(36px,6.4vw,76px);line-height:1.05;letter-spacing:-0.02em;}
+.hero h1{font-family:Impact,'Anton',sans-serif;font-weight:900;color:white;font-size:clamp(46px,8.2vw,97px);line-height:1.05;letter-spacing:0.01em;}
 .hero h1 em{font-style:normal;color:var(--accent-light);}
 .hero-sub{max-width:600px;margin:22px auto 0;font-size:clamp(17px,2vw,20px);line-height:1.55;color:rgba(255,255,255,0.78);}
 .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;}
@@ -96,7 +96,7 @@ nav{
 .hero-shot{max-width:1100px;margin:56px auto 0;border-radius:14px 14px 0 0;overflow:hidden;border:1px solid rgba(255,255,255,0.14);border-bottom:none;box-shadow:0 -10px 60px rgba(56,189,248,0.12);background:#0d223c;}
 .turn-wrap{position:relative;}
 /* The spinning kitchen sits exactly over the 3D view in the screenshot (its spot in the 1600×1000 image) */
-.turn-wrap canvas{position:absolute;left:19.25%;top:22.125%;width:79.5625%;height:73.3125%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .3s;border-radius:0 0 .6% .6%/0 0 1.1% 1.1%;}
+.turn-wrap canvas{position:absolute;left:19.25%;top:22.4%;width:79.5625%;height:73%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .3s;border-radius:0 0 .6% .6%/0 0 1.1% 1.1%;}
 .turn-wrap canvas.ready{opacity:1;}
 .turn-wrap canvas.dragging{cursor:grabbing;}
 .turn-hint{position:absolute;left:59%;bottom:5%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:rgba(13,34,60,0.82);color:#fff;font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 6px 20px rgba(13,34,60,0.25);opacity:0;transition:opacity .4s;pointer-events:none;}
@@ -111,7 +111,7 @@ nav{
 section{padding:96px 6%;scroll-margin-top:60px;}
 .section-head{text-align:center;max-width:680px;margin:0 auto 56px;}
 
-h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw,42px);line-height:1.15;letter-spacing:-0.01em;}
+h2{font-family:Impact,'Anton',sans-serif;font-weight:700;font-size:clamp(33px,4.6vw,54px);line-height:1.15;letter-spacing:0.01em;}
 .section-sub{margin-top:14px;font-size:17px;line-height:1.6;color:var(--muted);}
 .center{text-align:center;}
 
@@ -121,8 +121,8 @@ h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw
 .steps{list-style:none;counter-reset:step;}
 .steps li{counter-increment:step;position:relative;padding:0 0 36px 92px;}
 .steps li:last-child{padding-bottom:0;}
-.steps li::before{content:counter(step);position:absolute;left:0;top:-6px;font-family:'Unbounded',sans-serif;font-weight:900;font-size:52px;line-height:1;color:var(--steel);}
-.steps h3{font-size:22px;font-weight:800;margin-bottom:6px;}
+.steps li::before{content:counter(step);position:absolute;left:0;top:-6px;font-family:Impact,'Anton',sans-serif;font-weight:900;font-size:67px;line-height:1;color:var(--steel);}
+.steps h3{font-size:25px;font-weight:800;margin-bottom:6px;}
 .steps p{font-size:17px;line-height:1.6;color:#475569;}
 
 /* ── SHOWCASE ── */
@@ -130,7 +130,7 @@ h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw
 .show-row{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center;max-width:1140px;margin:0 auto;}
 .show-row + .show-row{margin-top:104px;}
 .show-row.flip .show-text{order:2;}
-.show-text h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin-bottom:14px;}
+.show-text h3{font-family:Impact,'Anton',sans-serif;font-weight:700;font-size:clamp(28px,3.3vw,38px);line-height:1.2;margin-bottom:14px;}
 .show-text p{font-size:17px;line-height:1.6;color:#475569;}
 .show-visual{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(13,34,60,0.08);position:relative;}
 .show-visual img{border-radius:8px;}
@@ -177,9 +177,9 @@ h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw
 .pricing{background:var(--bg);}
 .plans{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;max-width:1080px;margin:0 auto;align-items:center;}
 .plan-main{background:var(--ink);color:#fff;border-radius:18px;padding:44px 40px;}
-.plan-main h3,.plan-alt h3{font-family:'Unbounded',sans-serif;font-weight:700;font-size:24px;}
-.plan-price{font-family:'Unbounded',sans-serif;font-size:60px;font-weight:900;margin:14px 0 14px;color:var(--accent-light);}
-.plan-price span{font-family:'Figtree',sans-serif;font-size:17px;font-weight:600;color:rgba(255,255,255,0.78);}
+.plan-main h3,.plan-alt h3{font-family:Impact,'Anton',sans-serif;font-weight:700;font-size:31px;}
+.plan-price{font-family:Impact,'Anton',sans-serif;font-size:77px;font-weight:900;margin:14px 0 14px;color:var(--accent-light);}
+.plan-price span{font-family:Impact,'Anton',sans-serif;font-size:17px;font-weight:600;color:rgba(255,255,255,0.78);}
 .plan-main p{font-size:17px;line-height:1.55;color:rgba(255,255,255,0.85);margin-bottom:22px;}
 .plan-main ul{list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:10px;margin-bottom:32px;font-size:16px;line-height:1.45;}
 .plan-main li::marker{color:var(--accent-light);}
@@ -203,7 +203,7 @@ h2{font-family:'Unbounded',sans-serif;font-weight:700;font-size:clamp(26px,3.6vw
 /* ── FINAL CTA ── */
 .final{background:var(--ink);text-align:center;position:relative;overflow:hidden;}
 .final > *{position:relative;}
-.final h2{color:white;font-size:clamp(28px,4.4vw,52px);}
+.final h2{color:white;font-size:clamp(36px,5.6vw,66px);}
 .final p{color:rgba(255,255,255,0.75);font-size:18px;margin-top:16px;}
 .final .hero-actions{margin-top:32px;}
 
@@ -269,6 +269,10 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
   .sticky-cta.show{transform:none;}
 }
 h1,h2,h3{text-wrap:balance;}
+
+/* Impact has one weight, so never let the browser fake a bold (docs/DESIGN-RULES.md) */
+*{font-synthesis:none;}
+body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-spacing:0.03em;}
 </style>
 </head>
 <body>
@@ -368,7 +372,7 @@ h1,h2,h3{text-wrap:balance;}
       <a href="/app?mode=signup" class="link-cta">Sign up free to try it</a>
     </div>
     <div class="show-visual">
-      <img class="photo-shot" src="images/landing/photo-review.webp" width="900" height="1284" loading="lazy" alt="The review window that lists the walls and cabinets read from a photo of a sketch.">
+      <img class="photo-shot" src="images/landing/photo-review.webp" width="900" height="1294" loading="lazy" alt="The review window that lists the walls and cabinets read from a photo of a sketch.">
     </div>
   </div>
 
