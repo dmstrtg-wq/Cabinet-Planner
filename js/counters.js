@@ -586,6 +586,10 @@ function syncCountertopPanel() {
   const cr = document.getElementById('ct-crown'); if (cr) cr.checked = !!ct.crown;
   const rs = document.getElementById('ct-riser'); if (rs) rs.value = RISER_CHOICES.includes(String(ct.riser)) ? String(ct.riser) : 'none';
   const lr = document.getElementById('ct-lightrail'); if (lr) lr.checked = !!ct.lightRail;
+  // Say so when the chosen backsplash has nowhere to go, or isn't visible in this view
+  const bh = document.getElementById('bs-hint'), rm = activeRoom();
+  if (bh) bh.textContent = bk === 'none' || !rm ? '' : roomBacksplash(rm, p).length ? 'The backsplash shows in the Elevation and 3D views.'
+    : 'This room has no countertop against a wall yet. Add base cabinets, and the backsplash will appear above them.';
   if (typeof syncMaterialsPanel === 'function') syncMaterialsPanel();   // materials.js
   const st = document.getElementById('ct-stats');
   if (st) st.textContent = ct.linearFt ? `≈ ${ct.linearFt} linear ft · ${ct.sqFt} sq ft of countertop (all rooms)` : 'No base cabinets yet.';

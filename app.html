@@ -345,6 +345,7 @@
           <select id="ct-backsplash" class="cp-select" aria-label="Backsplash" onchange="setCountertop('backsplash', this.value)">
             <option value="none">No backsplash</option><option value="4in">4" backsplash (countertop material)</option><option value="subway">Subway tile, full height</option><option value="painted">Painted wall, no tile</option>
           </select>
+          <div id="bs-hint" class="form-hint" style="margin:0 0 6px;" aria-live="polite"></div>
           <div class="fin-row" id="bs-color-row" style="display:none">
             <span id="bs-swatches" class="fin-swatches"></span>
             <input type="color" id="bs-color" class="fin-picker" aria-label="Backsplash color" title="Pick any backsplash color." oninput="finishColor('backsplash', this.value, true)" onchange="finishColor('backsplash', this.value)">

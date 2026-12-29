@@ -789,3 +789,4 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] Tile now also covers the wall behind the range and both walls of a corner (3D and elevation).
 - [ ] Order list (CSV and print): a "Materials (estimate)" section, for flooring when a floor other than Plain is picked and for subway tile.
 - [ ] Not on the customer's quote, PDF, share link or homeowner design page.
+- [ ] Pick a backsplash in a room with no base cabinets: a note under the menu says to add base cabinets first.
