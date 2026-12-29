@@ -817,3 +817,12 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] A window still fits above base cabinets, but not behind an upper.
 - [ ] Make a cabinet or appliance wider so it would cover a door: it isn't changed.
 - [ ] In an older job where an opening is already behind a cabinet, it can still be dragged out or removed.
+
+## Design rules pass (2026-12-29)
+
+- [ ] The home page, Find a Pro and Contact pages show the logo colors, on a computer and a phone.
+- [ ] Signed in, My Profile reads well: Overview, Calendar, Company Settings, Subscription and Leads.
+- [ ] A project's job page (from My Profile, then Projects) reads well.
+- [ ] A quote PDF and a plans PDF print with the new font and colors.
+- [ ] A new lead email arrives with the new colors.
+- [ ] Sharing the site link in a text or on Facebook shows the new preview picture.

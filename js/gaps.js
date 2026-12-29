@@ -73,7 +73,7 @@ function gapSubject() {
 // ════════════════════════════
 // DRAWING
 // ════════════════════════════
-const GAP_COLOR = '#0f766e', OPEN_COLOR = '#64748b';
+const GAP_COLOR = '#1a6690', OPEN_COLOR = '#64748b';
 
 function drawDimLabel(ctx, text, x, y, color, bold) {
   ctx.save();

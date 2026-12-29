@@ -197,7 +197,7 @@ function openFurniturePopover(f, clientX, clientY) {
   const def = FURNITURE[f.type];
   const pop = document.createElement('div');
   pop.id = 'item-popover'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Edit ' + def.label);
-  pop.style.cssText = 'position:fixed;z-index:9200;width:250px;background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.22);padding:12px;font-size:13px;';
+  pop.style.cssText = 'position:fixed;z-index:9200;width:250px;background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:10px;box-shadow:0 10px 30px rgba(13,34,60,.22);padding:12px;font-size:13px;';
   const opt = (v, l, sel) => `<option value="${v}"${sel ? ' selected' : ''}>${escHtml(l)}</option>`;
   const row = (l, c) => `<label style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;"><span style="color:var(--text-muted,#64748b);font-weight:600;font-size:12px;">${l}</span>${c}</label>`;
   const sel = 'style="width:140px;" class="cp-input"';

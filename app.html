@@ -26,7 +26,7 @@
 <meta property="og:image" content="https://mycabinetplanner.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Unbounded:wght@700;900&display=swap" rel="stylesheet">
 <!-- data-categories="essential" tells Termly's cookie auto-blocker these are app code, not
      trackers. Without it, declining the cookie banner blocked OrbitControls (unpkg was
      "unclassified") and the 3D view threw "THREE.OrbitControls is not a constructor". -->
@@ -48,8 +48,6 @@
     <img src="/images/brand/logo-192.png" width="80" height="80" alt="" class="login-logo-mark" style="border-radius:14px;">
 
     <div class="login-brand-name">My Cabinet Planner</div>
-    <div class="login-tagline">Designing Dreams, Built in Reality</div>
-    <div class="login-divider"></div>
     <div class="login-domain">mycabinetplanner.com</div>
   </div>
 
@@ -57,7 +55,6 @@
   <div class="login-right">
     <div class="login-form-wrap">
       <div class="login-welcome" id="auth-heading">Create your free account</div>
-      <div class="login-sub" id="auth-sub">No credit card required — start designing immediately</div>
 
       <div class="login-field">
         <label for="login-email">Email</label>
@@ -69,6 +66,7 @@
       </div>
       <button class="login-btn" id="login-btn">Create Free Account →</button>
       <div class="login-error" id="login-error"></div>
+      <div class="login-sub" id="auth-sub">No credit card required. Start designing right away.</div>
 
       <div style="text-align:center;margin-top:18px;font-size:13px;color:var(--muted);">
         Already have an account?
@@ -88,7 +86,7 @@
         <div style="background:#fdf8f3;border:1px solid #e2e8f0;border-radius:10px;padding:14px 18px;font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:20px;text-align:left;">
           Click the link in the email to activate your account, then come back here and sign in. Check your spam folder if you don't see it in a minute or two.
         </div>
-        <button onclick="showSignInAfterConfirm()" style="width:100%;padding:13px;background:linear-gradient(135deg,#0f766e,#115e59);color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">Go to Sign In →</button>
+        <button onclick="showSignInAfterConfirm()" style="width:100%;padding:13px;background:#1a6690;color:white;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">Go to Sign In →</button>
         <div style="margin-top:14px;font-size:12px;color:var(--text-muted);">Wrong email? <button onclick="showSignUpForm()" style="background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;font-weight:600;font-family:inherit;padding:0;">Start over</button></div>
       </div>
     </div>
@@ -98,7 +96,7 @@
 
 <!-- ═══ APP ROOT ═══ -->
 <!-- Demo mode banner — only shown when ?demo=1 -->
-<div id="demo-banner" style="display:none;position:relative;flex-shrink:0;z-index:9050;background:#0f766e;color:white;padding:9px 20px;font-size:13px;font-weight:600;text-align:center;letter-spacing:0.01em;">
+<div id="demo-banner" style="display:none;position:relative;flex-shrink:0;z-index:9050;background:#1a6690;color:white;padding:9px 20px;font-size:13px;font-weight:600;text-align:center;letter-spacing:0.01em;">
   Demo Mode — build freely, then <a href="/#pricing" style="color:white;text-decoration:underline;font-weight:700;">subscribe to get pricing &amp; PDF export</a>
   <span aria-hidden="true" style="opacity:.7;margin:0 6px;">·</span><button onclick="resetDemo()" style="background:none;border:none;color:white;text-decoration:underline;font:inherit;cursor:pointer;padding:0;">Reset demo</button>
   <button onclick="dismissDemoBanner()" aria-label="Dismiss banner" style="position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:white;font-size:18px;cursor:pointer;line-height:1;">&#x2715;</button>
@@ -121,8 +119,7 @@
       <a href="/" title="Back to My Cabinet Planner" style="display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;opacity:0.9;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
       <img src="/images/brand/logo-192.png" width="36" height="36" alt="" style="flex-shrink:0;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
       <div>
-        <div style="font-size:14px;font-weight:800;color:#fff;letter-spacing:-0.3px;line-height:1.2;">My Cabinet Planner</div>
-        <div style="font-size:10px;color:rgba(255,255,255,0.7);margin-top:1px;">Cabinet Planner</div>
+        <div style="font-size:14px;font-weight:800;color:#fff;letter-spacing:-0.3px;line-height:1.2;white-space:nowrap;">My Cabinet Planner</div>
       </div>
       </a>
       <button class="sb-collapse-btn" onclick="toggleSidebar()" title="Collapse sidebar" aria-label="Collapse sidebar">‹</button>
@@ -144,17 +141,16 @@
       <a href="/profile" id="my-profile-link" class="signout-btn" style="flex:1;display:block;text-align:center;text-decoration:none;box-sizing:border-box;">My Profile</a>
       <button class="signout-btn" style="flex:1;" onclick="handleSignOut()">Sign Out</button>
     </div>
-    <button id="connect-pro-btn" onclick="openModal('modal-pro-lead')" style="width:100%;margin-bottom:6px;padding:9px 14px;background:linear-gradient(135deg,#0f766e,#0f766e);color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:0.02em;box-shadow:0 2px 8px rgba(13,148,136,0.25);">Connect with a Pro</button>
+    <button id="connect-pro-btn" onclick="openModal('modal-pro-lead')" style="width:100%;margin-bottom:6px;padding:9px 14px;background:#1a6690;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(39,132,178,0.25);">Connect with a Pro</button>
   </div>
 </aside>
 
 <main id="main">
   <div id="welcome">
     <div style="text-align:center;max-width:420px;padding:24px;">
-      <img src="/images/brand/logo-192.png" width="80" height="80" alt="" style="border-radius:14px;margin:0 auto 20px;display:block;filter:drop-shadow(0 8px 24px rgba(15,23,42,0.25));">
-      <h2 style="font-size:26px;font-weight:800;color:#1e293b;letter-spacing:-0.5px;margin-bottom:8px;">My Cabinet Planner</h2>
-      <p style="font-size:13px;color:#64748b;margin-bottom:4px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;">Professional Cabinet Planning</p>
-      <p style="font-size:14px;color:#8a6440;margin:16px 0 28px;line-height:1.6;">Design beautiful cabinet layouts, generate professional quotes, and impress your customers — all in one place.</p>
+      <img src="/images/brand/logo-192.png" width="80" height="80" alt="" style="border-radius:14px;margin:0 auto 20px;display:block;filter:drop-shadow(0 8px 24px rgba(13,34,60,0.25));">
+      <h2 style="font-size:26px;font-weight:800;color:#0d223c;letter-spacing:-0.5px;margin-bottom:8px;">My Cabinet Planner</h2>
+      <p style="font-size:14px;color:#475569;margin:16px 0 28px;line-height:1.6;">Design beautiful cabinet layouts, generate professional quotes, and impress your customers — all in one place.</p>
       <button class="btn btn-primary" onclick="openNewProjectModal()" style="padding:12px 28px;font-size:14px;border-radius:10px;">＋ Create Your First Project</button>
     </div>
     <!-- Phones and narrow windows have no sidebar, so the project list lives here (renderPhoneProjects) -->
@@ -496,7 +492,7 @@
             <span style="font-size:10px;color:#64748b;">in</span>
           </div>
           <input type="text" id="island-label" class="cp-input" placeholder="Label (optional)" autocomplete="off">
-          <button class="add-cab-btn" onclick="addIsland()" style="background:linear-gradient(135deg,#0f766e,#0f766e);box-shadow:0 2px 6px rgba(13,148,136,0.3);">＋ Add Island</button>
+          <button class="add-cab-btn" onclick="addIsland()" style="background:#1a6690;box-shadow:0 2px 6px rgba(39,132,178,0.3);">＋ Add Island</button>
             </div>
           </section>
           <div class="pt-list-head" id="wall-list-label">On this wall</div>
@@ -922,10 +918,9 @@
 </div>
 
 <div id="modal-room-templates" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Room Templates">
-  <div class="modal" style="max-width:580px">
-    <h3 style="margin-bottom:4px">Choose a Room Layout</h3>
-    <p style="color:var(--text-muted);font-size:13px;margin-bottom:16px">Select a template to pre-fill dimensions, or start from scratch</p>
-    <div id="template-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px"></div>
+  <div class="modal" style="max-width:480px">
+    <h3>Choose a Room Layout</h3>
+    <div id="template-grid" class="pick-list"></div>
     <div class="modal-footer">
       <button class="btn btn-secondary" onclick="closeRoomTemplates()">Cancel</button>
     </div>
@@ -1039,13 +1034,13 @@
 
 <div id="modal-upgrade" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Upgrade to Pro">
   <div class="modal" style="width:480px;text-align:center;padding:40px 36px;">
-    <div style="width:56px;height:56px;background:#ccfbf1;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <div style="width:56px;height:56px;background:#d9f0fd;border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6690" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
     </div>
     <h3 id="upgrade-modal-title" style="font-size:20px;font-weight:800;margin-bottom:10px;letter-spacing:-0.3px;">This is a Pro feature</h3>
     <p id="upgrade-modal-body" style="font-size:14px;color:var(--text-muted);line-height:1.7;margin-bottom:28px;">You're in demo mode. Pricing and quote export come with the Silver and Gold plans. Sign up to use them and to save your designs.</p>
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <a href="/#pricing" target="_blank" style="display:block;padding:13px 24px;background:#0f766e;color:white;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#0f766e'" onmouseout="this.style.background='#0f766e'">View Pricing &amp; Subscribe &rarr;</a>
+      <a href="/#pricing" target="_blank" style="display:block;padding:13px 24px;background:#1a6690;color:white;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#1a6690'" onmouseout="this.style.background='#1a6690'">View Pricing &amp; Subscribe &rarr;</a>
       <button onclick="closeModal('modal-upgrade')" style="padding:11px 24px;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text-muted);">Continue in Demo</button>
     </div>
     <p style="font-size:11px;color:var(--text-muted);margin-top:18px;">Already subscribed? <a href="/app" style="color:var(--accent);font-weight:600;">Sign in here</a></p>
@@ -1061,37 +1056,37 @@
 
     <!-- Company Name -->
     <div style="margin-bottom:18px;">
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:6px;">Company Name <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#64748b;">(prints on quote)</span></div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px;">Company Name <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#64748b;">(prints on quote)</span></div>
       <input type="text" id="quote-company-input" aria-label="Company name on quote" class="cp-input" placeholder="" style="margin-bottom:0;" oninput="updateQuoteCompany(this.value)" autocomplete="off">
     </div>
 
     <!-- Additional Job Costs -->
     <div style="margin-bottom:18px;">
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;">Additional Job Costs</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Additional Job Costs</div>
       <div id="job-cost-rows"></div>
       <button class="btn btn-secondary" style="font-size:11px;padding:5px 10px;margin-top:4px;" onclick="addJobCostRow()">＋ Add Line Item</button>
     </div>
 
     <!-- Trim & Materials -->
     <div style="margin-bottom:18px;">
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;">Trim &amp; Materials</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Trim &amp; Materials</div>
       <div id="trim-item-rows"></div>
       <button class="btn btn-secondary" style="font-size:11px;padding:5px 10px;margin-top:4px;" onclick="addTrimRow()">＋ Add Trim / Molding</button>
     </div>
 
     <!-- Hardware & accessories, counted from the plan (7.2) -->
     <div style="margin-bottom:18px;">
-      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;">Hardware &amp; Accessories</div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Hardware &amp; Accessories</div>
       <div id="hardware-rows"></div>
       <button class="btn btn-secondary" style="font-size:11px;padding:5px 10px;margin-top:4px;" onclick="addHardwareExtra()">＋ Add Accessory</button>
     </div>
 
     <!-- 3D views printed on the quote (3.6) -->
-    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;">3D Views on This Quote</div>
+    <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">3D Views on This Quote</div>
     <div id="quote-snapshots" style="margin-bottom:16px;"></div>
 
     <!-- Live Totals Preview -->
-    <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:8px;">Quote Summary</div>
+    <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;">Quote Summary</div>
     <div id="quote-totals-preview" style="background:var(--bg);border-radius:8px;padding:14px 16px;border:1px solid var(--border);margin-bottom:8px;"></div>
 
     <p style="font-size:11px;color:var(--text-muted);margin-bottom:4px;">Click <strong>Save quote as PDF</strong> for the quote with your terms and signature lines. Use <strong>Export Plans</strong> (next to the <strong>Quote</strong> button) for the drawings without prices.</p>
@@ -1233,7 +1228,7 @@
 </div>
 
 <!-- DRAG TOOLTIP -->
-<div id="drag-tooltip" style="display:none;position:fixed;z-index:400;background:#1e293b;color:#f8fafc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.25);bottom:80px;left:50%;transform:translateX(-50%);"></div>
+<div id="drag-tooltip" style="display:none;position:fixed;z-index:400;background:#0d223c;color:#f8fafc;font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.25);bottom:80px;left:50%;transform:translateX(-50%);"></div>
 
 <!-- App code, in load order. Classic scripts sharing one global scope (no build step).
      data-categories="essential" keeps Termly's cookie auto-blocker from blocking them. -->

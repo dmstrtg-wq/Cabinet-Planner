@@ -7,7 +7,7 @@
 // PROJECT MANAGEMENT
 // ════════════════════════════
 const STATUS_COLORS = {
-  Lead:       { bg:'#dbeafe', color:'#1d4ed8' },
+  Lead:       { bg:'#dbeafe', color:'#1a6690' },
   Quoted:     { bg:'#fef9c3', color:'#a16207' },
   Ordered:    { bg:'#ffedd5', color:'#c2410c' },
   Installing: { bg:'#f3e8ff', color:'#7e22ce' },
@@ -82,12 +82,12 @@ function renderActivityFeed() {
     const isStatus = e.type === 'status';
     const isQuote  = e.type === 'quote';
     const initials = (e.user || 'You').split('@')[0].slice(0,2).toUpperCase();
-    const avatarStyle = isStatus ? 'background:linear-gradient(135deg,#3b82f6,#1d4ed8);'
-                      : isQuote  ? 'background:linear-gradient(135deg,#0f766e,#0f766e);'
+    const avatarStyle = isStatus ? 'background:linear-gradient(135deg,#3b82f6,#1a6690);'
+                      : isQuote  ? 'background:#1a6690;'
                       : '';
     const avatarIcon = isStatus ? '⟳' : isQuote ? '📄' : initials;
     const textStyle  = isStatus ? 'color:var(--text-muted);font-style:italic;'
-                     : isQuote  ? 'color:#0f766e;font-weight:600;'
+                     : isQuote  ? 'color:#1a6690;font-weight:600;'
                      : '';
     return `
       <div class="al-entry">

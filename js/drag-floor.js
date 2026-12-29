@@ -170,7 +170,7 @@
         if (fur) {                                         // 7.5: furniture moves freely, no clearance readout
           fur.x = Math.round(drag.startX + (mx-drag.startMX)/drag.scale); fur.y = Math.round(drag.startY + (my-drag.startMY)/drag.scale);
           clampFurniture(info.r, fur);
-          tooltip.style.display='block'; tooltip.style.background='#1e293b'; tooltip.textContent=`${FURNITURE[fur.type].label} · ${fur.x}", ${fur.y}" from NW`;
+          tooltip.style.display='block'; tooltip.style.background='#0d223c'; tooltip.textContent=`${FURNITURE[fur.type].label} · ${fur.x}", ${fur.y}" from NW`;
           persist(); renderCanvas();
         }
         const isl = (info.r.islands||[]).find(i=>i.id===drag.cabId);
@@ -213,7 +213,7 @@
       } else { canvas.style.cursor='default'; if(hoverCabId){hoverCabId=null;tooltip.style.display='none';} }
     }
   });
-  window.addEventListener('mouseup', () => { if(drag){drag=null;canvas.style.cursor='default';tooltip.style.background='#1e293b';setTimeout(()=>{tooltip.style.display='none';},1200);} });
+  window.addEventListener('mouseup', () => { if(drag){drag=null;canvas.style.cursor='default';tooltip.style.background='#0d223c';setTimeout(()=>{tooltip.style.display='none';},1200);} });
   // ── Floor-plan touch: pan, drag, double-tap to edit ──────────────────────
   {
     let fpLastTapTime = 0, fpLastTapId = null;

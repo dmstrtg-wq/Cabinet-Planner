@@ -226,16 +226,16 @@ function _tipsCss() {
   const s = document.createElement('style'); s.id = 'tips-css';
   s.textContent = `
 #tips-block{position:fixed;inset:0;z-index:100000;}
-#tips-hl{position:fixed;z-index:100001;border-radius:10px;box-shadow:0 0 0 3px #14b8a6,0 0 0 9999px rgba(15,23,42,.55);pointer-events:none;transition:all .2s ease;}
-#tips-bubble{position:fixed;z-index:100002;width:320px;max-width:calc(100vw - 32px);background:#fff;color:#1e293b;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:16px 18px 14px;font-family:inherit;}
-#tips-bubble .tips-tag{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0f766e;margin-bottom:4px;}
-#tips-bubble h4{margin:0 0 6px;font-size:16px;line-height:1.3;color:#1e293b;}
+#tips-hl{position:fixed;z-index:100001;border-radius:10px;box-shadow:0 0 0 3px #38bdf8,0 0 0 9999px rgba(13,34,60,.55);pointer-events:none;transition:all .2s ease;}
+#tips-bubble{position:fixed;z-index:100002;width:320px;max-width:calc(100vw - 32px);background:#fff;color:#0d223c;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.3);padding:16px 18px 14px;font-family:inherit;}
+#tips-bubble .tips-count{font-size:13px;color:#64748b;text-align:center;}
+#tips-bubble h4{margin:0 0 6px;font-size:16px;line-height:1.3;color:#0d223c;}
 #tips-bubble p{margin:0;font-size:14px;line-height:1.55;color:#334155;}
 #tips-bubble .tips-tier{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:999px;padding:2px 10px;}
 #tips-bubble .tips-row{display:flex;align-items:center;gap:8px;margin-top:14px;}
 #tips-bubble .tips-row .sp{flex:1;}
 #tips-bubble button{font:inherit;font-size:13px;font-weight:700;border-radius:8px;padding:7px 14px;cursor:pointer;border:1px solid #cbd5e1;background:#fff;color:#334155;}
-#tips-bubble button.tips-next{background:#0f766e;border-color:#0f766e;color:#fff;}
+#tips-bubble button.tips-next{background:#1a6690;border-color:#1a6690;color:#fff;}
 #tips-bubble button.tips-link{border:none;padding:7px 4px;color:#475569;font-weight:600;background:none;text-decoration:underline;}
 #tips-bubble .tips-foot{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:10px;}
 #tips-bubble .tips-off{display:inline;font-size:12px;color:#64748b;background:none;border:none;padding:0;text-decoration:underline;font-weight:500;}
@@ -257,10 +257,9 @@ function _tipsRender() {
   const b = document.getElementById('tips-bubble');
   const locked = step.tier && typeof canAccess === 'function' && !canAccess(step.tier);
   const last = T.i === T.steps.length - 1;
-  b.innerHTML = `<div class="tips-tag">${step.setName} · ${T.i + 1} of ${T.steps.length}</div>
-    <h4>${step.title}</h4><p>${step.body}</p>
+  b.innerHTML = `<h4>${step.title}</h4><p>${step.body}</p>
     ${locked ? `<span class="tips-tier">${step.tier === 'gold' ? 'Gold' : 'Silver'} feature</span>` : ''}
-    <div class="tips-row"><button class="tips-link" onclick="endTips()">Skip</button><span class="sp"></span>
+    <div class="tips-row"><button class="tips-link" onclick="endTips()">Skip</button><span class="sp tips-count">${T.i + 1} of ${T.steps.length}</span>
       ${T.i > 0 ? '<button onclick="_tipsGo(_tips.i - 1, -1)">Back</button>' : ''}
       <button class="tips-next" onclick="${last ? 'endTips()' : '_tipsGo(_tips.i + 1, 1)'}">${last ? 'Done' : 'Next'}</button></div>
     <div class="tips-foot"><button class="tips-off" onclick="tipsTurnOff()">Don't show tips automatically</button>${document.getElementById('modal-faq') ? '<button class="tips-off" onclick="endTips(true);openModal(\'modal-faq\')">Help &amp; FAQ</button>' : ''}</div>`;

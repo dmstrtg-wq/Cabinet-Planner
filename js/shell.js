@@ -13,7 +13,7 @@ function markPhoneTab(tab) {
     if (btn) {
       btn.classList.toggle('active', t === tab);
       const svg = btn.querySelector('svg');
-      if (svg) svg.style.stroke = t === tab ? '#0f766e' : '#6b7280';
+      if (svg) svg.style.stroke = t === tab ? '#1a6690' : '#6b7280';
     }
   });
 }
@@ -67,8 +67,8 @@ function renderPhoneQuote() {
   const rows = Object.values(groups).map(g => `
     <div style="display:flex;justify-content:space-between;align-items:center;
                 padding:13px 0;border-bottom:1px solid #e5e7eb;">
-      <span style="font-size:14px;color:#0f172a;font-weight:500;">${g.label}</span>
-      <span style="font-size:14px;font-weight:700;color:#0f172a;white-space:nowrap;margin-left:12px;">× ${g.count}</span>
+      <span style="font-size:14px;color:#0d223c;font-weight:500;">${g.label}</span>
+      <span style="font-size:14px;font-weight:700;color:#0d223c;white-space:nowrap;margin-left:12px;">× ${g.count}</span>
     </div>
   `).join('');
 
@@ -77,7 +77,7 @@ function renderPhoneQuote() {
       ${rows}
       <div style="display:flex;justify-content:space-between;padding:14px 0 0;font-size:13px;color:#6b7280;">
         <span>Total items</span>
-        <strong style="color:#0f172a;">${all.length}</strong>
+        <strong style="color:#0d223c;">${all.length}</strong>
       </div>
     </div>
     ${!IS_DEMO && canAccess('silver')

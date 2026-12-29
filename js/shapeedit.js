@@ -209,7 +209,7 @@ function shapeMouseMove(e) {
   shapeRebase(r, d.snap);
   const tip = document.getElementById('drag-tooltip');
   if (tip) { const ws = _cornerWalls(o, d.cid).map(w => outlineWallFrame(r, w.id)).filter(Boolean);
-    tip.style.display = 'block'; tip.style.background = '#1e293b'; tip.textContent = ws.map(f => fmtWallLen(f.length)).join(' · '); }
+    tip.style.display = 'block'; tip.style.background = '#0d223c'; tip.textContent = ws.map(f => fmtWallLen(f.length)).join(' · '); }
   renderCanvas();
 }
 function shapeMouseUp(e) {
@@ -240,7 +240,7 @@ function drawShapeEditOverlay(ctx, r, scale, RX, RY) {
   }
   o.corners.forEach(c => {
     const [x, y] = P(c.x, c.y), on = shapeEdit.sel && shapeEdit.sel.kind === 'corner' && shapeEdit.sel.id === c.id;
-    ctx.save(); ctx.fillStyle = on ? '#D97706' : '#fff'; ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 2.5;
+    ctx.save(); ctx.fillStyle = on ? '#D97706' : '#fff'; ctx.strokeStyle = '#1a6690'; ctx.lineWidth = 2.5;
     ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.restore();
   });
 }
@@ -442,16 +442,16 @@ function drawRoomDraft(ctx, scale, RX, RY, RW, RH) {
     ctx.font = `700 ${Math.round(12 * k)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     const t = fmtWallLen(len), w = ctx.measureText(t).width + 8 * k;
     ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(mx - w / 2, my - 22 * k, w, 18 * k);
-    ctx.fillStyle = '#0f766e'; ctx.fillText(t, mx, my - 6 * k); };
-  ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3 * k; ctx.lineCap = 'round';
+    ctx.fillStyle = '#1a6690'; ctx.fillText(t, mx, my - 6 * k); };
+  ctx.strokeStyle = '#0d223c'; ctx.lineWidth = 3 * k; ctx.lineCap = 'round';
   for (let i = 1; i < pts.length; i++) { ctx.beginPath(); ctx.moveTo(...P(pts[i - 1])); ctx.lineTo(...P(pts[i])); ctx.stroke(); label(pts[i - 1], pts[i]); }
   if (cur && pts.length) {
-    ctx.save(); ctx.strokeStyle = '#0f766e'; ctx.setLineDash([8 * k, 6 * k]); ctx.lineWidth = 2 * k;
+    ctx.save(); ctx.strokeStyle = '#1a6690'; ctx.setLineDash([8 * k, 6 * k]); ctx.lineWidth = 2 * k;
     ctx.beginPath(); ctx.moveTo(...P(pts[pts.length - 1])); ctx.lineTo(...P(cur)); ctx.stroke(); ctx.restore();
     label(pts[pts.length - 1], cur);
   }
-  pts.forEach((q, i) => { const [x, y] = P(q); ctx.fillStyle = i === 0 && pts.length >= 3 ? '#D97706' : '#fff'; ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 2.5 * k;
+  pts.forEach((q, i) => { const [x, y] = P(q); ctx.fillStyle = i === 0 && pts.length >= 3 ? '#D97706' : '#fff'; ctx.strokeStyle = '#1a6690'; ctx.lineWidth = 2.5 * k;
     ctx.beginPath(); ctx.arc(x, y, (i === 0 && pts.length >= 3 ? 9 : 6) * k, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
-  if (cur) { const [x, y] = P(cur); ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 1.5 * k; ctx.beginPath(); ctx.arc(x, y, 4 * k, 0, Math.PI * 2); ctx.stroke(); }
+  if (cur) { const [x, y] = P(cur); ctx.strokeStyle = '#1a6690'; ctx.lineWidth = 1.5 * k; ctx.beginPath(); ctx.arc(x, y, 4 * k, 0, Math.PI * 2); ctx.stroke(); }
   ctx.restore();
 }

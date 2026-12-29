@@ -213,7 +213,7 @@ function shareClosed() {
   const el = document.createElement('div');
   el.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f8fafc;font-family:inherit;padding:24px;';
   el.innerHTML = `<div style="max-width:420px;text-align:center;">
-    <div style="font-size:22px;font-weight:800;color:#0f172a;margin-bottom:8px;">This link isn't active</div>
+    <div style="font-size:22px;font-weight:800;color:#0d223c;margin-bottom:8px;">This link isn't active</div>
     <div style="font-size:14px;color:#64748b;line-height:1.6;">It may have expired or been turned off. Please ask your cabinet company for a new link.</div></div>`;
   document.body.appendChild(el);
 }

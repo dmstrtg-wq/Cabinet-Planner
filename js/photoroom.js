@@ -175,7 +175,7 @@ function photoPreview() {
   g.fillStyle = '#fff'; g.fill();
   pts.forEach((q, k) => {
     const b = pts[(k + 1) % pts.length], w = (res.walls || [])[k] || {}, [ax, ay] = P(q), [bx, by] = P(b);
-    g.strokeStyle = w.kind === 'open' ? '#94A3B8' : w.measured === false ? '#D97706' : '#1E293B'; g.lineWidth = w.kind === 'half' ? 2 : 3;
+    g.strokeStyle = w.kind === 'open' ? '#94A3B8' : w.measured === false ? '#D97706' : '#0d223c'; g.lineWidth = w.kind === 'half' ? 2 : 3;
     g.setLineDash(w.kind === 'open' ? [6, 5] : []); g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); g.setLineDash([]);
     // runs: a band just inside the wall
     const L = Math.hypot(b[0] - q[0], b[1] - q[1]) || 1, dir = [(b[0] - q[0]) / L, (b[1] - q[1]) / L], tn = photoTurn(pts), inn = [-dir[1] * tn, dir[0] * tn];   // into the room
@@ -192,7 +192,7 @@ function photoPreview() {
       });
     });
     const [mx, my] = P([(q[0] + b[0]) / 2, (q[1] + b[1]) / 2]);
-    g.fillStyle = '#0f766e'; g.beginPath(); g.arc(mx, my, 9, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#1a6690'; g.beginPath(); g.arc(mx, my, 9, 0, Math.PI * 2); g.fill();
     g.fillStyle = '#fff'; g.font = 'bold 10px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(k + 1), mx, my);
   });
   (res.islands || []).forEach(i => {

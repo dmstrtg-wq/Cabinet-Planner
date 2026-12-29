@@ -35,14 +35,14 @@ function makeLabelSprite3D(text, opts={}) {
   const c = document.createElement('canvas');
   const ctx2 = c.getContext('2d');
   const fontSize = opts.fontSize || 28;
-  ctx2.font = `700 ${fontSize}px Inter, sans-serif`;
+  ctx2.font = `700 ${fontSize}px Figtree, sans-serif`;
   const padX = 10, padY = 6;
   const textW = Math.max(1, Math.ceil(ctx2.measureText(text).width));
   c.width  = textW + padX*2;
   c.height = fontSize + padY*2;
-  ctx2.font = `700 ${fontSize}px Inter, sans-serif`;
+  ctx2.font = `700 ${fontSize}px Figtree, sans-serif`;
   if (opts.bg !== 'transparent') {
-    ctx2.fillStyle = opts.bg || 'rgba(15,23,42,0.55)';
+    ctx2.fillStyle = opts.bg || 'rgba(13,34,60,0.55)';
     ctx2.fillRect(0,0,c.width,c.height);
   }
   ctx2.fillStyle = opts.color || '#fff';
@@ -622,7 +622,7 @@ function drawApplianceFace(ctx, app, acat, x, y, aW, aH, scale, opts = {}) {
     ctx.font=`bold ${Math.max(7,Math.min(scale*1.6,10))}px sans-serif`;
     ctx.textAlign='center'; ctx.textBaseline='middle';
     const ly = app.type === 'cooktop' ? y - 6 : y + aH / 2, tw = ctx.measureText(acat.abbr).width + 8;
-    ctx.fillStyle = PDF ? '#FFFFFF' : 'rgba(15,23,42,0.72)'; ctx.fillRect(x + aW / 2 - tw / 2, ly - 7, tw, 14);
+    ctx.fillStyle = PDF ? '#FFFFFF' : 'rgba(13,34,60,0.72)'; ctx.fillRect(x + aW / 2 - tw / 2, ly - 7, tw, 14);
     ctx.fillStyle = PDF ? '#1a1a1a' : '#F9FAFB'; ctx.fillText(acat.abbr, x+aW/2, ly);
   }
 }

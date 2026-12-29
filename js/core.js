@@ -131,8 +131,8 @@ function drawViewportRulers(view) {
   };
   const hx = setup(rh, vpW, RULER_PX);
   const vx = setup(rv, RULER_PX, vpH);
-  const BG = '#f8fafc', BAND = '#ffffff', LINE = '#cbd5e1', MAJOR = '#475569', MINOR = '#94a3b8', OUTSIDE = '#d6dde6', TEXT = '#334155', CURSOR = '#0f766e';
-  const FONT = '600 10px Inter, "Segoe UI", -apple-system, sans-serif';
+  const BG = '#f8fafc', BAND = '#ffffff', LINE = '#cbd5e1', MAJOR = '#475569', MINOR = '#94a3b8', OUTSIDE = '#d6dde6', TEXT = '#334155', CURSOR = '#1a6690';
+  const FONT = '600 10px Figtree, "Segoe UI", -apple-system, sans-serif';
 
   hx.fillStyle = BG; hx.fillRect(0, 0, vpW, RULER_PX);
   vx.fillStyle = BG; vx.fillRect(0, 0, RULER_PX, vpH);
@@ -373,7 +373,7 @@ function showSignInAfterConfirm() {
   _setFormVisible(true);
   authMode = 'signin';
   document.getElementById('auth-heading').textContent  = 'Welcome back';
-  document.getElementById('auth-sub').textContent      = 'Sign in to your account';
+  document.getElementById('auth-sub').textContent      = '';
   document.getElementById('login-btn').textContent     = 'Sign In →';
   document.getElementById('auth-toggle-btn').textContent = 'Create a free account';
   document.getElementById('forgot-wrap').style.display = 'block';
@@ -383,7 +383,7 @@ function showSignUpForm() {
   _setFormVisible(true);
   authMode = 'signup';
   document.getElementById('auth-heading').textContent  = 'Create your free account';
-  document.getElementById('auth-sub').textContent      = 'No credit card required — start designing immediately';
+  document.getElementById('auth-sub').textContent      = 'No credit card required. Start designing right away.';
   document.getElementById('login-btn').textContent     = 'Create Free Account →';
   document.getElementById('auth-toggle-btn').textContent = 'Sign in';
   document.getElementById('forgot-wrap').style.display = 'none';
@@ -395,7 +395,7 @@ function toggleAuthMode() {
   authMode = authMode === 'signup' ? 'signin' : 'signup';
   const isSignUp = authMode === 'signup';
   document.getElementById('auth-heading').textContent  = isSignUp ? 'Create your free account' : 'Welcome back';
-  document.getElementById('auth-sub').textContent      = isSignUp ? 'No credit card required — start designing immediately' : 'Sign in to your account';
+  document.getElementById('auth-sub').textContent      = isSignUp ? 'No credit card required. Start designing right away.' : '';
   document.getElementById('login-btn').textContent     = isSignUp ? 'Create Free Account →' : 'Sign In →';
   document.getElementById('auth-toggle-btn').textContent = isSignUp ? 'Sign in' : 'Create a free account';
   document.getElementById('forgot-wrap').style.display = isSignUp ? 'none' : 'block';
@@ -491,7 +491,7 @@ async function handleSignIn() {
 async function handleForgotPassword() {
   const email = document.getElementById('login-email').value.trim();
   const err   = document.getElementById('login-error');
-  if (!email) { err.style.color='#0f766e'; err.textContent = 'Enter your email address above first.'; return; }
+  if (!email) { err.style.color='#1a6690'; err.textContent = 'Enter your email address above first.'; return; }
   err.textContent = '';
   const { error } = await db.auth.resetPasswordForEmail(email, {
     redirectTo: 'https://mycabinetplanner.com'

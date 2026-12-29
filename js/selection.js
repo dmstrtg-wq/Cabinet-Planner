@@ -8,7 +8,7 @@
 // SELECTION
 // ════════════════════════════
 let selectedItemId = null;
-const SELECT_COLOR = '#0f766e';
+const SELECT_COLOR = '#143d5c';
 
 function roomItems(r) { return r ? [...r.cabinets, ...(r.appliances || []), ...(r.islands || []), ...(r.furniture || [])] : []; }
 function getSelectedItem() {
@@ -105,7 +105,7 @@ function openItemPopover(item, clientX, clientY) {
   pop.id = 'item-popover';
   pop.setAttribute('role', 'dialog');
   pop.setAttribute('aria-label', 'Edit item');
-  pop.style.cssText = 'position:fixed;z-index:9200;width:260px;background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.22);padding:12px;font-size:13px;';
+  pop.style.cssText = 'position:fixed;z-index:9200;width:260px;background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:10px;box-shadow:0 10px 30px rgba(13,34,60,.22);padding:12px;font-size:13px;';
   const opt = (v, label, sel) => `<option value="${escHtml(v)}"${sel ? ' selected' : ''}>${escHtml(label)}</option>`;
   const row = (label, control) => `<label style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;"><span style="color:var(--text-muted,#64748b);font-weight:600;font-size:12px;">${label}</span>${control}</label>`;
   const selStyle = 'style="width:150px;" class="cp-input"';
@@ -212,7 +212,7 @@ function openOpeningPopover(op, clientX, clientY) {
   closeItemPopover();
   const pop = document.createElement('div');
   pop.id = 'item-popover'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Edit opening');
-  pop.style.cssText = 'position:fixed;z-index:9200;width:260px;background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:10px;box-shadow:0 10px 30px rgba(15,23,42,.22);padding:12px;font-size:13px;';
+  pop.style.cssText = 'position:fixed;z-index:9200;width:260px;background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:10px;box-shadow:0 10px 30px rgba(13,34,60,.22);padding:12px;font-size:13px;';
   const row = (label, control) => `<label style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;"><span style="color:var(--text-muted,#64748b);font-weight:600;font-size:12px;">${label}</span>${control}</label>`;
   const inch = (f, v) => `<input data-f="${f}" type="text" inputmode="decimal" class="cp-input" style="width:110px;" value="${escHtml(fmtFrac(v).replace('"', ''))}">`;
   let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">

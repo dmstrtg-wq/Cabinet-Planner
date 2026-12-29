@@ -37,7 +37,7 @@ function drawItemHexagon(ctx, cx, cy, num, PDF) {
 // Shared by the floor plan and elevation dimension renderers — draws one blue
 // dimension line with tick marks and a labeled box at its midpoint.
 function drawDimLine(ctx, x1, y1, x2, y2, label, isH, aboveOrLeft) {
-  ctx.strokeStyle = '#1D4ED8'; ctx.fillStyle = '#1D4ED8';
+  ctx.strokeStyle = '#1a6690'; ctx.fillStyle = '#1a6690';
   ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
   if (isH) {
     ctx.beginPath(); ctx.moveTo(x1,y1-5); ctx.lineTo(x1,y1+5); ctx.stroke();
@@ -52,8 +52,8 @@ function drawDimLine(ctx, x1, y1, x2, y2, label, isH, aboveOrLeft) {
   if (isH) { bx=mx-bw/2; by=aboveOrLeft ? my-bh-3 : my+3; }
   else      { bx=aboveOrLeft ? mx-bw-3 : mx+3; by=my-bh/2; }
   ctx.fillStyle='#DBEAFE'; ctx.fillRect(bx,by,bw,bh);
-  ctx.strokeStyle='#1D4ED8'; ctx.strokeRect(bx,by,bw,bh);
-  ctx.fillStyle='#1D4ED8'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.strokeStyle='#1a6690'; ctx.strokeRect(bx,by,bw,bh);
+  ctx.fillStyle='#1a6690'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText(label, bx+bw/2, by+bh/2);
 }
 
@@ -68,14 +68,14 @@ function drawDimensionsAnyWall(ctx, r, scale, RX, RY) {
     const P = t => [RX + (f.start[0] + f.dir[0] * t) * scale + out[0] * 30, RY + (f.start[1] + f.dir[1] * t) * scale + out[1] * 30];
     cabs.forEach(cab => {
       const [x1, y1] = P(cab.offset || 0), [x2, y2] = P((cab.offset || 0) + cab.width);
-      ctx.strokeStyle = '#1D4ED8';
+      ctx.strokeStyle = '#1a6690';
       ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
       [[x1, y1], [x2, y2]].forEach(([x, y]) => { ctx.beginPath(); ctx.moveTo(x - out[0] * 5, y - out[1] * 5); ctx.lineTo(x + out[0] * 5, y + out[1] * 5); ctx.stroke(); });
       const label = cab.width + '"', bw = ctx.measureText(label).width + 8, bh = 14;
       const cx = (x1 + x2) / 2 + out[0] * 11, cy = (y1 + y2) / 2 + out[1] * 11;
       ctx.fillStyle = '#DBEAFE'; ctx.fillRect(cx - bw / 2, cy - bh / 2, bw, bh);
       ctx.strokeRect(cx - bw / 2, cy - bh / 2, bw, bh);
-      ctx.fillStyle = '#1D4ED8'; ctx.fillText(label, cx, cy);
+      ctx.fillStyle = '#1a6690'; ctx.fillText(label, cx, cy);
     });
   });
   ctx.restore();
@@ -330,15 +330,7 @@ const ROOM_TEMPLATES = [
 function openRoomTemplates() {
   const grid = document.getElementById('template-grid');
   grid.innerHTML = ROOM_TEMPLATES.map(t => `
-    <div onclick="applyTemplate('${t.id}')"
-         style="cursor:pointer;border:2px solid var(--border);border-radius:10px;padding:16px 10px;text-align:center;background:white;transition:border-color .15s,background .15s"
-         onmouseover="this.style.borderColor='#2563EB';this.style.background='#EFF6FF'"
-         onmouseout="this.style.borderColor='var(--border)';this.style.background='white'">
-      <div style="font-size:26px;margin-bottom:6px">${t.icon}</div>
-      <div style="font-weight:700;font-size:13px;color:var(--text);margin-bottom:3px">${t.name}</div>
-      <div style="font-size:11px;color:var(--text-muted);line-height:1.4">${t.desc}</div>
-      ${t.north ? `<div style="margin-top:6px;font-size:10px;color:#64748b">${t.north}"×${t.east}"</div>` : ''}
-    </div>`).join('');
+    <button type="button" onclick="applyTemplate('${t.id}')"><strong>${t.name}</strong><span>${t.desc}</span>${t.north ? `<span>${t.north}" × ${t.east}"</span>` : ''}</button>`).join('');
   document.getElementById('modal-room-templates').classList.remove('hidden');
   document.getElementById('modal-room-templates').style.display = 'flex';
 }

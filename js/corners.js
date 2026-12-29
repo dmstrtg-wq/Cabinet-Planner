@@ -103,7 +103,7 @@ function drawCornerOnFloor(ctx, r, cab, ci, scale, RX, RY, isActive) {
   }
   // label in the middle of the shape
   const [lx, ly] = cornerPt(ci, ci.S * 0.42, ci.leg * (cab.type === 'diagWall' ? 0.5 : 0.55)).map((q, k) => (k ? RY : RX) + q * scale);
-  ctx.fillStyle = cab.type === 'diagWall' ? '#1e293b' : '#fff';
+  ctx.fillStyle = cab.type === 'diagWall' ? '#0d223c' : '#fff';
   ctx.font = `bold ${Math.max(8, Math.min(scale * 2.0, 11))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(`${cat.abbr}${fmtFrac(cab.width).replace('"', '')}`, lx, ly);
   ctx.restore();

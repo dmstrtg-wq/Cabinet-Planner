@@ -198,9 +198,9 @@ function openingDragText(op, res) {
 }
 function showMoveTip(text, bad) {
   const t = document.getElementById('drag-tooltip'); if (!t) return;
-  t.textContent = text; t.style.display = 'block'; t.style.background = bad ? '#b91c1c' : '#1e293b';
+  t.textContent = text; t.style.display = 'block'; t.style.background = bad ? '#b91c1c' : '#0d223c';
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(() => { t.style.display = 'none'; t.style.background = '#1e293b'; }, 1400);
+  _toastTimer = setTimeout(() => { t.style.display = 'none'; t.style.background = '#0d223c'; }, 1400);
 }
 
 // Arrow keys nudge the selected item: 1", Shift = 1/8", Alt/Option = 3".
@@ -503,10 +503,10 @@ function cancelPaletteDrag() {
 // Ghost drawing, called by the renderers
 function drawGhostBox(ctx, x, y, w, h, bad, label) {
   ctx.save();
-  ctx.fillStyle = bad ? 'rgba(220,38,38,0.28)' : 'rgba(15,118,110,0.28)';
-  ctx.strokeStyle = bad ? '#dc2626' : '#0f766e'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
+  ctx.fillStyle = bad ? 'rgba(220,38,38,0.28)' : 'rgba(26,102,144,0.28)';
+  ctx.strokeStyle = bad ? '#dc2626' : '#1a6690'; ctx.lineWidth = 2; ctx.setLineDash([5, 3]);
   ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h);
-  ctx.setLineDash([]); ctx.fillStyle = bad ? '#991b1b' : '#115e59';
+  ctx.setLineDash([]); ctx.fillStyle = bad ? '#991b1b' : '#143d5c';
   ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(label, x + w / 2, y + h / 2);
   ctx.restore();
@@ -527,9 +527,9 @@ function drawElevGhost(ctx, r, wall, scale, floorY, eX) {
 let _toastTimer = 0;
 function paletteToast(msg, bad) {
   const t = document.getElementById('drag-tooltip'); if (!t) return;
-  t.textContent = msg; t.style.display = 'block'; t.style.background = bad ? '#b91c1c' : '#1e293b';
+  t.textContent = msg; t.style.display = 'block'; t.style.background = bad ? '#b91c1c' : '#0d223c';
   clearTimeout(_toastTimer);
-  _toastTimer = setTimeout(() => { t.style.display = 'none'; t.style.background = '#1e293b'; }, 2600);
+  _toastTimer = setTimeout(() => { t.style.display = 'none'; t.style.background = '#0d223c'; }, 2600);
 }
 
 (function initPalette() {

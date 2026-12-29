@@ -330,7 +330,7 @@ function renderCanvas() {
     const cx = RX + pts.reduce((a, q) => a + q[0], 0) / 4 * scale, cy = RY + pts.reduce((a, q) => a + q[1], 0) / 4 * scale;
     let ang = Math.atan2(f.dir[1], f.dir[0]); if (ang > Math.PI / 2 + 1e-6) ang -= Math.PI; else if (ang < -Math.PI / 2 - 1e-6) ang += Math.PI;
     ctx.translate(cx, cy); ctx.rotate(ang);
-    ctx.fillStyle = upper ? '#1e293b' : '#fff'; ctx.font = `bold ${Math.max(7, Math.min(scale*1.8, 10))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = upper ? '#0d223c' : '#fff'; ctx.font = `bold ${Math.max(7, Math.min(scale*1.8, 10))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(isCab ? fmtFrac(it.width) : ((APPLIANCES[it.type] || {}).abbr || ''), 0, 0);
     ctx.restore();
   }
@@ -468,7 +468,7 @@ function renderCanvas() {
       ctx.beginPath(); ctx.moveTo(x+2,y+h*0.45); ctx.lineTo(x+w-2,y+h*0.45); ctx.stroke();
     }
     const isDark = ['#3B82F6','#1D4ED8','#06B6D4','#A855F7','#F59E0B','#F97316'].includes(cat.color);
-    ctx.fillStyle = isDark ? '#fff' : '#1e293b';
+    ctx.fillStyle = isDark ? '#fff' : '#0d223c';
     const fs = Math.max(8, Math.min(scale*2.0, 11));
     ctx.font = `bold ${fs}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (isCorner) {
@@ -501,7 +501,7 @@ function renderCanvas() {
     if (acat.builtIn && applianceHost(r, app)) {
       ctx.font = `bold ${Math.max(7, Math.min(scale*1.6, 9))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       const tw = ctx.measureText(acat.abbr).width + 6;
-      ctx.fillStyle = 'rgba(15,23,42,0.75)'; ctx.fillRect(x + w/2 - tw/2, y + h*0.72 - 6, tw, 12);
+      ctx.fillStyle = 'rgba(13,34,60,0.75)'; ctx.fillRect(x + w/2 - tw/2, y + h*0.72 - 6, tw, 12);
       ctx.fillStyle = '#fff'; ctx.fillText(acat.abbr, x + w/2, y + h*0.72);
       return;
     }
@@ -685,19 +685,19 @@ function renderCanvas() {
   // Room border — double line for a clean wall look
   if (_own && isPlainBox(r)) {
     ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1; ctx.strokeRect(RX-2,RY-2,RW+4,RH+4);
-    ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3; ctx.strokeRect(RX,RY,RW,RH);
+    ctx.strokeStyle = '#0d223c'; ctx.lineWidth = 3; ctx.strokeRect(RX,RY,RW,RH);
   } else if (_own) {
     // Full walls: the double line. Half walls: a lighter single line. Open sides: dashed.
     const line = (sg, color, width, dash) => { const [ax, ay] = _P(sg.a), [bx, by] = _P(sg.b);
       ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'square'; ctx.setLineDash(dash || []);
       ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.restore(); };
     _segs.filter(sg => sg.kind === 'full').forEach(sg => line(sg, '#B0BCCE', 5));
-    _segs.filter(sg => sg.kind === 'full').forEach(sg => line(sg, '#1E293B', 3));
+    _segs.filter(sg => sg.kind === 'full').forEach(sg => line(sg, '#0d223c', 3));
     _segs.filter(sg => sg.kind === 'half').forEach(sg => line(sg, '#64748B', 3));
     _segs.filter(sg => sg.kind === 'open').forEach(sg => line(sg, '#94A3B8', 1.5, [6, 5]));
   } else if (_ld) {
     buildRoomPath(); ctx.strokeStyle = '#B0BCCE'; ctx.lineWidth = 5; ctx.stroke();
-    buildRoomPath(); ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3; ctx.stroke();
+    buildRoomPath(); ctx.strokeStyle = '#0d223c'; ctx.lineWidth = 3; ctx.stroke();
     // Draw inner wall corner indicator lines
     ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5; ctx.setLineDash([5,4]);
     if (_ld.step1.isVertical) {
@@ -711,7 +711,7 @@ function renderCanvas() {
     ctx.setLineDash([]);
   } else {
     ctx.strokeStyle = '#94A3B8'; ctx.lineWidth = 1; ctx.strokeRect(RX-2,RY-2,RW+4,RH+4);
-    ctx.strokeStyle = '#1E293B'; ctx.lineWidth = 3; ctx.strokeRect(RX,RY,RW,RH);
+    ctx.strokeStyle = '#0d223c'; ctx.lineWidth = 3; ctx.strokeRect(RX,RY,RW,RH);
   }
 
   // Active wall highlight — orange stroke on selected wall
@@ -737,10 +737,10 @@ function renderCanvas() {
     }
     if (seg) {
       ctx.save();
-      ctx.strokeStyle = '#0f766e';
+      ctx.strokeStyle = '#1a6690';
       ctx.lineWidth = 5;
       ctx.lineCap = 'round';
-      ctx.shadowColor = 'rgba(13,148,136,0.4)';
+      ctx.shadowColor = 'rgba(39,132,178,0.4)';
       ctx.shadowBlur = 10;
       ctx.beginPath();
       ctx.moveTo(seg[0][0], seg[0][1]);
@@ -751,7 +751,7 @@ function renderCanvas() {
   }
 
   // Wall dimension labels
-  ctx.fillStyle = '#1e293b';
+  ctx.fillStyle = '#0d223c';
   const df = Math.max(10, scale*2.2); ctx.font = `700 ${df}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (_own) {
     // Every wall's length, outside the room, along the wall (kept upright)
@@ -763,11 +763,11 @@ function renderCanvas() {
       if (ang > Math.PI / 2 + 1e-6) ang -= Math.PI; else if (ang < -Math.PI / 2 - 1e-6) ang += Math.PI;   // kept upright…
       if (Math.abs(Math.cos(ang)) < 1e-6) ang = f.inward[0] > 0 ? -Math.PI / 2 : Math.PI / 2;           // …and a side wall reads from outside
       ctx.save(); ctx.translate(mx - f.inward[0] * 36, my - f.inward[1] * 36); ctx.rotate(ang);
-      ctx.fillStyle = sg.kind === 'open' ? '#64748b' : '#1e293b';
+      ctx.fillStyle = sg.kind === 'open' ? '#64748b' : '#0d223c';
       ctx.fillText(fmtWallLen(len) + (sg.kind === 'open' ? ', open' : sg.kind === 'half' ? `, half wall ${fmtFrac(sg.height || 42)} high` : ''), 0, 0);
       ctx.restore();
     });
-    ctx.fillStyle = '#1e293b';
+    ctx.fillStyle = '#0d223c';
   } else if (_ld) {
     // L-shape: show bounding box dims + cut dims
     const _cW = _ld.cutW, _cD = _ld.cutD;
@@ -790,7 +790,7 @@ function renderCanvas() {
       ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText(fmtIn(_ld.step2.length), _s2mid, _s2y + (_ld.step2.depthDown ? 14 : -14));
     }
-    ctx.fillStyle = '#1e293b'; ctx.font = `700 ${df}px sans-serif`;
+    ctx.fillStyle = '#0d223c'; ctx.font = `700 ${df}px sans-serif`;
   } else {
     if (r.walls.north>0) ctx.fillText(fmtIn(r.walls.north), RX+RW/2, RY-36);
     if (r.walls.south>0) ctx.fillText(fmtIn(r.walls.south), RX+RW/2, RY+RH+36);

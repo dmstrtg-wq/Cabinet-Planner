@@ -162,11 +162,11 @@ function printOrderList() {
     </tbody></table><p class="meta">Material quantities are estimates from the plan. Confirm them with a field measure before you buy.</p>` : '';
   const win = window.open('', '_blank', 'width=1000,height=750');
   win.document.write(`<!DOCTYPE html><html><head><title>Order List — ${escHtml(p.customer || '')}</title><style>
-    body{font-family:Inter,Segoe UI,Arial,sans-serif;color:#1e293b;margin:28px;font-size:12px}
+    body{font-family:Figtree,Segoe UI,Arial,sans-serif;color:#0d223c;margin:28px;font-size:12px}
     h1{font-size:20px;margin:0 0 2px} .meta{color:#64748b;margin-bottom:14px}
-    h2{font-size:14px;margin:18px 0 6px;border-bottom:2px solid #0f766e;padding-bottom:3px}
+    h2{font-size:14px;margin:18px 0 6px;border-bottom:2px solid #1a6690;padding-bottom:3px}
     table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid #e2e8f0;padding:5px 6px;text-align:left;vertical-align:top}
-    th{background:#f1f5f9;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
+    th{background:#f1f5f9;font-size:11px;letter-spacing:.03em}
     .c{text-align:center;font-weight:700} .sku{font-weight:700;white-space:nowrap} .code{color:#64748b}
     .warn{color:#b91c1c;font-weight:700} .note{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 10px;border-radius:6px;margin-bottom:10px}
     @media print{body{margin:12mm}}

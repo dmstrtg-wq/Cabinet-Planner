@@ -213,7 +213,7 @@ function renderCabinetList() {
   if (allIslands.length) {
     html += '<div class="cab-wall-header">Islands</div>';
     html += allIslands.map(i => `<div class="cab-item">
-      <div class="cab-color" style="background:#0f766e"></div>
+      <div class="cab-color" style="background:#1a6690"></div>
       <div class="cab-info">
         <div class="cab-name">${i.label || 'Island'}</div>
         <div class="cab-dim">${i.width}"W × ${i.depth}"D · pos ${i.x}", ${i.y}" from NW</div>

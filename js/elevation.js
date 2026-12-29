@@ -288,10 +288,10 @@ function renderElevation() {
     const lx = big ? sx((big.x0 + big.x1) / 2) : x + cW/2, ly = (big ? sy((big.y0 + big.y1) / 2) : y + cH/2) + (big && big.kind === 'drawer' ? 9 : 0);
     ctx.font = `600 ${Math.max(8, Math.min(scale*1.9, 11))}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const lbl = orderSku(cab), tw = ctx.measureText(lbl).width + 6;
-    ctx.fillStyle = PDF ? '#FFFFFF' : swatchIsDark(si.swatch) ? 'rgba(15,23,42,0.35)' : 'rgba(255,255,255,0.7)'; ctx.fillRect(lx - tw/2, ly - 7, tw, 14);
+    ctx.fillStyle = PDF ? '#FFFFFF' : swatchIsDark(si.swatch) ? 'rgba(13,34,60,0.35)' : 'rgba(255,255,255,0.7)'; ctx.fillRect(lx - tw/2, ly - 7, tw, 14);
     ctx.fillStyle = txtColor; ctx.fillText(lbl, lx, ly);
     if (cab.wallOffset > 0) {          // 7.1: set out from the wall (casing filler behind)
-      ctx.font = '600 8px sans-serif'; ctx.fillStyle = PDF ? '#333333' : '#0F766E'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      ctx.font = '600 8px sans-serif'; ctx.fillStyle = PDF ? '#333333' : '#1a6690'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       ctx.fillText(`out ${fmtFrac(cab.wallOffset)} from wall`, x + cW/2, y + 3);
     }
     if (upper) {

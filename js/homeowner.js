@@ -31,9 +31,9 @@ function homeClosed() {
   const el = document.createElement('div');
   el.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f8fafc;font-family:inherit;padding:24px;';
   el.innerHTML = `<div style="max-width:420px;text-align:center;">
-    <div style="font-size:22px;font-weight:800;color:#0f172a;margin-bottom:8px;">This design link isn't active</div>
+    <div style="font-size:22px;font-weight:800;color:#0d223c;margin-bottom:8px;">This design link isn't active</div>
     <div style="font-size:14px;color:#64748b;line-height:1.6;margin-bottom:18px;">The company may have turned it off or changed its address. Please check the link on their website, or contact them directly.</div>
-    <a href="/" style="color:#0f766e;font-weight:700;text-decoration:none;">mycabinetplanner.com</a></div>`;
+    <a href="/" style="color:#1a6690;font-weight:700;text-decoration:none;">mycabinetplanner.com</a></div>`;
   document.body.appendChild(el);
 }
 
@@ -214,7 +214,7 @@ async function markLeadHandled(id) {
 function leadToast(msg) {
   const t = document.createElement('div');
   t.textContent = '🔔 ' + msg;
-  t.style.cssText = 'position:fixed;top:16px;right:16px;z-index:9999;background:#0f766e;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer;';
+  t.style.cssText = 'position:fixed;top:16px;right:16px;z-index:9999;background:#1a6690;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.2);cursor:pointer;';
   t.onclick = () => { t.remove(); openLeadInbox(); };
   document.body.appendChild(t);
   setTimeout(() => t.remove(), 8000);

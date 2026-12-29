@@ -1386,12 +1386,12 @@ function piEnsureModal() {
   .pi-row{display:grid;grid-template-columns:200px 1fr;gap:10px;align-items:center;margin-bottom:10px;font-size:13px}
   .pi-row label{font-weight:600}
   #pi-overlay select,#pi-overlay input[type=text],#pi-overlay input[type=number]{padding:7px 10px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--text)}
-  .pi-chip{display:inline-flex;align-items:center;gap:6px;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;border-radius:99px;padding:3px 6px 3px 10px;margin:2px 4px 2px 0;font-size:12px;font-weight:600}
+  .pi-chip{display:inline-flex;align-items:center;gap:6px;background:#f0f9fe;border:1px solid #9bdcfb;color:#143d5c;border-radius:99px;padding:3px 6px 3px 10px;margin:2px 4px 2px 0;font-size:12px;font-weight:600}
   .pi-chip.new{background:#fffbeb;border-color:#fcd34d;color:#92400e}
   .pi-chip button{border:none;background:none;cursor:pointer;color:inherit;font-size:13px;padding:0 2px}
   .pi-tabs{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
   .pi-tabs button{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:6px 12px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--text)}
-  .pi-tabs button.on{border-color:var(--accent);color:var(--accent);background:#f0fdfa}
+  .pi-tabs button.on{border-color:var(--accent);color:var(--accent);background:#f0f9fe}
   .pi-why{font-size:11px;color:#92400e}
   .pi-price{display:inline-block;margin:1px 8px 1px 0;white-space:nowrap}
   .pi-up{color:#b91c1c;font-weight:700} .pi-down{color:#15803d;font-weight:700}
@@ -1487,7 +1487,7 @@ function piViewProgress() {
 function piViewPages() {
   const used = PI.pages.filter(p => p.use), scans = used.filter(p => !p.text);
   const cost = scans.length * PI_PAGE_COST;
-  const cards = PI.pages.map(p => `<div style="width:150px;border:2px solid ${p.use ? 'var(--accent)' : 'var(--border)'};border-radius:10px;padding:6px;background:${p.use ? '#f0fdfa' : 'var(--surface)'};">
+  const cards = PI.pages.map(p => `<div style="width:150px;border:2px solid ${p.use ? 'var(--accent)' : 'var(--border)'};border-radius:10px;padding:6px;background:${p.use ? '#f0f9fe' : 'var(--surface)'};">
       <img src="${p.thumb}" alt="Page ${p.n}" style="width:100%;border-radius:4px;display:block;cursor:pointer;${p.use ? '' : 'opacity:.45;'}" onclick="piTogglePage(${p.n})">
       <label style="display:flex;gap:6px;align-items:center;font-size:12px;font-weight:700;margin-top:4px;"><input type="checkbox" ${p.use ? 'checked' : ''} onchange="piTogglePage(${p.n})"> Page ${p.n}
         <span style="font-weight:400;color:var(--muted);">${p.text ? 'text' : 'scan'}</span></label>
@@ -1568,7 +1568,7 @@ function piViewQuestion() {
   const head = `<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">Screen ${PI.ci + 1} of ${total} · ${left} left · nothing is saved until the review screen</div>
     <div style="font-size:16px;font-weight:800;">${esc(title)}${page ? ` — page ${page.n}` : ''} <span style="font-weight:400;color:var(--muted);font-size:13px;">(${lines.length} line${lines.length === 1 ? '' : 's'})</span></div>
     <div style="font-size:12px;color:var(--muted);margin:2px 0 12px;">${esc(help)}</div>
-    ${card.done ? '<div class="pi-note" style="background:#f0fdfa;border-color:#99f6e4;color:#115e59;">Answered. You can change it and press "Use these" again.</div>' : ''}`;
+    ${card.done ? '<div class="pi-note" style="background:#f0f9fe;border-color:#9bdcfb;color:#143d5c;">Answered. You can change it and press "Use these" again.</div>' : ''}`;
   const fin = piUsableFinishes();
   const rows = lines.map(L => {
     if (card.kind === 'style') return `<tr><td><b>${esc(L.ref.ref.slice(4))}</b><div style="font-size:11px;color:var(--muted);">new · ${esc(PI.supplier)}</div></td>
