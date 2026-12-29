@@ -222,37 +222,51 @@ function updateCountertopStats(p) {
 // 4": a strip of the countertop material. Full: tile from the counter up to the underside
 // of the uppers (18" where there are none), stopping at a window sill.
 const BACKSPLASH_4 = 4, BACKSPLASH_FULL = 18;
-// → [{ a, b, y0, y1 }] pieces along `wall` for one countertop run, in inches
-function backsplashPieces(r, p, run) {
+// It covers every stretch of wall a countertop touches: behind each run, the end of a run that
+// butts into the next wall, and (tile and paint) the wall behind a range.
+// → [{ wall, a, b, y0, y1 }] pieces on one wall, in inches. The 3D view, elevations and the
+// material square footage (materials.js) all use these.
+function wallBacksplash(r, p, wall, runs = counterRuns(r)) {
   const kind = backsplashKind(projectCounter(p));
   if (kind !== '4in' && kind !== 'subway' && kind !== 'painted') return [];
-  const y0 = run.top + COUNTER_T;
-  const a = run.cabA ?? run.a, b = run.cabB ?? run.b;   // along the cabinets (not the countertop's end overhang)
-  if (kind === '4in') return [{ a, b, y0, y1: y0 + BACKSPLASH_4 }];
-  // Things that cap the tile: the bottom of an upper (or hood/microwave) above, a window sill
-  const caps = [];
-  wallItems(r, run.wall).forEach(i => {
-    const [bot] = itemVerticalRange(i);
-    if (bot > y0 + 0.5 && bot < y0 + BACKSPLASH_FULL + 30 && (itemLevel(i) === 'upper' || i.type === 'tall' || i.type === 'ovenTall'))
-      caps.push({ a: i.offset || 0, b: (i.offset || 0) + i.width, top: bot });
+  const f = wallFrame(r, wall); if (!f) return [];
+  const len = wallLength(r, wall), spans = [];
+  runs.forEach(run => {
+    const ca = run.cabA ?? run.a, cb = run.cabB ?? run.b, y0 = run.top + COUNTER_T;   // along the cabinets (not the top's end overhang)
+    if (run.wall === wall) { spans.push({ a: ca, b: cb, y0 }); return; }
+    const g = wallFrame(r, run.wall); if (!g || Math.abs(f.dir[0] * g.dir[0] + f.dir[1] * g.dir[1]) > 0.02) return;
+    const sp = shapeSpan(f, shapePts(wallStripRect(r, run.wall, ca, cb, run.depth)));
+    if (sp.o0 < -1 || sp.o0 > 1) return;                                              // doesn't reach this wall
+    const a = Math.max(0, sp.a0), b = Math.min(len, sp.a1); if (b - a > 1) spans.push({ a, b, y0 });
   });
-  (r.openings || []).filter(o => o.wall === run.wall && o.type === 'window').forEach(o => {
-    caps.push({ a: o.offset, b: o.offset + o.width, top: Math.max(y0, o.sillHeight ?? 36) });
+  const items = wallItemsWithReturns(r, wall);
+  if (kind !== '4in') items.filter(i => i.type === 'range').forEach(i => spans.push({ a: i.offset || 0, b: (i.offset || 0) + i.width, y0: 36 }));
+  if (!spans.length) return [];
+  // Things that cap it: the bottom of an upper (or hood/microwave) above, a window sill; a tall
+  // cabinet, a fridge or a doorway leaves no wall to cover
+  const caps = [], low = Math.min(...spans.map(s => s.y0));
+  items.forEach(i => {
+    const [bot, top] = itemVerticalRange(i), a = i.offset || 0, b = a + i.width;
+    if (bot > low + 0.5 && bot < low + BACKSPLASH_FULL + 30 && (itemLevel(i) === 'upper' || i.type === 'tall' || i.type === 'ovenTall')) caps.push({ a, b, top: bot });
+    else if (bot < 1 && top > low + 12) caps.push({ a, b, top: 0 });
   });
-  const cuts = [...new Set([a, b, ...caps.flatMap(c => [c.a, c.b])].filter(t => t >= a && t <= b))].sort((m, n) => m - n);
-  const out = [];
+  (r.openings || []).filter(o => o.wall === wall).forEach(o =>
+    caps.push({ a: o.offset, b: o.offset + o.width, top: o.type === 'window' ? (o.sillHeight ?? 36) : 0 }));
+  const own = typeof ownedOutline === 'function' && ownedOutline(r), ow = own && own.walls.find(w => w.id === wall);
+  if (ow && ow.kind === 'half') caps.push({ a: 0, b: len, top: ow.height || 42 });
+  const cuts = [...new Set([...spans, ...caps].flatMap(c => [c.a, c.b]))].sort((m, n) => m - n), out = [];
   for (let k = 0; k < cuts.length - 1; k++) {
-    const m = (cuts[k] + cuts[k + 1]) / 2;
-    const over = caps.filter(c => c.a < m && m < c.b).map(c => c.top);
-    const top = over.length ? Math.min(...over) : y0 + BACKSPLASH_FULL;
-    if (top - y0 > 0.25) {
-      const last = out[out.length - 1];
-      if (last && Math.abs(last.y1 - top) < 0.01 && Math.abs(last.b - cuts[k]) < 0.01) last.b = cuts[k + 1];
-      else out.push({ a: cuts[k], b: cuts[k + 1], y0, y1: top });
-    }
+    const m = (cuts[k] + cuts[k + 1]) / 2, on = spans.filter(s => s.a < m && m < s.b); if (!on.length) continue;
+    const y0 = Math.min(...on.map(s => s.y0));
+    const y1 = Math.min(kind === '4in' ? y0 + BACKSPLASH_4 : Infinity, ...(caps.some(c => c.a < m && m < c.b) ? caps.filter(c => c.a < m && m < c.b).map(c => c.top) : [y0 + BACKSPLASH_FULL]));
+    if (y1 - y0 <= 0.25) continue;
+    const last = out[out.length - 1];
+    if (last && Math.abs(last.y0 - y0) < 0.01 && Math.abs(last.y1 - y1) < 0.01 && Math.abs(last.b - cuts[k]) < 0.01) last.b = cuts[k + 1];
+    else out.push({ wall, a: cuts[k], b: cuts[k + 1], y0, y1 });
   }
   return out;
 }
+function roomBacksplash(r, p) { const runs = counterRuns(r); return roomWalls(r).flatMap(w => wallBacksplash(r, p, w, runs)); }
 
 // ════════════════════════════
 // 3D
@@ -324,8 +338,8 @@ function buildCountersAndTrim3D(r, p) {
     islandCounterRects(r).forEach(c => _shapeBox3D(g, counterMat(c.w, c.h), c, c.top, COUNTER_T));
     (r.islands || []).forEach(isl => islandItems(r, isl).filter(i => i.type === 'sink' && layerShowsItem(i)).forEach(s => sinkBowl(s.wall, s, 34.5)));
     // Backsplash: a thin layer on the wall above each run
-    counterRuns(r).forEach(run => backsplashPieces(r, p, run).forEach(pc => {
-      const R = wallStripRect(r, run.wall, pc.a, pc.b, 0.4); if (!R) return;
+    roomBacksplash(r, p).forEach(pc => {
+      const R = wallStripRect(r, pc.wall, pc.a, pc.b, 0.4); if (!R) return;
       let mat; const bk = backsplashKind(ct);
       if (bk === 'subway') {
         const st = subwayTileTexture(backsplashColor(ct)), t = st.tex.clone(); t.needsUpdate = true;
@@ -336,7 +350,7 @@ function buildCountersAndTrim3D(r, p) {
         mat = new THREE.MeshStandardMaterial({ color: backsplashColor(ct), roughness: 0.85 });
       } else mat = counterMat(Math.max(R.w, R.h), pc.y1 - pc.y0);
       _shapeBox3D(g, mat, R, pc.y0, pc.y1 - pc.y0, { cast: false });
-    }));
+    });
   }
   // Tapered fillers at angled corners (anglejoints.js), in the cabinets' finish
   if (layers.bases && typeof angleFillers === 'function' && ownedOutline(r)) angleFillers(r).forEach(af => {
@@ -405,8 +419,9 @@ function drawElevCountersAndTrim(ctx, r, p, wall, scale, floorY, eX, PDF) {
     endPanels(r).filter(pn => pn.wall === wall && pn.bottom < 40).forEach(pn => band(pn.a, pn.b, pn.bottom, pn.top, finish, PDF ? '#1a1a1a' : '#64748B'));
     counterRuns(r).filter(run => run.wall === wall).forEach(run => {
       band(run.fullA, run.fullB, run.top, run.top + COUNTER_T, PDF ? '#E5E5E5' : mat.base, PDF ? '#1a1a1a' : '#475569');
-      // Backsplash: 4" in the counter color, subway tile (with the tile pattern) or a painted wall
-      backsplashPieces(r, p, run).forEach(pc => {
+    });
+    { // Backsplash: 4" in the counter color, subway tile (with the tile pattern) or a painted wall
+      wallBacksplash(r, p, wall).forEach(pc => {
         const full = bk === 'subway';
         band(pc.a, pc.b, pc.y0, pc.y1, PDF ? (full ? '#F7F7F7' : '#EFEFEF') : (bk === '4in' ? mat.base : bsCol), PDF ? '#555555' : '#94A3B8');
         if (full) {
@@ -420,7 +435,7 @@ function drawElevCountersAndTrim(ctx, r, p, wall, scale, floorY, eX, PDF) {
           ctx.restore();
         }
       });
-    });
+    }
   }
   if (layers.uppers) {
     endPanels(r).filter(pn => pn.wall === wall && pn.bottom >= 40).forEach(pn => band(pn.a, pn.b, pn.bottom, pn.top, finish, PDF ? '#1a1a1a' : '#64748B'));
@@ -571,6 +586,7 @@ function syncCountertopPanel() {
   const cr = document.getElementById('ct-crown'); if (cr) cr.checked = !!ct.crown;
   const rs = document.getElementById('ct-riser'); if (rs) rs.value = RISER_CHOICES.includes(String(ct.riser)) ? String(ct.riser) : 'none';
   const lr = document.getElementById('ct-lightrail'); if (lr) lr.checked = !!ct.lightRail;
+  if (typeof syncMaterialsPanel === 'function') syncMaterialsPanel();   // materials.js
   const st = document.getElementById('ct-stats');
   if (st) st.textContent = ct.linearFt ? `≈ ${ct.linearFt} linear ft · ${ct.sqFt} sq ft of countertop (all rooms)` : 'No base cabinets yet.';
 }

@@ -30,7 +30,9 @@ window.runRegression = async function (opts = {}) {
     put(r.name + '/gaps', items.map(i => [i.id, itemSideGaps(r, i)]));
     put(r.name + '/open', cabinetWalls(r).map(w => [w, wallOpenSpans(r, w, LEVEL_BANDS.base), wallOpenSpans(r, w, LEVEL_BANDS.upper)]));
     put(r.name + '/counters', [counterRuns(r), endPanels(r), upperRuns(r), tallRuns(r), islandCounterRects(r)]);
-    put(r.name + '/backsplash', counterRuns(r).map(run => backsplashPieces(r, { ...p, countertop: { backsplash: 'full' } }, run)));
+    // (wall by wall since 2026-12-29: behind ranges and around corners too, so it no longer matches the 2026-10-22 baseline)
+    put(r.name + '/backsplash', roomBacksplash(r, { ...p, countertop: { backsplash: 'subway' } }));
+    put(r.name + '/floor', [roomFloorSqFt(r, 'around'), roomFloorSqFt(r, 'whole')]);
     put(r.name + '/design', computeDesignIssues(r));
     put(r.name + '/clear', (r.islands || []).map(i => calcIslandClearance(i, r)));
     put(r.name + '/casing', r.cabinets.map(c => casingPieces(r, c).map(pc => casingRect(r, pc))));

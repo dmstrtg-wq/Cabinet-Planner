@@ -732,6 +732,13 @@ body.free-tier #connect-pro-btn { display:block; }
 #ct-material { margin: 6px 0 4px; }
 .ct-check { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--text); margin: 4px 0; text-transform: none; letter-spacing: 0; cursor: pointer; }
 .ct-check input { accent-color: var(--accent); }
+.mat-line { font-size: 12px; margin-bottom: 8px; }
+.mat-head { display: flex; justify-content: space-between; gap: 8px; }
+.mat-buy, .mat-rooms { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.mat-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-muted); margin-bottom: 6px; flex-wrap: wrap; }
+.mat-row > span { width: 100%; font-weight: 600; margin-bottom: -4px; }
+.mat-row label { display: flex; align-items: center; gap: 4px; }
+.mat-row .cp-input { width: 56px; margin: 0; padding: 4px 6px; }
 .fin-row { display: flex; align-items: center; gap: 6px; margin: 2px 0 8px; flex-wrap: wrap; }
 .fin-row-inline { margin: 0; flex-wrap: nowrap; }
 .fin-swatches { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -793,6 +800,7 @@ body.home-mode .sidebar-footer > div:has(> .signout-btn),
 body.home-mode .sidebar-footer a.signout-btn,
 body.home-mode #user-email,
 body.home-mode #designcheck-section,
+body.home-mode #materials-section,
 body.home-mode #demo-banner { display: none !important; }
 body.home-mode #connect-pro-btn { display: block; font-size: 13px; padding: 11px 14px; }
 

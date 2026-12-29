@@ -356,6 +356,20 @@
           <label class="ct-check"><input type="checkbox" id="ct-lightrail" onchange="setCountertop('lightRail', this.checked)"> Light rail under uppers</label>
           <div id="ct-stats" class="form-hint" style="margin-top:4px;"></div>
         </div>
+        <div class="cp-section" id="materials-section" style="flex-shrink:0">
+          <div class="cp-label">Materials</div>
+          <div id="mat-lines" aria-live="polite"></div>
+          <select id="mat-floor-mode" class="cp-select" aria-label="How to measure the flooring" onchange="setMaterial('floorMode', this.value)">
+            <option value="around">Flooring around the cabinets</option><option value="whole">Flooring for the whole room</option>
+          </select>
+          <div class="mat-row"><span>Flooring</span>
+            <label>Waste % <input type="number" id="mat-floor-waste" class="cp-input" min="0" max="50" step="1" onchange="setMaterial('floorWaste', this.value)"></label>
+            <label>Sq ft per box <input type="number" id="mat-floor-box" class="cp-input" min="0" step="0.01" onchange="setMaterial('floorBox', this.value)"></label></div>
+          <div class="mat-row" id="mat-tile-row" style="display:none"><span>Tile</span>
+            <label>Waste % <input type="number" id="mat-tile-waste" class="cp-input" min="0" max="50" step="1" onchange="setMaterial('tileWaste', this.value)"></label>
+            <label>Sq ft per box <input type="number" id="mat-tile-box" class="cp-input" min="0" step="0.01" onchange="setMaterial('tileBox', this.value)"></label></div>
+          <div class="form-hint">This is an estimate. Confirm it with a field measure before you buy. Customers don't see it.</div>
+        </div>
         <div class="cp-section" id="designcheck-section" style="flex-shrink:0">
           <div class="cp-label">Design Check <span id="dc-badge"></span></div>
           <div id="dc-list" aria-live="polite"></div>
@@ -1165,6 +1179,7 @@
 <script src="/js/shortcuts.js" data-categories="essential"></script>
 <script src="/js/layers.js" data-categories="essential"></script>
 <script src="/js/fillgap.js" data-categories="essential"></script>
+<script src="/js/materials.js" data-categories="essential"></script>
 <script src="/js/orderlist.js" data-categories="essential"></script>
 <script src="/js/fronts3d.js" data-categories="essential"></script>
 <script src="/js/finishes.js" data-categories="essential"></script>

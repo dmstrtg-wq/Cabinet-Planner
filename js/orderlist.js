@@ -132,6 +132,7 @@ function downloadOrderCSV() {
   const rows = [['Room', 'Qty', 'SKU', 'Description', 'Width (in)', 'Height (in)', 'Depth (in)', 'Door Style / Finish', 'Finish Code', 'Hinge', 'Item #s', 'Notes']];
   list.forEach(g => g.rows.forEach(r => rows.push([g.room, r.qty, r.sku, r.desc, ...[r.w, r.h, r.d].map(v => v === '' ? '' : _num(v)),   // (hardware rows have no size)
       r.styleName, r.styleCode, r.hinge, r.items.join(' '), r.notes.join('; ')])));
+  materialOrderRows(p).forEach(m => rows.push(['Materials (estimate)', m.qty, '', `${m.label}, ${m.unit}: ${m.desc}`, '', '', '', '', '', '', '', m.rooms]));   // materials.js
   const csv = '﻿' + rows.map(r => r.map(cell).join(',')).join('\r\n');   // BOM so Excel reads the inch marks right
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   const a = document.createElement('a'); a.href = url; a.download = _orderFileName(p, 'csv');
@@ -155,6 +156,10 @@ function printOrderList() {
       <td>${r.w === '' ? '—' : `${fmtFrac(r.w)} × ${fmtFrac(r.h)} × ${fmtFrac(r.d)}`}</td><td>${escHtml(r.styleName)}${r.styleCode ? ` <span class="code">(${escHtml(r.styleCode)})</span>` : ''}</td>
       <td class="${r.hinge === 'SPECIFY' ? 'warn' : ''}">${escHtml(r.hinge || '—')}</td><td>${r.items.join(', ')}</td><td>${escHtml(r.notes.join('; '))}</td></tr>`).join('')}
     </tbody></table>`).join('');
+  const mats = materialOrderRows(p);   // flooring and tile (materials.js)
+  const matBody = mats.length ? `<h2>Materials (estimate)</h2><table><thead><tr><th>Order</th><th>Material</th><th>How it was figured</th><th>By room</th></tr></thead><tbody>
+    ${mats.map(m => `<tr><td class="sku">${m.qty} ${m.unit}</td><td>${escHtml(m.label)}</td><td>${escHtml(m.desc)}</td><td>${escHtml(m.rooms)}</td></tr>`).join('')}
+    </tbody></table><p class="meta">Material quantities are estimates from the plan. Confirm them with a field measure before you buy.</p>` : '';
   const win = window.open('', '_blank', 'width=1000,height=750');
   win.document.write(`<!DOCTYPE html><html><head><title>Order List — ${escHtml(p.customer || '')}</title><style>
     body{font-family:Inter,Segoe UI,Arial,sans-serif;color:#1e293b;margin:28px;font-size:12px}
@@ -170,6 +175,7 @@ function printOrderList() {
     <div class="meta">${escHtml(company)}${company ? ' · ' : ''}${escHtml(p.customer || '')}${p.address ? ' · ' + escHtml(p.address) : ''} · ${new Date().toLocaleDateString()} · ${total} piece${total === 1 ? '' : 's'}</div>
     ${missing ? `<div class="note">${missing} single-door cabinet${missing === 1 ? '' : 's'} marked <b>SPECIFY</b> — set the hinge side before ordering.</div>` : ''}
     ${body}
+    ${matBody}
     <p class="meta" style="margin-top:16px">Fillers are listed as the stock pieces to order, with the size to rip them to. Appliances are not included.</p>
   </body></html>`);
   win.document.close();

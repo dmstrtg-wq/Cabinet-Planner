@@ -780,3 +780,12 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] Elevation view and PDF show the chosen counter and backsplash colors.
 - [ ] Colors save with the project (reload and check).
 - [ ] An older project that had "Full-height tile backsplash" still shows subway tile.
+
+### Materials: flooring and backsplash square footage (built 2026-12-29, push only)
+- [ ] Side panel, Materials: shows flooring square feet, and backsplash square feet once a backsplash is chosen. Check one real job against a hand measure.
+- [ ] Switch between "Flooring around the cabinets" and "Flooring for the whole room".
+- [ ] Change waste %, type a "Sq ft per box", and the whole-box count updates. Reload: the settings stay.
+- [ ] With more than one room, each room is listed as well as the total.
+- [ ] Tile now also covers the wall behind the range and both walls of a corner (3D and elevation).
+- [ ] Order list (CSV and print): a "Materials (estimate)" section, for flooring when a floor other than Plain is picked and for subway tile.
+- [ ] Not on the customer's quote, PDF, share link or homeowner design page.
