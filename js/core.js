@@ -369,38 +369,26 @@ function showEmailConfirmPanel(email) {
   document.getElementById('confirm-email-display').textContent = email;
   _setFormVisible(false);
 }
-function showSignInAfterConfirm() {
-  _setFormVisible(true);
-  authMode = 'signin';
-  document.getElementById('auth-heading').textContent  = 'Welcome back';
-  document.getElementById('auth-sub').textContent      = '';
-  document.getElementById('login-btn').textContent     = 'Sign In →';
-  document.getElementById('auth-toggle-btn').textContent = 'Create a free account';
-  document.getElementById('forgot-wrap').style.display = 'block';
-  document.getElementById('login-error').textContent   = '';
+function setAuthMode(mode) {
+  authMode = mode;
+  const isSignUp = mode === 'signup', set = (id, t) => { document.getElementById(id).textContent = t; };
+  set('auth-heading', isSignUp ? 'Create your free account' : 'Welcome back');
+  set('auth-sub', isSignUp ? 'No credit card required. Start designing right away.' : '');
+  set('login-btn', isSignUp ? 'Create Free Account →' : 'Sign In →');
+  set('auth-toggle-q', isSignUp ? 'Already have an account?' : 'New here?');
+  set('auth-toggle-btn', isSignUp ? 'Sign in' : 'Create a free account');
+  set('login-error', '');
+  document.getElementById('forgot-wrap').style.display = isSignUp ? 'none' : 'block';
 }
+function showSignInAfterConfirm() { _setFormVisible(true); setAuthMode('signin'); }
 function showSignUpForm() {
-  _setFormVisible(true);
-  authMode = 'signup';
-  document.getElementById('auth-heading').textContent  = 'Create your free account';
-  document.getElementById('auth-sub').textContent      = 'No credit card required. Start designing right away.';
-  document.getElementById('login-btn').textContent     = 'Create Free Account →';
-  document.getElementById('auth-toggle-btn').textContent = 'Sign in';
-  document.getElementById('forgot-wrap').style.display = 'none';
-  document.getElementById('login-error').textContent   = '';
+  _setFormVisible(true); setAuthMode('signup');
   document.getElementById('login-email').value = '';
   document.getElementById('login-password').value = '';
 }
-function toggleAuthMode() {
-  authMode = authMode === 'signup' ? 'signin' : 'signup';
-  const isSignUp = authMode === 'signup';
-  document.getElementById('auth-heading').textContent  = isSignUp ? 'Create your free account' : 'Welcome back';
-  document.getElementById('auth-sub').textContent      = isSignUp ? 'No credit card required. Start designing right away.' : '';
-  document.getElementById('login-btn').textContent     = isSignUp ? 'Create Free Account →' : 'Sign In →';
-  document.getElementById('auth-toggle-btn').textContent = isSignUp ? 'Sign in' : 'Create a free account';
-  document.getElementById('forgot-wrap').style.display = isSignUp ? 'none' : 'block';
-  document.getElementById('login-error').textContent   = '';
-}
+function toggleAuthMode() { setAuthMode(authMode === 'signup' ? 'signin' : 'signup'); }
+// The Sign In and Sign Up buttons on the website open the matching form (?mode=signin or signup)
+if (document.getElementById('login-screen') && new URLSearchParams(location.search).get('mode') === 'signin') setAuthMode('signin');
 
 function showLogin() {
   document.getElementById('login-screen').classList.remove('hidden');

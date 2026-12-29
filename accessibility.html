@@ -41,8 +41,8 @@ nav{
 .nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,0.7);transition:color 0.12s;text-decoration:none;}
 .nav-links a:hover{color:white;}
 .nav-cta{display:flex;gap:10px;align-items:center;}
-.nav-signin{white-space:nowrap;font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);padding:7px 14px;transition:color 0.12s;}
-.nav-signin:hover{color:white;}
+.nav-signin{white-space:nowrap;font-size:13px;font-weight:600;color:white;padding:7px 17px;border:1px solid rgba(255,255,255,0.45);border-radius:7px;white-space:nowrap;transition:color 0.12s;}
+.nav-signin:hover{background:rgba(255,255,255,0.12);}
 .nav-trial{white-space:nowrap;padding:8px 18px;background:#f59e0b;color:#0d223c;border:none;border-radius:7px;font-size:13px;font-weight:700;cursor:pointer;transition:background 0.15s;display:inline-block;text-decoration:none;}
 .nav-trial:hover{background:#ffb531;}
 
@@ -120,8 +120,8 @@ h1,h2{text-wrap:balance;}
     <a href="/contact">Contact</a>
   </div>
   <div class="nav-cta">
-    <a href="/app" class="nav-signin">Sign In</a>
-    <a href="/app" class="nav-trial">Try Free</a>
+    <a href="/app?mode=signin" class="nav-signin">Sign In</a>
+    <a href="/app?mode=signup" class="nav-trial">Sign Up</a>
   </div>
 </nav>
 

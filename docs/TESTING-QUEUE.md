@@ -826,3 +826,4 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] A quote PDF and a plans PDF print with the new font and colors.
 - [ ] A new lead email arrives with the new colors.
 - [ ] Sharing the site link in a text or on Facebook shows the new preview picture.
+- [ ] Signed out, Sign In on the home page opens "Welcome back" and Sign Up opens "Create your free account". Both forms work.

@@ -53,7 +53,7 @@
   /* ── LAYOUT ── */
   .page { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
   .page-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -0.4px; margin-bottom: 6px; }
-  .page-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
+  .page-sub { font-size: 14px; color: var(--muted); }
 
   /* ── SIDEBAR + TABS ── */
   .profile-layout { display: flex; gap: 32px; align-items: flex-start; }
@@ -371,6 +371,7 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
 #a11y-panel h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;}
 .a11y-row{color:var(--text);}
 body.a11y-high-contrast{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#cccccc;--accent:#38bdf8;--border:#888888;}
+  @media (max-width: 680px) { .page-sub { display: none; } }
 </style>
 </head>
 <body>
@@ -390,16 +391,18 @@ body.a11y-high-contrast{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#c
 <div id="auth-gate">
   <h2>Sign in to view your profile</h2>
   <p>Your profile is only available to signed-in subscribers.</p>
-  <a href="/app" id="auth-gate-link" class="hdr-btn hdr-btn-primary" style="display:inline-flex;">Go to Sign In</a>
+  <a href="/app?mode=signin" id="auth-gate-link" class="hdr-btn hdr-btn-primary" style="display:inline-flex;">Go to Sign In</a>
 </div>
 
 <div class="page" id="profile-page" style="display:none;">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-    <h1 class="page-title" id="profile-name">My Profile</h1>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px;">
+    <div style="display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;min-width:0;">
+      <h1 class="page-title" id="profile-name">My Profile</h1>
+      <span class="page-sub" id="profile-email"></span>
+    </div>
     <button class="hdr-btn" onclick="replayTips()" title="Show the tips for this page" style="font-weight:700;">Tips</button>
   </div>
-  <p class="page-sub" id="profile-email"></p>
 
   <div class="profile-layout">
 
@@ -1598,7 +1601,7 @@ function renderSubscription() {
   if (cancelLink && (complimentary || tier === 'free')) cancelLink.style.display = 'none';   // (team members already have it hidden)
   if (complimentary) {
     document.getElementById('sub-price').innerHTML = '<span style="font-size:15px;">Complimentary</span>';
-    actions.innerHTML = `<p style="font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.6;">My Cabinet Planner set up this plan for you, so there's no card on file and nothing to cancel. Questions? <a href="/contact">Contact us</a>.</p>`;
+    actions.innerHTML = `<p style="font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.6;">My Cabinet Planner set up this plan for you, so there's no card on file and nothing to cancel. Questions? <a href="/contact" style="color:var(--accent);font-weight:600;">Contact us</a>.</p>`;
     const lbl = document.getElementById('billing-card-label'), sub = document.getElementById('billing-card-sub'), btn = document.getElementById('billing-portal-btn');
     if (lbl) lbl.textContent = 'No billing on this account';
     if (sub) sub.textContent = 'Your plan was set up by My Cabinet Planner — there\'s no card on file and nothing to pay.';

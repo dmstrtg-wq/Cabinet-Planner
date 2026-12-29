@@ -69,10 +69,10 @@
       <div class="login-sub" id="auth-sub">No credit card required. Start designing right away.</div>
 
       <div style="text-align:center;margin-top:18px;font-size:13px;color:var(--muted);">
-        Already have an account?
+        <span id="auth-toggle-q">Already have an account?</span>
         <button id="auth-toggle-btn" onclick="toggleAuthMode()" style="background:none;border:none;color:var(--accent);font-size:13px;cursor:pointer;font-weight:600;font-family:inherit;padding:0;margin-left:4px;">Sign in</button>
       </div>
-      <div style="text-align:center;margin-top:8px;" id="forgot-wrap" style="display:none;">
+      <div style="text-align:center;margin-top:8px;display:none;" id="forgot-wrap">
         <button onclick="handleForgotPassword()" style="background:none;border:none;color:var(--accent);font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit;">Forgot your password?</button>
       </div>
 
@@ -1043,7 +1043,7 @@
       <a href="/#pricing" target="_blank" style="display:block;padding:13px 24px;background:#1a6690;color:white;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;transition:background 0.15s;" onmouseover="this.style.background='#1a6690'" onmouseout="this.style.background='#1a6690'">View Pricing &amp; Subscribe &rarr;</a>
       <button onclick="closeModal('modal-upgrade')" style="padding:11px 24px;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;color:var(--text-muted);">Continue in Demo</button>
     </div>
-    <p style="font-size:11px;color:var(--text-muted);margin-top:18px;">Already subscribed? <a href="/app" style="color:var(--accent);font-weight:600;">Sign in here</a></p>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:18px;">Already subscribed? <a href="/app?mode=signin" style="color:var(--accent);font-weight:600;">Sign in here</a></p>
   </div>
 </div>
 

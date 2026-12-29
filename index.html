@@ -68,8 +68,8 @@ nav{
 .nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,0.75);transition:color 0.12s;}
 .nav-links a:hover{color:white;}
 .nav-cta{display:flex;gap:10px;align-items:center;}
-.nav-signin{font-size:13px;font-weight:600;color:rgba(255,255,255,0.75);padding:7px 14px;}
-.nav-signin:hover{color:white;}
+.nav-signin{font-size:13px;font-weight:600;color:white;padding:7px 17px;border:1px solid rgba(255,255,255,0.45);border-radius:7px;white-space:nowrap;}
+.nav-signin:hover{background:rgba(255,255,255,0.12);}
 .nav-trial{padding:8px 18px;background:var(--orange);color:#0d223c;border-radius:7px;font-size:13px;font-weight:700;transition:background 0.15s;}
 .nav-trial:hover{background:#ffb531;}
 
@@ -251,7 +251,7 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
   nav .nav-links{display:none;}
   .turn-hint{font-size:10px;gap:6px;padding:3px 3px 3px 8px;bottom:3%;}
   .turn-hint a{padding:2px 7px;}
-  .nav-signin{padding:7px 6px;}
+  .nav-signin{padding:7px 14px;}
   .nav-logo-text{display:none;}
   section{padding:72px 6%;}
   .hero{padding-top:104px;}
@@ -285,8 +285,8 @@ h1,h2,h3{text-wrap:balance;}
     <a href="/find-a-pro">Find a Pro</a>
   </div>
   <div class="nav-cta">
-    <a href="/app" class="nav-signin">Sign In</a>
-    <a href="/app?demo=1" class="nav-trial">Try It Free</a>
+    <a href="/app?mode=signin" class="nav-signin">Sign In</a>
+    <a href="/app?mode=signup" class="nav-trial">Sign Up</a>
   </div>
 </nav>
 
@@ -365,7 +365,7 @@ h1,h2,h3{text-wrap:balance;}
 
       <h3>Start from a photo of your sketch.</h3>
       <p>Snap your hand-drawn measurements. We read the walls and cabinets, and you check them before anything is built. This feature is in beta.</p>
-      <a href="/app" class="link-cta">Sign up free to try it</a>
+      <a href="/app?mode=signup" class="link-cta">Sign up free to try it</a>
     </div>
     <div class="show-visual">
       <img class="photo-shot" src="images/landing/photo-review.webp" width="900" height="1284" loading="lazy" alt="The review window that lists the walls and cabinets read from a photo of a sketch.">
@@ -545,7 +545,8 @@ h1,h2,h3{text-wrap:balance;}
     <a href="#features">Features</a>
     <a href="#pricing">Pricing</a>
     <a href="/app?demo=1">Try It Free</a>
-    <a href="/app">Sign In</a>
+    <a href="/app?mode=signin">Sign In</a>
+    <a href="/app?mode=signup">Sign Up</a>
   </div>
   <div class="footer-links">
     <a href="/privacy">Privacy Policy</a>

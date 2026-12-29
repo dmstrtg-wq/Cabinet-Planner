@@ -61,8 +61,8 @@
   /* ── PROJECT HERO ── */
   .proj-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 28px; flex-wrap: wrap; }
   .proj-hero-left { flex: 1; min-width: 0; }
-  .proj-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.15; margin-bottom: 4px; }
-  .proj-sub { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .proj-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -0.5px; line-height: 1.15; }
+  .proj-sub { font-size: 14px; color: var(--muted); }
   .proj-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
   /* ── STATUS PILL ── */
@@ -187,6 +187,7 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
 #a11y-panel h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;}
 .a11y-row{color:var(--text);}
 body.a11y-high-contrast{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#cccccc;--accent:#38bdf8;--border:#888888;}
+  @media (max-width: 680px) { .proj-sub { display: none; } }
 </style>
 </head>
 <body>
@@ -220,8 +221,10 @@ body.a11y-high-contrast{--bg:#000000;--surface:#111111;--text:#ffffff;--muted:#c
   <!-- Hero -->
   <div class="proj-hero">
     <div class="proj-hero-left">
-      <h1 class="proj-title" id="proj-title">—</h1>
-      <div class="proj-sub" id="proj-sub"></div>
+      <div style="display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;margin-bottom:12px;">
+        <h1 class="proj-title" id="proj-title">—</h1>
+        <span class="proj-sub" id="proj-sub"></span>
+      </div>
       <div style="position:relative;display:inline-block;">
         <button class="status-pill" id="status-pill" onclick="toggleStatusMenu()">—</button>
         <div id="status-menu">
