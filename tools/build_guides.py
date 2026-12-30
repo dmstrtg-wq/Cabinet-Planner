@@ -115,6 +115,7 @@ FOOT = '''
   <div class="footer-copy">© 2026 My Cabinet Planner. All rights reserved.</div>
 </footer>
 <script src="/js/a11y-widget.js"></script>
+<script src="/js/newsletter.js" defer></script>
 %(script)s</body>
 </html>
 '''
