@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://app.termly.io/resource-blocker/7ef49079-dd37-482e-abb9-06aa5aee64cf?autoBlock=on"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NM2S0KTNF4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-NM2S0KTNF4");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabinet Code Decoder: What W3630, SB36 and DB18 Mean</title>
+<meta name="description" content="Type a cabinet code such as W3630, SB36 or LS36 to see what it is, its size and a drawing. Paste a whole order list and download it as a spreadsheet.">
+<link rel="canonical" href="https://mycabinetplanner.com/cabinet-code-decoder">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Cabinet Planner">
+<meta property="og:url" content="https://mycabinetplanner.com/cabinet-code-decoder">
+<meta property="og:title" content="Cabinet Code Decoder: What W3630, SB36 and DB18 Mean">
+<meta property="og:description" content="Type a cabinet code such as W3630, SB36 or LS36 to see what it is, its size and a drawing. Paste a whole order list and download it as a spreadsheet.">
+<meta property="og:image" content="https://mycabinetplanner.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/freetools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://mycabinetplanner.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Free Tools",
+     "item": "https://mycabinetplanner.com/free-tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cabinet Code Decoder",
+     "item": "https://mycabinetplanner.com/cabinet-code-decoder"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Cabinet Code Decoder",
+   "url": "https://mycabinetplanner.com/cabinet-code-decoder",
+   "description": "Type a cabinet code such as W3630, SB36 or LS36 to see what it is, its size and a drawing. Paste a whole order list and download it as a spreadsheet.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "My Cabinet Planner",
+    "url": "https://mycabinetplanner.com/"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo" aria-label="My Cabinet Planner home">
+    <img src="/images/brand/logo-192.png" width="38" height="38" alt="">
+    <span class="nav-logo-text">My Cabinet Planner</span>
+  </a>
+  <div class="nav-links">
+    <a href="/#features">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/free-tools" class="active">Free Tools</a>
+  </div>
+  <div class="nav-cta">
+    <a href="/app?mode=signin" class="nav-signin">Sign In</a>
+    <a href="/app?mode=signup" class="nav-trial">Sign Up</a>
+  </div>
+</nav>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <h1>Cabinet code decoder</h1>
+    <p>Type the code from a cabinet list or an order form. You get the cabinet, its size and a drawing.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap decoder">
+    <div>
+      <label for="code" class="group-title" style="font-size:18px;">Cabinet code</label>
+      <input type="text" id="code" class="code-input" value="W3630" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="tries"><span>Try one of these:</span><button type="button" data-code="W3630">W3630</button><button type="button" data-code="SB36">SB36</button><button type="button" data-code="DB18">DB18</button><button type="button" data-code="LS36">LS36</button><button type="button" data-code="WP1884">WP1884</button><button type="button" data-code="W362424">W362424</button></div>
+      <div class="answer" id="answer" aria-live="polite"><h2>W3630 is a wall cabinet, 36" wide, 30" tall and 12" deep.</h2><p>It hangs above the counter.</p></div>
+    </div>
+    <div class="drawing" id="drawing"></div>
+  </div>
+  <div class="wrap"><p class="hint" style="margin-top:20px;font-size:15px;">Suppliers do not all use the same letters. Check the size on the supplier's spec sheet before you order.</p></div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="read"><h2>Decode a whole list</h2>
+    <p style="margin-bottom:16px;">Paste one code per line. You can put a quantity before or after it, such as "2 B30" or "B30 x2". The list stays in your browser.</p></div>
+    <label for="list" class="group-title">Your cabinet list</label>
+    <textarea id="list" rows="8" spellcheck="false" style="max-width:760px;display:block;"></textarea>
+    <div class="actions" style="margin-top:14px;"><button type="button" class="btn btn-line" id="list-example">Use an example list</button></div>
+    <div id="list-out" hidden>
+      <p id="list-sum" role="status" style="font-size:21px;margin-top:26px;"></p>
+      <div class="scroll"><table class="table"><thead><tr><th scope="col">Qty</th><th scope="col">Code</th><th scope="col">Cabinet</th><th scope="col">Width</th><th scope="col">Height</th><th scope="col">Depth</th></tr></thead><tbody id="list-rows"></tbody></table></div>
+      <div class="actions"><button type="button" class="btn btn-main" id="list-csv">Download as a spreadsheet</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap read">
+    <h2>How to read a cabinet code</h2>
+    <p>The letters say what kind of cabinet it is, and the numbers give the size in inches. The width always comes first.</p>
+    <ul>
+      <li>Base cabinets show only the width. Unless the code says otherwise, they are 34½ inches tall and 24 inches deep.</li>
+      <li>Wall cabinets show the width and then the height. They are usually 12 inches deep.</li>
+      <li>If there are two more numbers at the end, they are the depth. W362424 is 36 inches wide, 24 inches tall and 24 inches deep.</li>
+      <li>An L or R at the end is usually the hinge side.</li>
+    </ul>
+    <h2 style="margin-top:44px;">Common cabinet codes</h2>
+    <p>Select a code to see it drawn at the top of the page.</p>
+    <div class="scroll"><table class="table"><thead><tr><th scope="col">Code</th><th scope="col">What it is</th><th scope="col">How to read it</th></tr></thead><tbody><tr><td><button type="button" class="code" data-code="B30">B30</button></td><td>Base cabinet</td><td>The number is the width.</td></tr><tr><td><button type="button" class="code" data-code="SB36">SB36</button></td><td>Sink base</td><td>The number is the width.</td></tr><tr><td><button type="button" class="code" data-code="DB18">DB18</button></td><td>Drawer base</td><td>The number is the width. You may also see 3DB18 for three drawers.</td></tr><tr><td><button type="button" class="code" data-code="BFD15">BFD15</button></td><td>Full height door base</td><td>You may also see B15FH.</td></tr><tr><td><button type="button" class="code" data-code="LS36">LS36</button></td><td>Lazy susan corner base</td><td>You may also see EZR or LZ. The number is the space along each wall.</td></tr><tr><td><button type="button" class="code" data-code="BBC45">BBC45</button></td><td>Blind corner base</td><td>You may also see BLB or CB.</td></tr><tr><td><button type="button" class="code" data-code="W3630">W3630</button></td><td>Wall cabinet</td><td>The width comes first, then the height.</td></tr><tr><td><button type="button" class="code" data-code="W362424">W362424</button></td><td>Deep wall cabinet</td><td>The last two numbers are the depth. It is often used over a refrigerator.</td></tr><tr><td><button type="button" class="code" data-code="WDC2430">WDC2430</button></td><td>Diagonal corner wall cabinet</td><td>You may also see DCW.</td></tr><tr><td><button type="button" class="code" data-code="WP1884">WP1884</button></td><td>Tall pantry</td><td>You may also see U, UC, T or P. The width comes first, then the height.</td></tr><tr><td><button type="button" class="code" data-code="OC3384">OC3384</button></td><td>Tall oven cabinet</td><td>The width comes first, then the height.</td></tr><tr><td><button type="button" class="code" data-code="V30">V30</button></td><td>Vanity cabinet</td><td>Vanities are usually 21 inches deep.</td></tr><tr><td><button type="button" class="code" data-code="VSB36">VSB36</button></td><td>Vanity sink base</td><td>The number is the width.</td></tr><tr><td><button type="button" class="code" data-code="F330">F330</button></td><td>Filler strip</td><td>It is 3 inches wide and 30 inches tall.</td></tr><tr><td><button type="button" class="code" data-code="FEP">FEP</button></td><td>End panel for a refrigerator</td><td>You may also see REP.</td></tr><tr><td><button type="button" class="code" data-code="CM8">CM8</button></td><td>Crown molding</td><td>The number is usually the length in feet.</td></tr><tr><td><button type="button" class="code" data-code="TK8">TK8</button></td><td>Toe kick</td><td>The number is usually the length in feet.</td></tr></tbody></table></div>
+    <h2 style="margin-top:44px;">Why the same cabinet has different codes</h2>
+    <p>There is no single standard. One supplier's LS36 is another supplier's EZR36, and a pantry can start with U, UC, T, P or WP. The size numbers are much more consistent than the letters.</p>
+    <p>Once you know what is on the list, the <a href="/cabinet-job-calculator">cabinet job price calculator</a> helps you work out what to charge for it.</p>
+  </div>
+</section>
+
+<section class="next">
+  <div class="wrap">
+    <h2>Skip the codes and draw the kitchen.</h2>
+    <p>In My Cabinet Planner you place the cabinets on the wall and see them in 3D. The order list, with the codes, is made for you.</p>
+    <div class="actions">
+      <a href="/app?demo=1" class="btn btn-main" data-tool-cta="code_decoder">Start designing free</a>
+      <a href="/#pricing" class="btn btn-onnavy">See pricing</a>
+    </div>
+    <p class="fine">There is no download, and you do not need an account to try it.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-brand">
+    <img src="/images/brand/logo-192.png" width="30" height="30" alt="">
+    <span>My Cabinet Planner</span>
+  </div>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/free-tools">Free Tools</a>
+    <a href="/find-a-pro">Find a Pro</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+    <a href="/cookie">Cookie Policy</a>
+    <a href="/refund">Return Policy</a>
+    <a href="/contact">Contact</a>
+    <a href="/accessibility">Accessibility</a>
+    <a href="#" class="termly-display-preferences">Consent Preferences</a>
+  </div>
+  <div class="footer-copy">© 2026 My Cabinet Planner. All rights reserved.</div>
+</footer>
+<script src="/js/a11y-widget.js"></script>
+<script src="/js/code-decoder.js"></script>
+</body>
+</html>
