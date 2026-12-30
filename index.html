@@ -147,8 +147,6 @@ nav{
 .btn-primary:hover{background:#ffb531;}
 .btn-ghost{border:1.5px solid rgba(255,255,255,0.3);color:white;}
 .btn-ghost:hover{border-color:white;}
-.btn-outline{border:1.5px solid var(--accent);color:var(--accent);}
-.btn-outline:hover{background:#f0f9fe;}
 .link-cta{display:inline-block;margin-top:18px;font-size:15px;font-weight:700;color:var(--accent);}
 .link-cta:hover{text-decoration:underline;}
 
@@ -242,20 +240,27 @@ h2{font-family:Impact,'Anton',sans-serif;font-weight:700;font-size:clamp(33px,4.
 
 /* ── PRICING ── */
 .pricing{background:var(--bg);}
-.plans{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;max-width:1080px;margin:0 auto;align-items:center;}
-.plan-main{background:var(--ink);color:#fff;border-radius:18px;padding:44px 40px;}
-.plan-main h3,.plan-alt h3{font-family:Impact,'Anton',sans-serif;font-weight:700;font-size:31px;}
-.plan-price{font-family:Impact,'Anton',sans-serif;font-size:77px;font-weight:900;margin:14px 0 14px;color:var(--accent-light);}
-.plan-price span{font-family:Impact,'Anton',sans-serif;font-size:17px;font-weight:600;color:rgba(255,255,255,0.78);}
-.plan-main p{font-size:17px;line-height:1.55;color:rgba(255,255,255,0.85);margin-bottom:22px;}
-.plan-main ul{list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:10px;margin-bottom:32px;font-size:16px;line-height:1.45;}
-.plan-main li::marker{color:var(--accent-light);}
-.plan-side{display:flex;flex-direction:column;gap:44px;}
-.plan-alt-top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;}
-.plan-alt-price{font-size:26px;font-weight:800;}
-.plan-alt-price span{font-size:15px;font-weight:600;color:var(--muted);}
-.plan-alt p{font-size:16px;line-height:1.6;color:#475569;margin:12px 0 18px;}
-.plan-alt .link-cta{margin-top:0;}
+.plans{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;max-width:1080px;margin:0 auto;align-items:center;}
+.plan{border-radius:18px;padding:36px 34px;}
+.plan h3{font-family:Impact,'Anton',sans-serif;font-weight:400;font-size:31px;}
+.plan-price{font-size:58px;line-height:1.1;margin:12px 0 14px;}
+.plan-price span{font-size:17px;}
+.plan p{font-size:17px;line-height:1.55;margin-bottom:22px;}
+.plan ul{list-style:disc;padding-left:20px;display:flex;flex-direction:column;gap:10px;margin-bottom:30px;font-size:16px;line-height:1.45;}
+.plan-silver{background:#fff;border:1px solid var(--border);}
+.plan-silver p,.plan-silver li,.plan-silver .plan-price span{color:#475569;}
+.plan-silver li::marker{color:var(--accent);}
+.plan-gold{background:var(--ink);color:#fff;padding:48px 44px;}
+.plan-gold h3{font-size:40px;}
+.plan-gold .plan-price{font-size:80px;color:var(--accent-light);}
+.plan-gold .plan-price span{color:rgba(255,255,255,0.78);}
+.plan-gold p{color:rgba(255,255,255,0.88);}
+.plan-gold li::marker{color:var(--accent-light);}
+.btn-blue{background:var(--accent);color:#fff;}
+.btn-blue:hover{background:#143d5c;}
+.plan-free{max-width:760px;margin:36px auto 0;text-align:center;font-size:16px;line-height:1.6;color:#475569;}
+.plan-free strong{font-weight:400;color:var(--ink);}
+.plan-free a{color:var(--accent);text-decoration:underline;text-underline-offset:3px;}
 .compare{max-width:1080px;margin:36px auto 0;background:white;border:1px solid var(--border);border-radius:14px;}
 .compare summary{cursor:pointer;padding:18px 24px;font-size:15px;font-weight:700;color:var(--accent);list-style:none;display:flex;justify-content:space-between;align-items:center;}
 .compare summary::-webkit-details-marker{display:none;}
@@ -313,6 +318,7 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
   .show-row.flip .show-text{order:0;}
   .show-row + .show-row{margin-top:72px;}
   .split,.more-grid,.plans{grid-template-columns:minmax(0,1fr);gap:44px;}
+  .plan-gold{order:-1;}
   .compare-cols{grid-template-columns:minmax(0,1fr);}
 }
 @media(max-width:680px){
@@ -330,7 +336,8 @@ body.a11y-reduce-motion *,body.a11y-reduce-motion *::before,body.a11y-reduce-mot
   .steps li::before{font-size:40px;}
   .more-list{grid-template-columns:minmax(0,1fr);gap:2px;}
   .more-list dd{margin-bottom:14px;}
-  .plan-main{padding:32px 24px;}
+  .plan,.plan-gold{padding:32px 24px;}
+  .plan .btn{width:100%;}
   .mock-stage{font-size:9px;padding:8px 2px;}
   footer{flex-direction:column;align-items:flex-start;gap:24px;padding-bottom:96px;}
   .sticky-cta{display:flex;position:fixed;left:12px;right:68px;bottom:16px;z-index:9000;background:var(--orange);color:#0d223c;font-weight:700;font-size:15px;border-radius:12px;padding:14px 18px;justify-content:center;box-shadow:0 10px 30px rgba(13,34,60,0.35);transform:translateY(140%);transition:transform 0.25s;}
@@ -519,32 +526,36 @@ body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-s
     <h2>Try it free. Subscribe when you're ready.</h2>
   </div>
   <div class="plans">
-    <div class="plan-main">
+    <div class="plan plan-silver">
       <h3>Silver</h3>
       <div class="plan-price">$39<span> / month</span></div>
-      <p>Quote, schedule and track every job. We recommend it for most shops.</p>
+      <p>For a one-person shop. Quote, schedule and track every job in one place.</p>
       <ul>
         <li>Branded PDF quotes with your prices</li>
         <li>Cloud save with unlimited projects</li>
         <li>Job pipeline, activity log and calendar</li>
         <li>Find a Pro listing with lead alerts</li>
-        <li>Supplier price list import</li>
+        <li>One supplier price list import</li>
       </ul>
-      <a href="/app?plan=silver" class="btn btn-primary" data-plan="silver">Get started with Silver</a>
+      <a href="/app?plan=silver" class="btn btn-blue" data-plan="silver">Get started with Silver</a>
     </div>
-    <div class="plan-side">
-      <div class="plan-alt">
-        <div class="plan-alt-top"><h3>Gold</h3><div class="plan-alt-price">$99<span> / month</span></div></div>
-        <p>For shops with a team. You get everything in Silver, plus team access with a shared calendar and leads, a customer 3D link with approval, quote versions with a change-order log, and unlimited supplier price lists.</p>
-        <a href="/app?plan=gold" class="btn btn-outline" data-plan="gold">Get started with Gold</a>
-      </div>
-      <div class="plan-alt">
-        <div class="plan-alt-top"><h3>Free Demo</h3><div class="plan-alt-price">$0<span> forever</span></div></div>
-        <p>Start designing right now with the full cabinet catalog, floor plan, elevation and 3D view. Designs are saved in your browser, and you don't need an account.</p>
-        <a href="/app?demo=1" class="link-cta">Try it free</a>
-      </div>
+    <div class="plan plan-gold">
+      <h3>Gold</h3>
+      <div class="plan-price">$99<span> / month</span></div>
+      <p>For a growing shop. Bring in more homeowners, get designs approved online and give your whole team access.</p>
+      <ul>
+        <li>Everything in Silver</li>
+        <li>The planner on your own website, with homeowners' designs sent to you as leads</li>
+        <li>A 3D link your customer can open and approve</li>
+        <li>Team access with a shared calendar and leads</li>
+        <li>Quote versions and a change-order log that shows the dollar difference</li>
+        <li>Unlimited supplier price lists</li>
+        <li>Priority support</li>
+      </ul>
+      <a href="/app?plan=gold" class="btn btn-primary" data-plan="gold">Get started with Gold</a>
     </div>
   </div>
+  <p class="plan-free"><strong>Not ready to subscribe?</strong> The free demo has the full cabinet catalog, floor plan, elevation and 3D view, and you don't need an account. <a href="/app?demo=1">Try it free</a></p>
   <details class="compare">
     <summary>Compare every feature</summary>
     <div class="compare-cols">
