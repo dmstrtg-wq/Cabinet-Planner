@@ -610,6 +610,12 @@ body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-s
               <div style="font-size:11px;color:var(--muted);margin-top:4px;">Tax: your full rate (state + local); each project can change it in its Quote window. Glass: added to a wall cabinet's price when it has glass doors — until you set it, glass cabinets show N/A on quotes.</div>
               <div style="margin-top:14px;">
                 <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
+                  <input type="checkbox" id="cp-show-credit" checked> Show "Drawn with My Cabinet Planner"
+                </label>
+                <div style="font-size:11px;color:var(--muted);margin-top:4px;">This is one small line on the cover of your PDFs and in the corner of your customer share links. Uncheck it to leave it off. For a link you already sent, open the project's Share window and click Update link.</div>
+              </div>
+              <div style="margin-top:14px;">
+                <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;">
                   <input type="checkbox" id="cp-alert-emails" checked> Email alerts: new leads and design approvals
                 </label>
                 <div style="font-size:11px;color:var(--muted);margin-top:4px;">We email the address above (or your login email if it's blank) when a lead comes in for you or a customer approves a design you shared.</div>
@@ -1996,6 +2002,7 @@ function applyCompanyData(company) {
   document.getElementById('cp-website').value = company?.website     || '';
   document.getElementById('cp-terms').value   = company?.terms_and_conditions || '';
   document.getElementById('cp-slides-included').checked = (company?.quote_settings || {}).slidesIncluded !== false;
+  document.getElementById('cp-show-credit').checked = (company?.quote_settings || {}).showCredit !== false;
   { const qs = company?.quote_settings || {};
     document.getElementById('cp-tax-pct').value = qs.taxPct != null ? qs.taxPct : '';
     document.getElementById('cp-glass-pct').value = qs.glassPct != null ? qs.glassPct : ''; }
@@ -2067,6 +2074,7 @@ async function saveCompanySettings() {
     custom_styles:         (() => { const s = _pfStyles.filter(s => s.name.trim()); return s.length ? s : null; })(),
     // Quote settings (7.2) — needs the quote_settings column (supabase-quote-settings.sql)
     quote_settings:        { ...((companyProfile && companyProfile.quote_settings) || {}), slidesIncluded: document.getElementById('cp-slides-included').checked,
+                             showCredit: document.getElementById('cp-show-credit').checked,
                              taxPct: _pctOrNull('cp-tax-pct', 30), glassPct: _pctOrNull('cp-glass-pct', 300) },
     alert_emails:          document.getElementById('cp-alert-emails').checked,   // supabase-email-alerts.sql
     updated_at:            new Date().toISOString(),

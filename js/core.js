@@ -1059,6 +1059,10 @@ const fmtMoney = v => '$' + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 function getMarkup() { const p = activeProj(); return ((p && parseFloat(p.markupPct)) || 0) / 100; }
 // Sales tax: saved on each project (p.taxPct). A new project starts from the company's default
 // (Company Settings → quote_settings.taxPct). Nothing is looked up or assumed.
+// The small "Drawn with My Cabinet Planner" link on quote and plan PDFs and customer share links.
+// On unless the company turns it off (Company Settings → quote_settings.showCredit).
+function creditOn() { return ((companyProfile && companyProfile.quote_settings) || {}).showCredit !== false; }
+function creditUrl(from) { return `https://mycabinetplanner.com/?utm_source=${from}&utm_medium=customer`; }
 function companyTaxPct() { const v = parseFloat(((companyProfile && companyProfile.quote_settings) || {}).taxPct); return isFinite(v) ? v : 0; }
 function projectTaxPct(p) { if (!p) return 0; const v = parseFloat(p.taxPct); return isFinite(v) ? v : companyTaxPct(); }
 function getTax()    { return projectTaxPct(activeProj()) / 100; }

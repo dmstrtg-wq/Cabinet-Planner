@@ -118,7 +118,7 @@ function shareSnapshot(p, showPrices) {
       v: 1, sharedAt: new Date().toISOString(),
       company: { name: p.company || cp.company_name || '', logo_url: cp.logo_url || null, phone: cp.phone || '', email: cp.email || '', website: cp.website || '' },
       project: { customer: p.customer, type: p.type, style: p.style, rooms: p.rooms, scene: p.scene || null, countertop: p.countertop || null, hardware: p.hardware || null },
-      styles, quote,
+      styles, quote, credit: creditOn(),
     },
     label, sig: quoteSignature(p, T.total),
   };
@@ -228,6 +228,12 @@ function shareBrand() {
       ${q ? `<button class="btn btn-secondary" onclick="openShareQuote()">${q.rooms ? 'View quote' : 'Quote total: ' + fmtMoney(q.total)}</button>` : ''}
       <span id="share-approve-slot"></span></div>`;
   document.body.prepend(bar);
+  if (P.credit !== false) {
+    const a = document.createElement('a');
+    a.id = 'embed-credit'; a.target = '_blank'; a.rel = 'noopener noreferrer';   // noreferrer: keeps the private link out of the next page's stats
+    a.href = creditUrl('share_link'); a.textContent = 'Drawn with My Cabinet Planner';
+    document.body.appendChild(a);
+  }
   // the app fills the rest of the screen below the bar (same mechanism as the demo banner)
   const fit = () => { document.body.style.setProperty('--demo-banner-h', bar.offsetHeight + 'px'); if (typeof resizeIso3D === 'function' && state.viewMode === '3d') resizeIso3D(); };
   document.body.classList.add('demo-banner-on');

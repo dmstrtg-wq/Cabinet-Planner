@@ -498,6 +498,15 @@ async function buildExportPackage(btn, sizeKey, inc) {
     doc.text(`${coName}  ·  ${Q.num ? 'Quote #' + Q.num : 'Plans'}  ·  ${today}`, PW/2, PH-5, {align:'center'});
   }
 
+  // One small credit on the cover. The address is spelled out so it also works on paper.
+  if (creditOn()) {
+    doc.setPage(1);
+    doc.setFontSize(8.5); doc.setFont(doc.brandFont,'normal'); doc.setTextColor(26,102,144);
+    const credit = 'Drawn with My Cabinet Planner  ·  mycabinetplanner.com', w = doc.getTextWidth(credit);
+    doc.text(credit, PW/2, PH-10, {align:'center'});
+    doc.link(PW/2 - w/2, PH-13.5, w, 5, { url: creditUrl(inc.quote ? 'quote_pdf' : 'plans_pdf') });
+  }
+
   // Watermark (Export Plans): faint, diagonal, over every page
   if (inc.watermark) {
     const wm = String(inc.watermark).slice(0, 60);
