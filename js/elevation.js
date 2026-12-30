@@ -190,12 +190,14 @@ function renderElevation() {
     const si = cabStyle(cab);
     ctx.fillStyle = PDF ? '#FFFFFF' : si.swatch; ctx.fillRect(x, y, cW, cH);
     ctx.strokeStyle = PDF ? '#1a1a1a' : '#64748B'; ctx.lineWidth = PDF ? 1.5 : 1.2; ctx.strokeRect(x, y, cW, cH);
-    if (bot === 0) { ctx.fillStyle = PDF ? '#888888' : '#94A3B8'; ctx.fillRect(x, floorY-TOE_KICK_H*scale, cW, TOE_KICK_H*scale); }   // toe kick
+    drawFloorLook(ctx, cab, x, floorY, scale, PDF ? '#FFFFFF' : si.swatch, PDF ? '#1a1a1a' : '#64748B', PDF);
+    if (bot === 0 && !toTheFloor(cab)) { ctx.fillStyle = PDF ? '#888888' : '#94A3B8'; ctx.fillRect(x, floorY-TOE_KICK_H*scale, cW, TOE_KICK_H*scale); }   // toe kick
     const label = 'FL ' + fmtFrac(cab.width);
     ctx.fillStyle = PDF ? '#1a1a1a' : (swatchIsDark(si.swatch) ? '#fff' : '#334155');
     ctx.font = `${Math.max(8, Math.min(scale*1.7, 10))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.save(); ctx.translate(x + cW/2, y + cH/2);
     if (ctx.measureText(label).width > cW - 2) ctx.rotate(-Math.PI/2);   // narrow filler: label runs up the board
+    if (floorLook(cab) === 'fluted') { const lw = ctx.measureText(label).width + 6, col = ctx.fillStyle; ctx.fillStyle = PDF ? '#FFFFFF' : si.swatch; ctx.fillRect(-lw/2, -5.5, lw, 11); ctx.fillStyle = col; }   // readable over the flutes
     ctx.fillText(label, 0, 0); ctx.restore();
     if (showItemNumbers && cab.itemNum) drawItemHexagon(ctx, x + cW/2, y, cab.itemNum, PDF);
   });
@@ -219,6 +221,7 @@ function renderElevation() {
     ctx.fillStyle = PDF ? '#FFFFFF' : si.swatch; ctx.fillRect(x, y, cW, cH);
     ctx.strokeStyle = LINE; ctx.lineWidth = PDF ? 2 : 1.5; ctx.strokeRect(x, y, cW, cH);
     if (hasToeKick(cab)) { ctx.fillStyle = PDF ? '#888888' : '#94A3B8'; ctx.fillRect(x, floorY - TOE_KICK_H*scale, cW, TOE_KICK_H*scale); }
+    drawFloorLook(ctx, cab, x, floorY, scale, PDF ? '#FFFFFF' : si.swatch, LINE, PDF);   // legs, or framed to the floor
     const sx = fx => x + (fx + cab.width/2) * scale, sy = fy => floorY - fy*scale;
     const fronts = frontLayout(cab, r);
     const hingeUnknown = needsHinge(cab) && !cab.hinge;

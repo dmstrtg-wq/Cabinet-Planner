@@ -113,6 +113,7 @@ function openItemPopover(item, clientX, clientY) {
       <strong>#${item.itemNum || '?'} ${escHtml(isCab ? CATALOG[item.type].label : APPLIANCES[item.type].label)}</strong>
       <button data-act="close" aria-label="Close" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--text-muted,#64748b);line-height:1;">×</button></div>`;
   const inch = (f, v) => `<input data-f="${f}" type="text" inputmode="decimal" ${selStyle} value="${escHtml(fmtFrac(v).replace('"', ''))}">`;
+  const floorRow = () => row('At the floor', `<select data-f="floorLook" ${selStyle}>${opt('', 'Toe kick', !floorLook(item))}${Object.entries(FLOOR_LOOKS[floorLookKind(item)]).map(([k, l]) => opt(k, l, k === floorLook(item))).join('')}</select>`);
   if (isCab) {
     // (filler6 is folded into one "Filler" entry — every filler is any size)
     html += row('Type', `<select data-f="type" ${selStyle}>${Object.entries(CATALOG).filter(([k]) => k !== 'filler6' || item.type === 'filler6').map(([k, c]) => opt(k, c.label, k === item.type)).join('')}</select>`);
@@ -121,6 +122,7 @@ function openItemPopover(item, clientX, clientY) {
     html += row('Width (in)', inch('width', item.width));
     html += row('Height (in)', inch('height', item.height));
     html += row('Bottom from floor', inch('wallBottom', item.wallBottom ?? 0));
+    if (floorLookKind(item)) html += floorRow();
   } else if (isCab) {
     const awr = anyWidthRange(item.type);
     if (awr) html += row('Width (in)', inch('width', item.width).replace('value=', `title="Any width from ${awr[0]}&quot; to ${awr[1]}&quot;, e.g. 42 1/2" value=`));
@@ -136,6 +138,7 @@ function openItemPopover(item, clientX, clientY) {
       html += row('Trash pull-out', `<select data-f="trash" ${selStyle}>${opt('', 'None', !item.trash)}${opt('single', 'Single trash', item.trash === 'single')}${opt('double', 'Trash + recycle', item.trash === 'double')}</select>`);
     if (canBumpOut(item))
       html += row('Wall offset', inch('wallOffset', item.wallOffset || 0).replace('value=', 'title="How far it stands out from the wall (the gap is cased in with filler)" value='));
+    if (floorLookKind(item)) html += floorRow();
     html += row('Door style', `<select data-f="styleOverride" ${selStyle}>${opt('', 'Project default', !item.styleOverride)}${getStyles().map(s => opt(s.code, s.name, s.code === item.styleOverride)).join('')}</select>`);
   } else {
     const acat = APPLIANCES[item.type];
@@ -186,7 +189,7 @@ function openItemPopover(item, clientX, clientY) {
     const f = e.target.dataset.f; if (!f) return;
     applyItemEdit(item, f, e.target.value);
     // Type changes the valid widths/heights, so rebuild the popover in place
-    if (f === 'type' || f === 'width' || f === 'stack' || (f === 'variant' && isWoodHood(item))) { const b = pop.getBoundingClientRect(); openItemPopover(item, b.left - 12, b.top - 12); }
+    if (f === 'type' || f === 'width' || f === 'wallBottom' || f === 'stack' || (f === 'variant' && isWoodHood(item))) { const b = pop.getBoundingClientRect(); openItemPopover(item, b.left - 12, b.top - 12); }
   });
   pop.addEventListener('click', e => {
     const act = e.target.dataset.act; if (!act) return;
@@ -264,12 +267,51 @@ function openOpeningPopover(op, clientX, clientY) {
   pop.querySelector('input')?.focus();
 }
 
+// Double-click the riser or crown in the elevation: the same settings as Crown & trim in the side
+// panel (one height for the whole project)
+function openTrimPopover(clientX, clientY) {
+  if (READ_ONLY) return;
+  const p = activeProj(); if (!p) return;
+  closeItemPopover();
+  const ct = projectCounter(p), pick = riserMenuValue(ct), menu = document.getElementById('ct-riser');
+  const pop = document.createElement('div');
+  pop.id = 'item-popover'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Edit crown and riser');
+  pop.style.cssText = 'position:fixed;z-index:9200;width:270px;background:var(--surface,#fff);border:1px solid var(--border,#e2e8f0);border-radius:10px;box-shadow:0 10px 30px rgba(13,34,60,.22);padding:12px;font-size:13px;';
+  const row = (label, control) => `<label style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;"><span style="color:var(--text-muted,#64748b);font-weight:600;font-size:12px;">${label}</span>${control}</label>`;
+  const check = (f, label, on) => `<label style="display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:12px;font-weight:600;cursor:pointer;"><input data-f="${f}" type="checkbox"${on ? ' checked' : ''}> ${label}</label>`;
+  const hint = [trimHint(p, activeRoom()), 'These settings apply to the whole project.'].filter(Boolean).join(' ');
+  pop.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+      <strong>Crown and riser</strong>
+      <button data-act="close" aria-label="Close" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--text-muted,#64748b);line-height:1;">×</button></div>`
+    + row('Riser', `<select data-f="riser" class="cp-input" style="width:170px;">${[...menu.options].map(o => `<option value="${escHtml(o.value)}"${o.value === pick ? ' selected' : ''}>${escHtml(o.textContent)}</option>`).join('')}</select>`)
+    + (hasRiser(ct) && ct.riser !== 'ceiling' ? row('Riser height (in)', `<input data-f="height" type="text" inputmode="decimal" class="cp-input" style="width:110px;" value="${escHtml(fmtFrac(parseFloat(ct.riser)).replace('"', ''))}">`) : '')
+    + check('crown', 'Crown molding', ct.crown) + (ct.crown && hasRiser(ct) ? check('crownLap', 'Crown overlaps the riser', ct.crownLap) : '')
+    + `<div class="form-hint" style="margin-top:8px;">${escHtml(hint)}</div>`;
+  document.body.appendChild(pop);
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = Math.max(8, Math.min(clientX + 12, window.innerWidth - w - 8)) + 'px';
+  pop.style.top  = Math.max(8, Math.min(clientY + 12, window.innerHeight - h - 8)) + 'px';
+  _popover = pop;
+  setTimeout(() => document.addEventListener('mousedown', _popoverOutside, true), 0);
+  pop.addEventListener('change', e => {
+    const f = e.target.dataset.f; if (!f) return;
+    if (f === 'riser') setRiserChoice(e.target.value);
+    else if (f === 'height') setRiserHeight(e.target.value);
+    else setCountertop(f, e.target.checked);
+    const b = pop.getBoundingClientRect(); openTrimPopover(b.left - 12, b.top - 12);   // show the cleaned-up numbers
+  });
+  pop.addEventListener('click', e => { if (e.target.dataset.act === 'close') closeItemPopover(); });
+  pop.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); closeItemPopover(); } });
+  const first = pop.querySelector('[data-f="height"]') || pop.querySelector('select'); first.focus(); if (first.select) first.select();
+}
+
 function applyItemEdit(item, field, value) {
   const room = activeRoom(), before = room && item.wall && !openingBlockedBy(room, item) ? JSON.parse(JSON.stringify(item)) : null;
   const filler = isFiller(item.type);
   if (field === 'note') item.note = value.trim();
   else if (field === 'styleOverride') item.styleOverride = value || null;
   else if (field === 'hinge') item.hinge = value || null;
+  else if (field === 'floorLook') { if (value) item.floorLook = value; else delete item.floorLook; }   // toe kick, legs, or down to the floor
   else if (field === 'variant' && !isWoodHood(item)) item.variant = value || null;
   else if (field === 'sinks') item.sinks = value === '2' ? 2 : 1;                       // 7.4 double vanity
   else if (field === 'appDepth') item.depth = parseFloat(value) || null;                  // 7.4 shower depth

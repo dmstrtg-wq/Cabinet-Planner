@@ -369,7 +369,8 @@ function renderIsometric() {
     if (_ci) { root.add(buildCorner3D(r, cab, _ci, _frontKit, _p3d)); return; }
     const off = cab.offset || 0;
     const h   = cab.height || cat.heights?.[0] || 30;
-    const dep = (cab.depth  || cat.depth || 24) + (isEndPanel(cab.type) ? FRONT_T : 0);   // an end panel reaches the door faces
+    const _look = floorLook(cab);
+    const dep = (cab.depth  || cat.depth || 24) + (isEndPanel(cab.type) || _look === 'plain' ? FRONT_T : _look === 'fluted' ? 0.45 : 0);   // an end panel, or a filler to the floor, reaches the door faces
     const baseY = itemVerticalRange(cab)[0];   // uppers at their bottom, fillers wherever they sit, bases on the floor
     const pos = cabPos(cab.wall, off, cab.width, dep, cab.wallOffset || 0);
     const baseCol = doorStyleInfo(cab.styleOverride || _p3d?.style).swatch;   // per-cabinet style wins
@@ -400,6 +401,7 @@ function renderIsometric() {
     // Doors, drawer fronts and hardware in the cabinet's door style (fronts3d.js)
     const fronts = buildCabinetFronts3D(cab, r, _frontKit, _p3d);
     if (fronts) root.add(fronts);
+    const feet = buildFloorLook3D(cab, r, _frontKit, _p3d); if (feet) root.add(feet);   // legs, fluted fillers, flush base boards
     if (cab.width >= 6) addLabel(fmtFrac(cab.width), pos.x0+pos.w/2, baseY+h+3, pos.z0+pos.d/2, { fontSize:24, scale:0.045 });
   });
 

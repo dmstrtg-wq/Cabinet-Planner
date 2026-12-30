@@ -313,8 +313,62 @@ function buildCabinetFronts3D(cab, r, kit, p) {
     if (!o.filled) addPiece(group, kit, kit.cavity || (kit.cavity = new THREE.MeshStandardMaterial({ color: 0x1b1d20, roughness: 0.9 })),
       -cab.width / 2 + 1.5, cab.width / 2 - 1.5, o.y0, o.y1, -0.6, 0.05);
   }
+  return placeOnCabFace(group, cab, f);
+}
+// Stand a group drawn face-on (x across the cabinet, z out of it) at the front of its box
+function placeOnCabFace(group, cab, f) {
   const t = (cab.offset || 0) + cab.width / 2, d = (cab.depth || CATALOG[cab.type].depth) + (cab.wallOffset || 0);   // + bump-out (7.1)
   group.position.set(f.start[0] + f.dir[0] * t + f.inward[0] * d, 0, f.start[1] + f.dir[1] * t + f.inward[1] * d);
   group.rotation.y = Math.atan2(f.inward[0], f.inward[1]);   // local +z → into the room
   return group;
+}
+// ── Down to the floor (floorLook in counters.js) ──
+// The parts of each look, shared by the 3D view and the elevation; x from the piece's center, inches.
+// A leg at each front corner: 3" wide at the cabinet, tapering to the floor on its inner side.
+function cornerLegs(w) {
+  const a = Math.min(FLOOR_LEG_W, w / 4), b = a * 0.62, h = w / 2;
+  return [-1, 1].map(s => [[s * h, 0], [s * (h - b), 0], [s * (h - a), TOE_KICK_H], [s * h, TOE_KICK_H]]);
+}
+// A fluted leg: a block at the top and bottom, a thin collar inside each, and flutes between
+function flutedLeg(w, h) {
+  const base = Math.min(5, h * 0.2), cap = Math.min(3, h * 0.12), c = Math.min(0.6, h * 0.03);
+  const y0 = base + c, y1 = h - cap - c, m = w * 0.08, n = Math.max(3, 2 * Math.round((w - 2 * m) / 0.7) + 1), step = (w - 2 * m) / n;
+  const ridges = []; for (let k = 0; k < n; k += 2) ridges.push([-w / 2 + m + k * step, -w / 2 + m + (k + 1) * step]);
+  return { blocks: [[0, base], [h - cap, h]], collars: [[base, y0], [y1, h - cap]], y0, y1, ridges };
+}
+function buildFloorLook3D(cab, r, kit, p) {
+  const look = floorLook(cab); if (!look || look === 'plain') return null;   // (a plain one is just its box)
+  const f = wallFrame(r, cab.wall); if (!f) return null;
+  const g = new THREE.Group(), w = cab.width, mat = kit.paint(doorStyleInfo(cab.styleOverride || p.style), 0);
+  const edged = (...a) => { addPiece(g, kit, mat, ...a); outlineMesh3D(g.children[g.children.length - 1], kit); };   // (lined like the doors, so it reads in white)
+  if (look === 'solid') edged(-w / 2, w / 2, 0, TOE_KICK_H, 0, FRONT_T);
+  else if (look === 'legs') cornerLegs(w).forEach(pts => {
+    const s = new THREE.Shape(); (pts[0][0] < 0 ? pts : pts.slice().reverse()).forEach((q, i) => i ? s.lineTo(q[0], q[1]) : s.moveTo(q[0], q[1]));
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: TOE_RECESS + FRONT_T, bevelEnabled: false }), mat);
+    m.position.z = -TOE_RECESS; m.castShadow = m.receiveShadow = true; g.add(m); outlineMesh3D(m, kit);
+  });
+  else {
+    const L = flutedLeg(w, itemVerticalRange(cab)[1]);
+    L.blocks.forEach(([a, b]) => edged(-w / 2, w / 2, a, b, 0, FLUTED_FACE));
+    addPiece(g, kit, kit.paint(doorStyleInfo(cab.styleOverride || p.style), -34), -w / 2 + w * 0.08, w / 2 - w * 0.08, L.y0, L.y1, 0, 0.5);   // the grooves, in shade
+    L.collars.forEach(([a, b]) => addPiece(g, kit, mat, -w / 2 + w * 0.04, w / 2 - w * 0.04, a, b, 0, FLUTED_FACE - 0.12));
+    L.ridges.forEach(([a, b]) => addPiece(g, kit, mat, a, b, L.y0, L.y1, 0, FRONT_T));
+  }
+  return placeOnCabFace(g, cab, f);
+}
+// The same looks on the elevation: x is the piece's left edge and floorY the floor, in canvas px
+function drawFloorLook(ctx, cab, x, floorY, scale, fill, line, PDF) {
+  const look = floorLook(cab); if (!look || look === 'plain') return;
+  const cx = x + cab.width / 2 * scale, X = v => cx + v * scale, Y = v => floorY - v * scale;
+  ctx.save(); ctx.fillStyle = fill; ctx.strokeStyle = line; ctx.lineWidth = PDF ? 1.2 : 1; ctx.setLineDash([]);
+  const box = (a, b, y0, y1) => { ctx.fillRect(X(a), Y(y1), (b - a) * scale, (y1 - y0) * scale); ctx.strokeRect(X(a), Y(y1), (b - a) * scale, (y1 - y0) * scale); };
+  const w = cab.width;
+  if (look === 'solid') box(-w / 2, w / 2, 0, TOE_KICK_H);
+  else if (look === 'legs') cornerLegs(w).forEach(pts => { ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(X(q[0]), Y(q[1])) : ctx.moveTo(X(q[0]), Y(q[1]))); ctx.closePath(); ctx.fill(); ctx.stroke(); });
+  else {
+    const L = flutedLeg(w, itemVerticalRange(cab)[1]);
+    [...L.blocks, ...L.collars].forEach(([a, b]) => box(-w / 2, w / 2, a, b));
+    ctx.lineWidth = 0.6; L.ridges.forEach(([a, b]) => { ctx.beginPath(); [a, b].forEach(v => { ctx.moveTo(X(v), Y(L.y0)); ctx.lineTo(X(v), Y(L.y1)); }); ctx.stroke(); });
+  }
+  ctx.restore();
 }

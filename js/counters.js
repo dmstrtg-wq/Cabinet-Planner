@@ -33,10 +33,12 @@ function projectCounter(p) {
   return { material: 'quartz', crown: false, lightRail: false, backsplash: 'none', riser: 'none', ...((p && p.countertop) || {}) };
 }
 // Riser: a flat board on top of the cabinets that lifts the crown toward the ceiling.
-// 'none', a height in inches ('2', '3', '4', '6'), or 'ceiling' (whatever it takes to reach it).
+// 'none', a height in inches ('2', '3', '4', '6', or any typed height), or 'ceiling' (whatever it
+// takes to reach it). crownLap: the crown is laid over the face of the riser, their tops level (how
+// it's built). Without it the crown sits on top of the riser, as jobs saved before 2026-12-30 have it.
 const RISER_CHOICES = ['none', '2', '3', '4', '6', 'ceiling'];
 function riserHeight(ct, r, top) {
-  if (ct.riser === 'ceiling') return Math.max(0, (r.ceilingHeight || 96) - top - (ct.crown ? CROWN_H : 0));
+  if (ct.riser === 'ceiling') return Math.max(0, (r.ceilingHeight || 96) - top - (ct.crown && !ct.crownLap ? CROWN_H : 0));
   const h = parseFloat(ct.riser); return h > 0 ? h : 0;
 }
 // Where crown and risers go: along the upper runs, and on top of tall cabinets (pantries,
@@ -47,9 +49,10 @@ function crownRuns(r) { return [...upperRuns(r), ...tallRuns(r)]; }
 function runTrim(ct, r, run) {
   const ceiling = r.ceilingHeight || 96;
   const rise = Math.min(riserHeight(ct, r, run.top), Math.max(0, ceiling - run.top)), ext = ct.crown ? CROWN_PROJ : 0;
+  const crownBottom = run.top + (ct.crownLap ? Math.max(0, rise - CROWN_H) : rise);
   return {
-    rise, crownBottom: run.top + rise,
-    crownFits: run.top + rise + CROWN_H <= ceiling + 0.01,     // (a cabinet up to the ceiling has no room for crown)
+    rise, crownBottom, lapped: !!(ct.crown && ct.crownLap && rise > 0.01),
+    crownFits: crownBottom + CROWN_H <= ceiling + 0.01,     // (a cabinet up to the ceiling has no room for crown)
     riserA: run.a - (run.startFree ? END_PANEL_T : 0), riserB: run.b + (run.endFree ? END_PANEL_T : 0),
     crownA: run.a - (run.startFree ? END_PANEL_T + ext : 0), crownB: run.b + (run.endFree ? END_PANEL_T + ext : 0),
   };
@@ -72,7 +75,20 @@ function vanityBowls(v) {
   if (v.sinks === 2 && w >= 47.9) { const half = w / 2; return [{ offset: a + half / 2 - 11, width: 22 }, { offset: a + half + half / 2 - 11, width: 22 }]; }
   return [{ offset: a + w / 2 - 11, width: 22 }];
 }
-function hasToeKick(cab) { return (COUNTER_CAB_TYPES.includes(cab.type) && !isEndPanel(cab.type)) || TALL_TYPES.includes(cab.type) || ['mediaBase', 'bench'].includes(cab.type) || isFloorFiller(cab); }
+function hasToeKick(cab) { return !toTheFloor(cab) && ((COUNTER_CAB_TYPES.includes(cab.type) && !isEndPanel(cab.type)) || TALL_TYPES.includes(cab.type) || ['mediaBase', 'bench'].includes(cab.type) || isFloorFiller(cab)); }
+// How a piece meets the floor (Dan, 2026-12-30). A filler can run down to the floor in line with
+// the doors, plain or as a fluted leg; a base cabinet can get legs at its front corners with the
+// toe space open between them, or a flush board all the way down (furniture look). Not set = toe kick.
+const FLOOR_LOOKS = {
+  filler:  { plain: 'To the floor, plain', fluted: 'To the floor, fluted leg' },
+  cabinet: { legs: 'Legs at the corners', solid: 'Framed to the floor' },
+};
+const FLOOR_LOOK_CABS = ['base', 'baseFullDoor', 'sink', 'drawerBase', 'mwDrawerBase', 'vanity', 'mediaBase'];
+const FLOOR_LEG_W = 3, FLUTED_FACE = 0.9;                       // (a fluted leg stands a hair proud of the doors, still under the counter's edge)
+function floorLookKind(cab) { return isFiller(cab.type) ? (itemVerticalRange(cab)[0] < 0.01 ? 'filler' : null) : FLOOR_LOOK_CABS.includes(cab.type) ? 'cabinet' : null; }
+function floorLook(cab) { const k = cab.floorLook && floorLookKind(cab); return k && FLOOR_LOOKS[k][cab.floorLook] ? cab.floorLook : null; }
+function toTheFloor(cab) { return ['plain', 'fluted', 'solid'].includes(floorLook(cab)); }   // no toe kick at all
+function floorLookText(cab) { return { plain: 'runs to the floor', fluted: 'fluted leg to the floor', legs: 'legs at the front corners', solid: 'framed to the floor' }[floorLook(cab)] || ''; }
 function roomWalls(r) {
   const o = roomOutline(r); if (o) return o.walls.map(w => w.id);   // room model v2 (open sides too: cabinets can stand along them)
   return ['north', 'south', 'east', 'west', ...(getLShapeData(r) ? ['step1', 'step2'] : [])];
@@ -383,8 +399,8 @@ function buildCountersAndTrim3D(r, p) {
     };
     crownRuns(r).forEach(run => {
       const t = runTrim(ct, r, run);
-      if (t.rise > 0.01) strip(run, t.riserA, t.riserB, run.depth + FRONT_T, run.top, t.rise, riserMat, 'r', true);
-      if (ct.crown && t.crownFits) strip(run, t.crownA, t.crownB, run.depth + FRONT_T + CROWN_PROJ, t.crownBottom, CROWN_H, mat, 'c', false);
+      if (t.rise > 0.01) strip(run, t.riserA, t.riserB, run.depth + FRONT_T, run.top, t.rise - (t.lapped ? 0.1 : 0), riserMat, 'r', true);   // (its top tucked just under a lapped crown's)
+      if (ct.crown && t.crownFits) strip(run, t.crownA, t.crownB, run.depth + FRONT_T + CROWN_PROJ, t.crownBottom, CROWN_H, mat, 'c', t.lapped);
     });
   }
   if (layers.uppers && ct.lightRail) {
@@ -573,11 +589,51 @@ function renderFinishSwatches(elId, pickerId, target, presets, current) {
   el.innerHTML = (presets || []).map(([label, hex]) =>
     `<button type="button" class="fin-swatch${hex.toLowerCase() === String(current).toLowerCase() ? ' active' : ''}" style="background:${hex}" title="${escHtml(label)}" aria-label="${escHtml(label)}" onclick="finishColor('${target}', '${hex}')"></button>`).join('');
 }
+let _riserCustom = false;   // "Custom height" is picked, even while the number matches a listed one
+function hasRiser(ct) { return !!ct.riser && ct.riser !== 'none'; }
 function setCountertop(key, value) {
   const p = activeProj(); if (!p) return;
-  p.countertop = { ...projectCounter(p), [key]: value };
+  const was = projectCounter(p), next = { ...was, [key]: value };
+  // Crown over a riser is laid over its face. A job that already had both keeps the look (and the
+  // riser height) it was quoted with until someone ticks the box.
+  if ((key === 'crown' || key === 'riser') && was.crownLap == null && !(was.crown && hasRiser(was))) next.crownLap = true;
+  p.countertop = next;
   persist(); syncCountertopPanel();
   renderAll(); if (state.viewMode === '3d') renderIsometric();
+}
+// The riser menu, in the side panel and in the pop-up you get by double-clicking the trim
+function riserMenuValue(ct) { const v = String(ct.riser || 'none'); return !hasRiser(ct) ? 'none' : v !== 'ceiling' && (_riserCustom || !RISER_CHOICES.includes(v)) ? 'custom' : v; }
+function setRiserChoice(v) {
+  const p = activeProj(); if (!p) return;
+  _riserCustom = v === 'custom';
+  const now = parseFloat(projectCounter(p).riser);
+  setCountertop('riser', v === 'custom' ? String(now > 0 ? now : 5) : v);
+}
+function setRiserHeight(text) {           // a typed height, to the nearest 1/8"
+  const p = activeProj(); if (!p) return;
+  const n = parseInches(text); _riserCustom = true;
+  if (!(n > 0)) { syncCountertopPanel(); return; }
+  setCountertop('riser', String(Math.min(48, Math.max(0.5, Math.round(n * 8) / 8))));
+}
+// What the crown and riser do together, in words
+function trimHint(p, r) {
+  const ct = projectCounter(p); if (!hasRiser(ct)) return '';
+  const runs = r ? crownRuns(r).map(run => ({ run, t: runTrim(ct, r, run) })) : [];
+  if (ct.crown && runs.some(x => !x.t.crownFits && x.run.top + CROWN_H <= (r.ceilingHeight || 96))) return 'There is no room for the crown above a riser this tall, so some cabinets have none.';
+  if (ct.riser !== 'ceiling' && runs.some(x => x.t.rise < parseFloat(ct.riser) - 0.01)) return 'The riser stops at the ceiling.';
+  if (!ct.crown || !ct.crownLap || ct.riser === 'ceiling') return '';
+  const show = parseFloat(ct.riser) - CROWN_H;
+  return show > 0.01 ? `The crown covers the top ${fmtFrac(CROWN_H)} of the riser, so ${fmtFrac(show)} shows below it.` : `The crown covers the whole riser. Choose more than ${fmtFrac(CROWN_H)} to see some of it.`;
+}
+// Is this spot on a wall's elevation (inches along the wall, inches off the floor) on the riser or crown?
+function trimAt(r, p, wall, along, height) {
+  const ct = projectCounter(p);
+  return layers.uppers && (ct.crown || hasRiser(ct)) && crownRuns(r).some(run => {
+    if (run.wall !== wall) return false;
+    const t = runTrim(ct, r, run), crown = ct.crown && t.crownFits;
+    const top = Math.max(run.top + t.rise, crown ? t.crownBottom + CROWN_H : 0);
+    return top > run.top && height >= run.top && height <= top && along >= (crown ? t.crownA : t.riserA) && along <= (crown ? t.crownB : t.riserB);
+  });
 }
 function syncCountertopPanel() {
   const p = activeProj(); if (!p) return;
@@ -589,7 +645,12 @@ function syncCountertopPanel() {
   if (bsRow) bsRow.style.display = bk === 'subway' || bk === 'painted' ? '' : 'none';
   if (bk === 'subway' || bk === 'painted') renderFinishSwatches('bs-swatches', 'bs-color', 'backsplash', BACKSPLASH_COLOR_PRESETS[bk], backsplashColor(ct));
   const cr = document.getElementById('ct-crown'); if (cr) cr.checked = !!ct.crown;
-  const rs = document.getElementById('ct-riser'); if (rs) rs.value = RISER_CHOICES.includes(String(ct.riser)) ? String(ct.riser) : 'none';
+  const rs = document.getElementById('ct-riser'); if (rs) rs.value = riserMenuValue(ct);
+  const show = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; };
+  show('ct-riser-h-row', riserMenuValue(ct) === 'custom'); show('ct-lap-row', ct.crown && hasRiser(ct));
+  const rh = document.getElementById('ct-riser-h'); if (rh) rh.value = hasRiser(ct) && ct.riser !== 'ceiling' ? fmtFrac(parseFloat(ct.riser)).replace('"', '') : '';
+  const lap = document.getElementById('ct-crownlap'); if (lap) lap.checked = !!ct.crownLap;
+  const th = document.getElementById('ct-trim-hint'); if (th) { th.textContent = [trimHint(p, activeRoom()), hasRiser(ct) || ct.crown ? 'You can also double-click the trim in the Elevation view.' : ''].filter(Boolean).join(' '); }
   const lr = document.getElementById('ct-lightrail'); if (lr) lr.checked = !!ct.lightRail;
   // Say so when the chosen backsplash has nowhere to go, or isn't visible in this view
   const bh = document.getElementById('bs-hint'), rm = activeRoom();

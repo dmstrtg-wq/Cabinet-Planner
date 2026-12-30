@@ -295,6 +295,8 @@ function paletteEntries() {
       code: def.abbr + (w >= 1 ? w : ''),   // fillers: FL3 / FL6 are just starting sizes
       label: def.sizeLabel ? def.sizeLabel(w) : `${def.label} ${w >= 1 ? w + '"' : ''}`.trim(),
     }));
+    // A filler that runs to the floor as a fluted leg, beside a sink base or at the end of a run
+    if (type === 'filler3') out.push({ cat: cat.id, type, width: 3, isCab, color: def.color, floorLook: 'fluted', code: 'LEG3', label: 'Decorative leg 3" (filler to the floor)' });
   }));
   return out;
 }
@@ -303,7 +305,7 @@ function renderPalette() {
   const q = (document.getElementById('palette-search')?.value || '').trim().toLowerCase();
   const words = q.split(/\s+/).filter(Boolean);
   const hit = e => words.every(wd => (e.code + ' ' + e.label + ' ' + e.type).toLowerCase().replace('refrigerator', 'refrigerator fridge').includes(wd));
-  const seen = new Set(), once = e => { const k = e.type + '|' + e.width + '|' + (e.depth || ''); return !seen.has(k) && !!seen.add(k); };   // "All": each piece once
+  const seen = new Set(), once = e => { const k = e.type + '|' + e.width + '|' + (e.depth || '') + (e.floorLook || ''); return !seen.has(k) && !!seen.add(k); };   // "All": each piece once
   const inGroup = g => e => (g === 'cab') === !!e.isCab;
   const list = paletteEntries().filter(e => inGroup(paletteGroup)(e) && (paletteCategory === 'all' ? once(e) : e.cat === paletteCategory) && hit(e));
   document.querySelectorAll('#palette-cats [data-cat]').forEach(b => { b.hidden = !PALETTE_GROUP_CATS[paletteGroup].includes(b.dataset.cat); });
@@ -347,7 +349,7 @@ function makePaletteItem(entry, wall, offset) {
     const cat = CATALOG[entry.type], upper = entry.type === 'wall' || entry.type === 'diagWall';
     return { id: uid(), type: entry.type, wall, width: entry.width, height: defaultCabHeight(entry.type, r),
       depth: entry.type === 'diagWall' ? 12 : cat.depth, note: '', offset,
-      wallBottom: upper || entry.type === 'wallPanel' ? 54 : isFiller(entry.type) || isEndPanel(entry.type) ? 0 : null, glassDoors: false, styleOverride: null, itemNum: null };
+      wallBottom: upper || entry.type === 'wallPanel' ? 54 : isFiller(entry.type) || isEndPanel(entry.type) ? 0 : null, glassDoors: false, styleOverride: null, itemNum: null, ...(entry.floorLook ? { floorLook: entry.floorLook } : {}) };
   }
   const acat = APPLIANCES[entry.type];
   return { id: uid(), type: entry.type, wall, width: entry.width, height: acat.height, note: '', offset,
@@ -435,7 +437,7 @@ function elevPlacement(entry, clientX, clientY) {
   if (isFiller(item.type)) {
     // In the elevation a filler goes at the height you drop it: up in the upper run or on the floor
     const h = (g.originY - ((clientY - c.top) / z)) / g.scale;
-    if (h > 50) { item.wallBottom = 54; item.height = defaultCabHeight('wall', r); item.depth = 12; }
+    if (h > 50 && !entry.floorLook) { item.wallBottom = 54; item.height = defaultCabHeight('wall', r); item.depth = 12; }
   }
   fitFillerToGap(r, item, x);
   if (!item._fitted) item.offset = snapPlacementOffset(r, item, x - item.width / 2);

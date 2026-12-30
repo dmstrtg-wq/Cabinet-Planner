@@ -67,6 +67,7 @@ project
 ├─ customer, phone, company, address, city, state, type, notes
 ├─ style         door-style code for the whole project, default 'AW'
 ├─ createdAt     ms timestamp
+├─ countertop    finishes + trim: crown, riser ('none' | inches | 'ceiling'), crownLap (crown laid over the riser), lightRail
 ├─ status        'Lead' | 'Quoted' | 'Ordered' | 'Installing' | 'Complete'
 ├─ activityLog[] { id, type, text, createdAt, user }
 ├─ jobCosts[]    { label, amount }            e.g. Labor, Demo/Removal, Incidentals
@@ -83,6 +84,7 @@ project
       ├─ ceilingHeight   inches (default 96)
       ├─ cabinets[]  { id, type, wall, width, height, depth, offset, wallBottom,
       │                glassDoors, styleOverride, note, itemNum }
+      │                floorLook: 'plain'|'fluted' (floor fillers), 'legs'|'solid' (bases); missing = toe kick
       ├─ appliances[] { id, type, wall, width, height, offset, customElevBottom,
       │                 price, note, itemNum }
       ├─ openings[]  { id, type:'door'|'window'|'sink-loc'|'arch', wall, width,

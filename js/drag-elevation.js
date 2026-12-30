@@ -58,6 +58,11 @@
     return null;
   }
 
+  // On the riser or crown above the cabinets?
+  function onTrim(mx, my, { r, wall, scale, WX, WY, WW, WH }) {
+    return !READ_ONLY && trimAt(r, activeProj(), wall, (wallFlipped(r, wall) ? WX + WW - mx : mx - WX) / scale, (WY + WH - my) / scale);
+  }
+
   const canvas  = document.getElementById('elevation-plan');
   const tooltip = document.getElementById('drag-tooltip');
 
@@ -67,6 +72,7 @@
     const rect = canvas.getBoundingClientRect();
     const ze = vpState.elev.zoom;
     const hit  = hitTestElevCab((e.clientX-rect.left)/ze, (e.clientY-rect.top)/ze, info);
+    if ((!hit || hit._opening) && onTrim((e.clientX-rect.left)/ze, (e.clientY-rect.top)/ze, info)) { e.preventDefault(); openTrimPopover(e.clientX, e.clientY); return; }
     if (!hit) return;
     e.preventDefault();
     if (hit._opening) { openOpeningPopover((info.r.openings || []).find(o => o.id === hit.id), e.clientX, e.clientY); return; }
@@ -175,6 +181,12 @@
       const rect = canvas.getBoundingClientRect(); const t = e.touches[0];
       const ze = vpState.elev.zoom;
       const cab = hitTestElevCab((t.clientX-rect.left)/ze, (t.clientY-rect.top)/ze, info);
+
+      // Double-tap the riser or crown to edit it
+      if ((!cab || cab._opening) && onTrim((t.clientX-rect.left)/ze, (t.clientY-rect.top)/ze, info)) {
+        if (Date.now() - elvLastTapTime < 350 && elvLastTapId === 'trim') { elvLastTapTime = 0; elvLastTapId = null; openTrimPopover(t.clientX, t.clientY); e.preventDefault(); return; }
+        elvLastTapTime = Date.now(); elvLastTapId = 'trim';
+      }
 
       // No cabinet hit → single-finger pan
       if (!cab) {

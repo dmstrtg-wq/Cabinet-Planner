@@ -21,7 +21,7 @@ function floorObstacles(r) {
   const holes = [];
   r.cabinets.forEach(c => {
     if (!CATALOG[c.type] || isIslandWall(c.wall) || itemVerticalRange(c)[0] > 1) return;       // uppers, floating pieces
-    const toe = isEndPanel(c.type) ? 0 : TOE_RECESS;                                         // flooring runs in to the toe kick
+    const toe = isEndPanel(c.type) || toTheFloor(c) ? 0 : TOE_RECESS;                        // flooring runs in to the toe kick
     const ci = cornerInfo(r, c);
     if (ci) { const L = Math.max(1, ci.leg - toe); holes.push(shapePts(cornerBox(ci, 0, ci.S, 0, L)), shapePts(cornerBox(ci, 0, L, 0, ci.S))); return; }
     const f = wallFrame(r, c.wall); if (!f) return;
@@ -34,7 +34,7 @@ function floorObstacles(r) {
   });
   const under = [];
   (r.islands || []).forEach(isl => {
-    const on = islandItems(r, isl), t = sd => on.some(i => CATALOG[i.type] && i.wall === islandWallId(isl, sd)) ? TOE_RECESS : 0;
+    const on = islandItems(r, isl), t = sd => on.some(i => CATALOG[i.type] && i.wall === islandWallId(isl, sd) && !toTheFloor(i)) ? TOE_RECESS : 0;
     const x0 = isl.x + t('w'), x1 = isl.x + isl.width - t('e'), y0 = isl.y + t('n'), y1 = isl.y + isl.depth - t('s');
     if (x1 > x0 && y1 > y0) holes.push([[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(q => islandToRoom(isl, q[0], q[1])));
     on.filter(i => APPLIANCES[i.type] && !APPLIANCES[i.type].wallMount && itemVerticalRange(i)[0] < 1)   // a dishwasher in the island

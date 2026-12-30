@@ -818,6 +818,15 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] Make a cabinet or appliance wider so it would cover a door: it isn't changed.
 - [ ] In an older job where an opening is already behind a cabinet, it can still be dragged out or removed.
 
+### Crown over the riser, custom riser height, legs to the floor (built 2026-12-30, push only)
+- [ ] Finishes, Crown & trim: turn on crown and a riser. The crown lies over the face of the riser (3D, elevation, PDF). "Crown overlaps the riser" switches it.
+- [ ] A job that already had both keeps the crown on top of the riser until that box is ticked. Ticking it on a "to the ceiling" riser makes the riser 3" taller, so check a typed riser price on the quote.
+- [ ] "Custom riser height" takes any height (4 1/2). Double-click the riser or crown in the elevation to change it there. The quote and order list use the new height.
+- [ ] Add, Cabinets, search "leg": LEG3 drops beside a sink base as a fluted leg to the floor.
+- [ ] Double-click a filler on the floor: "At the floor" offers toe kick, plain to the floor, or fluted leg.
+- [ ] Double-click a sink or other base: "At the floor" offers toe kick, legs at the corners, or framed to the floor.
+- [ ] The order list, quote PDF and itemized share link name the leg or framed base. Legs and framed bases add no price of their own.
+
 ## Design rules pass (2026-12-29)
 
 - [ ] The home page, Find a Pro and Contact pages show the logo colors, on a computer and a phone.

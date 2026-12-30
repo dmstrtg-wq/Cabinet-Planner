@@ -418,7 +418,7 @@ async function buildExportPackage(btn, sizeKey, inc) {
         cabRows.push([String(c.itemNum || ''),
           (cat ? cat.label : c.type) + (c.styleOverride ? ` [${c.styleOverride}]` : '') + (c.glassDoors ? ' + Glass' : '')
             + (c.trash ? ` + trash pull-out (${c.trash === 'double' ? 'trash + recycle' : 'single'})` : '')
-            + (c.wallOffset ? ` (out ${fmtFrac(c.wallOffset)} from wall)` : '') + (c._casingFor ? ` — ${c.note}` : ''),
+            + (c.wallOffset ? ` (out ${fmtFrac(c.wallOffset)} from wall)` : '') + (floorLook(c) ? ` (${floorLookText(c)})` : '') + (c._casingFor ? ` — ${c.note}` : ''),
           `${fmtFrac(c.width)}W × ${fmtFrac(c.height)}H × ${c.depth}"D`, wallName(c.wall), priceCell(cabinetPrice(c))]);
       });
     });

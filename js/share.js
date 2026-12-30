@@ -103,7 +103,7 @@ function shareSnapshot(p, showPrices) {
     quote = { label, total: T.total, tax: T.tax, taxPct: getTax() * 100, asOf: new Date().toISOString(), unpriced: T.unpriced };
     if (showPrices === 'full') {
       quote.rooms = p.rooms.map(r => ({ name: r.name,
-        cabinets: quoteCabinets(r).map(c => { const pr = cabinetPrice(c); return { n: c.itemNum || '', label: (CATALOG[c.type] || {}).label + (c.glassDoors ? ' + glass doors' : '') + (c.trash ? ' + trash pull-out' : ''), size: `${fmtFrac(c.width)}W × ${fmtFrac(c.height)}H × ${c.depth}"D`, price: pr }; }),
+        cabinets: quoteCabinets(r).map(c => { const pr = cabinetPrice(c); return { n: c.itemNum || '', label: (CATALOG[c.type] || {}).label + (c.glassDoors ? ' + glass doors' : '') + (c.trash ? ' + trash pull-out' : '') + (floorLook(c) ? ', ' + floorLookText(c) : ''), size: `${fmtFrac(c.width)}W × ${fmtFrac(c.height)}H × ${c.depth}"D`, price: pr }; }),
         appliances: (r.appliances || []).filter(a => appliancePrice(a) > 0 && !(APPLIANCES[a.type] || {}).decor).map(a => ({ n: a.itemNum || '', label: ((APPLIANCES[a.type] || {}).label || a.type) + (isWoodHood(a) ? `, ${woodHoodStyle(a).label.toLowerCase()}` : ''), price: appliancePrice(a) })),
       })).filter(r => r.cabinets.length || r.appliances.length);
       quote.hardware = hardwareQuoteLines(p).map(l => ({ label: l.label, qty: l.qty, total: l.total }));
