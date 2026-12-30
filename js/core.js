@@ -277,7 +277,34 @@ const HOME_PRO = (new URLSearchParams(location.search).get('pro') || '').toLower
 // Also runs like the demo (no login), with every edit switched off (READ_ONLY) and nothing saved.
 const SHARE_TOKEN = (new URLSearchParams(location.search).get('share') || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64) || null;
 const READ_ONLY = !!SHARE_TOKEN;
+// Inside a dealer's own website (embed.html sets this before anything runs). Always homeowner mode.
+const EMBED = (HOME_PRO && window.MCP_EMBED) || null;
 const IS_DEMO = new URLSearchParams(location.search).get('demo') === '1' || !!HOME_PRO || !!SHARE_TOKEN;
+// Yes/no question, or a text question when `value` is given (null = cancelled). Browsers block
+// confirm(), prompt() and alert() in a frame on another website, so there we draw our own.
+function askUser(msg, value) {
+  if (!EMBED) return Promise.resolve(value === undefined ? confirm(msg) : prompt(msg, value));
+  return embedDialog(msg, value === undefined ? 'confirm' : 'prompt', value);
+}
+function embedDialog(msg, kind, value) {
+  return new Promise(done => {
+    const d = document.createElement('dialog');
+    d.className = 'embed-dialog';
+    const p = document.createElement('p'); p.textContent = msg; d.append(p);
+    let input = null;
+    if (kind === 'prompt') { input = document.createElement('input'); input.type = 'text'; input.value = value || ''; input.setAttribute('aria-label', msg); d.append(input); }
+    const row = document.createElement('div'); row.className = 'modal-footer';
+    const button = (text, cls, act) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = text; b.onclick = act; row.append(b); return b; };
+    const end = v => { d.close(); d.remove(); done(v); };
+    if (kind !== 'alert') button('Cancel', 'btn-secondary', () => end(input ? null : false));
+    const ok = button('OK', 'btn-primary', () => end(input ? input.value : true));
+    d.addEventListener('cancel', e => { e.preventDefault(); end(input ? null : false); });
+    if (input) input.addEventListener('keydown', e => { if (e.key === 'Enter') ok.click(); });
+    d.addEventListener('keydown', e => e.stopPropagation());   // not the planner's shortcuts
+    d.append(row); document.body.append(d); d.showModal(); (input || ok).focus();
+  });
+}
+if (EMBED) window.alert = msg => { embedDialog(String(msg), 'alert'); };
 function demoGate(action) {
   // Returns true if allowed, false + shows upgrade modal if blocked
   if (!IS_DEMO) return true;
@@ -398,7 +425,11 @@ function showApp() {
   document.getElementById('login-screen').classList.add('hidden');
   document.getElementById('app-root').classList.remove('hidden');
   document.getElementById('user-email').textContent = currentUser ? currentUser.email : 'demo@mycabinetplanner.com';
-  if (HOME_PRO) { document.body.classList.add('demo-mode', 'home-mode'); return; }
+  if (HOME_PRO) {
+    document.body.classList.add('demo-mode', 'home-mode');
+    if (EMBED) document.body.classList.add('embed-mode', 'sb-collapsed');   // the company's own site is around it already
+    return;
+  }
   if (SHARE_TOKEN) { document.body.classList.add('demo-mode', 'share-mode'); return; }
   if (IS_DEMO) {
     document.body.classList.add('demo-mode');

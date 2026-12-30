@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Preview your website planner — My Cabinet Planner</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+/* A plain stand-in for the dealer's own website, so it doesn't use our fonts or colors on purpose */
+*{box-sizing:border-box;}
+body{margin:0;font-family:Georgia,'Times New Roman',serif;color:#1f2933;background:#fff;line-height:1.6;}
+.note{background:#0d223c;color:#fff;padding:12px 6%;font-family:Impact,'Anton',sans-serif;letter-spacing:0.03em;font-size:15px;}
+.top{padding:22px 6%;border-bottom:1px solid #ddd;font-size:22px;}
+main{max-width:1160px;margin:0 auto;padding:40px 24px 80px;}
+h1{font-size:34px;line-height:1.2;font-weight:normal;margin:0 0 10px;}
+p{font-size:18px;max-width:680px;margin:0 0 24px;}
+</style>
+</head>
+<body>
+<div class="note">This is a preview on a sample page. Only the planner is real, and designs you send from here go to your Leads tab.</div>
+<div class="top">Your Company</div>
+<main>
+  <h1>Kitchens and cabinets</h1>
+  <p>This text stands in for your own page. The planner sits wherever you paste the code.</p>
+  <div id="spot"></div>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), d = document.createElement('div');
+  d.setAttribute('data-cabinet-planner', q.get('pro') || '');
+  d.setAttribute('data-show', q.get('show') === 'page' ? 'page' : 'button');
+  if (/^#[0-9a-f]{6}$/i.test(q.get('color') || '')) d.setAttribute('data-color', q.get('color'));
+  document.getElementById('spot').append(d);
+})();
+</script>
+<script async src="/embed.js"></script>
+</body>
+</html>

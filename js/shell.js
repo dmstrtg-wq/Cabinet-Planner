@@ -270,6 +270,8 @@ async function submitProLead() {
     }
   } catch(e) {}
 
+  if (EMBED && EMBED.site) planSummary += (planSummary ? ', ' : '') + 'sent from ' + EMBED.site;
+
   // Thumbnail from the floor-plan canvas (JPEG, ~300px wide)
   let floorPlanDataUrl = null;
   try {
@@ -336,6 +338,7 @@ async function submitProLead() {
   closeModal('modal-pro-lead');
   if (HOME_PRO) {
     const L = HOME_LISTING;
+    embedSent();
     alert(`Sent! ${L.company_name} has your design and will be in touch.` + (L.phone ? `\n\nWant to talk sooner? Call ${L.phone}.` : ''));
   } else alert('Thanks! A cabinet pro will be in touch soon.');
 }

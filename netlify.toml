@@ -52,3 +52,29 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "public, max-age=86400"
+
+# Only the homeowner planner (/embed) may be shown inside other websites. The planner itself
+# and the profile page can't, so nobody can wrap a signed-in account in their own page.
+[[headers]]
+  for = "/app"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/app.html"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/profile"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/profile.html"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self'"
+    X-Frame-Options = "SAMEORIGIN"

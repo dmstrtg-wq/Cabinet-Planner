@@ -668,13 +668,13 @@ body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-s
           </div>
           <div class="card" style="padding:24px;">
             <div id="dl-locked" style="display:none;font-size:13px;color:var(--muted);line-height:1.6;">
-              Put a <strong>“Design your kitchen”</strong> button on your own website. Homeowners design their kitchen with your finishes (no prices shown) and send it straight to your Leads tab, ready for you to open, adjust and quote. Included with the <strong>Gold</strong> plan.
+              Put the planner on your own website. Homeowners design their kitchen with your finishes (no prices shown) and send it straight to your Leads tab, ready for you to open, adjust and quote. Included with the <strong>Gold</strong> plan.
               <div style="margin-top:12px;"><a href="#subscription" class="btn btn-primary" style="font-size:12px;padding:7px 14px;">See Plans</a></div>
             </div>
             <div id="dl-form">
               <label style="display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:6px;">
                 <input type="checkbox" id="dl-on" style="width:18px;height:18px;accent-color:var(--accent);cursor:pointer;">
-                <span style="font-size:14px;font-weight:700;">Turn on my homeowner design link</span>
+                <span style="font-size:14px;font-weight:700;">Turn on my homeowner design link and website planner</span>
               </label>
               <div style="font-size:12px;color:var(--muted);margin:0 0 16px 30px;line-height:1.6;">Homeowners design with your door styles and finishes (they never see your prices) and then send the design to you. It lands in your Leads tab with the whole design attached.</div>
               <div class="form-group"><label>Link name</label>
@@ -687,9 +687,24 @@ body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-s
                 <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><code id="dl-url" style="font-size:12px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 8px;word-break:break-all;"></code>
                   <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px;" onclick="copyDesignLink('url')">Copy link</button>
                   <a id="dl-try" class="btn btn-ghost" style="font-size:12px;padding:6px 12px;" target="_blank" rel="noopener">Try it</a></div>
-                <div style="font-size:12px;font-weight:700;margin:12px 0 6px;">Button for your website <span style="font-weight:400;color:var(--muted);">(paste into your site's HTML)</span></div>
-                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><code id="dl-snippet" style="font-size:11px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:6px 8px;word-break:break-all;max-width:100%;"></code>
-                  <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px;" onclick="copyDesignLink('snippet')">Copy button code</button></div>
+                <div style="font-size:16px;margin:20px 0 4px;">Put the planner on your website</div>
+                <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:12px;">Homeowners design without leaving your site, and the lead shows which website it came from.</div>
+                <div style="display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;margin-bottom:12px;">
+                  <div style="flex:1 1 280px;"><label for="dl-show" style="display:block;font-size:12px;margin-bottom:5px;">How it appears</label>
+                    <select id="dl-show" class="cp-input" style="width:100%;" onchange="renderDesignCode()">
+                      <option value="button">A button that opens the planner full screen</option>
+                      <option value="page">The planner right on the page</option>
+                      <option value="address">A web address, for site builders that ask for one</option>
+                      <option value="link">A plain link that opens in a new tab</option>
+                    </select></div>
+                  <div id="dl-color-wrap"><label for="dl-color" style="display:block;font-size:12px;margin-bottom:5px;">Button color</label>
+                    <input type="color" id="dl-color" value="#1a6690" oninput="renderDesignCode()" style="width:64px;height:40px;padding:3px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;"></div>
+                </div>
+                <code id="dl-snippet" style="display:block;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;font-size:12px;line-height:1.6;background:#fff;border:1px solid var(--border);border-radius:6px;padding:10px 12px;white-space:pre-wrap;word-break:break-all;"></code>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;">
+                  <button class="btn btn-primary" style="font-size:12px;padding:7px 14px;" onclick="copyDesignLink('snippet')">Copy</button>
+                  <a id="dl-preview" class="btn btn-ghost" style="font-size:12px;padding:7px 14px;" target="_blank" rel="noopener">Preview it</a></div>
+                <div id="dl-how" style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:10px;"></div>
               </div>
               <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:14px;">Homeowners see your company name, logo, phone, email and website, plus your finish names and colors. They're refreshed each time you save here. Save again after you change your finishes.</div>
               <button class="btn btn-primary" onclick="saveDesignLink()">Save Design Link</button>
@@ -1435,15 +1450,32 @@ function renderDesignLink() {
     const url = designLinkUrl(l.design_slug);
     document.getElementById('dl-url').textContent = url;
     document.getElementById('dl-try').href = url;
-    document.getElementById('dl-snippet').textContent = designLinkSnippet(url);
+    renderDesignCode();
   }
 }
-function designLinkSnippet(url) {
-  return `<a href="${url}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:#1a6690;color:#fff;border-radius:8px;font-family:sans-serif;font-weight:700;text-decoration:none;">Design your kitchen</a>`;
+// The code (or address) to paste, for each way of putting the planner on a website. See embed.js.
+function renderDesignCode() {
+  const slug = (proListing || {}).design_slug; if (!slug) return;
+  const show = document.getElementById('dl-show').value, color = document.getElementById('dl-color').value, own = show === 'button' || show === 'page';
+  document.getElementById('dl-snippet').textContent =
+    show === 'address' ? `${location.origin}/embed?pro=${encodeURIComponent(slug)}`
+    : show === 'link' ? designLinkSnippet(designLinkUrl(slug), color)
+    : `<div data-cabinet-planner="${slug}" data-show="${show}" data-color="${color}"></div>\n<script async src="${location.origin}/embed.js"><\/script>`;
+  document.getElementById('dl-color-wrap').style.display = show === 'address' ? 'none' : '';
+  const prev = document.getElementById('dl-preview');
+  prev.style.display = own ? '' : 'none';
+  prev.href = `/embed-preview?pro=${encodeURIComponent(slug)}&show=${show}&color=${encodeURIComponent(color)}`;
+  document.getElementById('dl-how').textContent =
+    show === 'address' ? 'Use this when your site builder asks for a web address to embed. Make the box at least 700 pixels tall and as wide as the page.'
+    : show === 'link' ? 'Use this if your site builder does not allow scripts. It opens the planner on our website with your name and logo.'
+    : 'Paste this into a custom HTML or embed code block on your page. On phones, the planner always opens full screen.';
+}
+function designLinkSnippet(url, color) {
+  return `<a href="${url}" target="_blank" rel="noopener" style="display:inline-block;padding:12px 22px;background:${color || '#1a6690'};color:#fff;border-radius:8px;text-decoration:none;">Design your kitchen</a>`;
 }
 async function copyDesignLink(what) {
   const text = document.getElementById(what === 'url' ? 'dl-url' : 'dl-snippet').textContent;
-  try { await navigator.clipboard.writeText(text); showToast(what === 'url' ? 'Link copied.' : 'Button code copied.'); }
+  try { await navigator.clipboard.writeText(text); showToast('Copied.'); }
   catch (e) { showToast('Copy didn\'t work — select the text and copy it.'); }
 }
 async function saveDesignLink() {

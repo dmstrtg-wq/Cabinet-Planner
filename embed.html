@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Kitchen planner</title>
+</head>
+<body style="margin:0;font-family:Impact,'Anton',sans-serif;letter-spacing:0.03em;color:#0d223c;background:#f8fafc;">
+<p id="embed-msg" role="status" style="padding:80px 24px;text-align:center;font-size:18px;">The planner is loading.</p>
+<script>
+// The planner inside a dealer's own website: /embed?pro=<link name>, loaded in a frame by /embed.js.
+// It is the same page as /app (homeowner mode), minus the cookie banner and Google Analytics:
+// a visitor on someone else's site shouldn't get our banner, so we don't track them there either.
+// Only homeowner mode ever runs here. /app and /profile refuse to load in other sites' frames
+// (netlify.toml), so nobody can wrap a signed-in planner in their own page.
+(function () {
+  var msg = document.getElementById('embed-msg');
+  var slug = (new URLSearchParams(location.search).get('pro') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+  if (!slug) { msg.textContent = 'This planner is missing its link name. Copy the code again from your company settings.'; return; }
+
+  var site = '';   // the website the homeowner is on, shown with the lead
+  try { site = window.self !== window.top && document.referrer ? new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, '').replace(/[^a-z0-9.-]/g, '').slice(0, 80) : ''; } catch (e) { site = ''; }
+  if (site === location.hostname.replace(/^www\./, '')) site = '';
+
+  // Runs before any of the planner's own code
+  function setup() {
+    // Some browsers block saved data in a frame. Keep it in memory then, so the planner still works.
+    function memory() { var m = {}; return { getItem: function (k) { return Object.prototype.hasOwnProperty.call(m, k) ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; }, clear: function () { m = {}; }, key: function (i) { return Object.keys(m)[i] || null; }, get length() { return Object.keys(m).length; } }; }
+    ['localStorage', 'sessionStorage'].forEach(function (name) {
+      try { window[name].setItem('mcp_test', '1'); window[name].removeItem('mcp_test'); }
+      catch (e) { Object.defineProperty(window, name, { value: memory(), configurable: true }); }
+    });
+  }
+
+  fetch('/app', { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (html) {
+    html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, function (tag) {
+      return /termly\.io|googletagmanager|gtag\(["']config/.test(tag) ? '' : tag;
+    });
+    var first = '<script>window.MCP_EMBED=' + JSON.stringify({ site: site }) + ';(' + setup + ')();<\/script>';
+    html = html.replace(/<head>/i, function (h) { return h + first; });
+    document.open(); document.write(html); document.close();
+  }).catch(function () { msg.textContent = 'The planner did not load. Please refresh the page to try again.'; });
+})();
+</script>
+</body>
+</html>

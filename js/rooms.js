@@ -132,9 +132,9 @@ function saveEditProject() {
   p.notes    = document.getElementById('ep-notes').value.trim();
   persist(); closeModal('modal-edit-project'); renderProjectView();
 }
-function deleteProject(id, e) {
+async function deleteProject(id, e) {
   e.stopPropagation();
-  if (!confirm('Delete this project?')) return;
+  if (!await askUser('Delete this project?')) return;
   state.projects = state.projects.filter(p => p.id !== id);
   if (currentUser) {
     db.from('projects').delete().eq('id', id); // fire and forget
@@ -174,11 +174,11 @@ function showProjectMenu(id, e) {
   setTimeout(() => document.addEventListener('click', closeProjectMenu), 0);
 }
 function _fakeEvent() { return { stopPropagation: () => {} }; }
-function renameProject(id) {
+async function renameProject(id) {
   closeProjectMenu();
   const p = state.projects.find(x => x.id === id);
   if (!p) return;
-  const newName = prompt('Rename project:', p.customer);
+  const newName = await askUser('Rename project:', p.customer || '');
   if (newName === null) return; // cancelled
   const trimmed = newName.trim();
   if (!trimmed) { alert('Project name cannot be empty.'); return; }
@@ -337,11 +337,11 @@ function addRoom() {
   if (room._drawing) startRoomDraw(room, prevRoomId);
   if (arShape === 'photo') startRoomFromPhoto(room, PHOTO.file.ar, prevRoomId, false);
 }
-function deleteRoom(roomId) {
+async function deleteRoom(roomId) {
   if (READ_ONLY) return;   // share link: view-only
   const p = activeProj();
   if (!p || p.rooms.length <= 1) { alert('A project must have at least one room.'); return; }
-  if (!confirm('Delete this room and all its cabinets?')) return;
+  if (!await askUser('Delete this room and all its cabinets?')) return;
   p.rooms = p.rooms.filter(r => r.id !== roomId);
   state.activeRoomId = p.rooms[0].id;
   persist(); renderRoomTabs(); renderCabinetList(); renderCanvas();
@@ -1084,6 +1084,7 @@ function confirmNoOverlap(r, item, offset, width) {
   if (covers) { alert(`This would cover the ${(OPENING_LABELS[covers.type] || 'opening').toLowerCase()} on this wall (${fmtFrac(covers.offset || 0)} to ${fmtFrac((covers.offset || 0) + covers.width)} from left). Choose a different spot, or move the ${(OPENING_LABELS[covers.type] || 'opening').toLowerCase()} first.`); return false; }
   const hits = overlappingItems(r, state.activeWall, itemVerticalRange(item), offset, width, null, item.type);
   if (!hits.length) return true;
+  if (EMBED) { alert(`This overlaps ${hits.map(itemLabel).join(', ')} on this wall. Choose a different spot.`); return false; }   // confirm() is blocked there
   return confirm(`This overlaps ${hits.map(itemLabel).join(', ')} on this wall (${offset}" to ${offset + width}" from left).\n\nAdd it anyway?`);
 }
 function nextItemNum(r) {
@@ -1216,7 +1217,7 @@ function removeIsland(id) {
 function dropIsland(r, id) {
   const isl = (r.islands || []).find(i => i.id === id); if (!isl) return false;
   const inside = islandItems(r, isl);
-  if (inside.length && !confirm(`Delete ${isl.label || 'this island'} and the ${inside.length} item${inside.length === 1 ? '' : 's'} built into it?`)) return false;
+  if (inside.length && !EMBED && !confirm(`Delete ${isl.label || 'this island'} and the ${inside.length} item${inside.length === 1 ? '' : 's'} built into it?`)) return false;
   const gone = new Set(inside.map(i => i.id));
   r.cabinets = r.cabinets.filter(c => !gone.has(c.id));
   r.appliances = (r.appliances || []).filter(a => !gone.has(a.id));

@@ -20,10 +20,21 @@ async function homeStart() {
   window.HOME_LISTING = data;
   showApp();
   homeBrand();
+  if (EMBED) embedCredit();
   if (typeof buildStylePanel === 'function') buildStylePanel();   // the company's finishes
   loadProjectsFromLocal();
   if (!state.projects.length) openNewProjectModal();
 }
+
+// On a dealer's own website: a small credit link, and a note to the page around us once a design is sent
+function embedCredit() {
+  const a = document.createElement('a');
+  a.id = 'embed-credit'; a.target = '_blank'; a.rel = 'noopener';
+  a.href = '/?utm_source=dealer_site&utm_medium=embed';
+  a.textContent = 'Powered by My Cabinet Planner';
+  document.body.appendChild(a);
+}
+function embedSent() { try { if (EMBED && window.parent !== window) window.parent.postMessage('mcp-design-sent', '*'); } catch (e) { /* the page around us is gone */ } }
 
 // Link switched off, mistyped, or the company isn't on Gold any more
 function homeClosed() {

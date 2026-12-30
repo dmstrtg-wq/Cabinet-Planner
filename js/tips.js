@@ -128,7 +128,7 @@ const TIP_SETS = {
     { el: 'sec:Find a Pro Listing', tier: 'silver', title: 'Find a Pro listing',
       body: 'Turn on your listing so My Cabinet Planner can send you homeowner leads from your area.' },
     { el: 'sec:Homeowner Design Link', tier: 'gold', title: 'Homeowner design link',
-      body: 'This gives you a "Design your kitchen" button for your website. Homeowners design with your finishes (without seeing prices), and their design lands in your Leads.' },
+      body: 'This puts the planner on your own website, as a button or right on the page. Homeowners design with your finishes (without seeing prices), and their design lands in your Leads.' },
     { el: 'sec:Door Styles / Finishes', title: 'Door styles / finishes',
       body: 'These are the finishes you and your customers pick from. Name them the way your supplier does.' },
   ]},
