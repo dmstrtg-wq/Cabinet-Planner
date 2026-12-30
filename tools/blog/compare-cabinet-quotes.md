@@ -5,12 +5,13 @@ lead: A customer hands you a lower quote and asks why yours costs more. Go throu
 short: The order to check things in when a customer brings you a lower price.
 date: 2026-12-30
 order: 1
-alt: A checklist of six things to compare on two cabinet quotes: the cabinet list, the box, the doors and drawers, the finish, what is left out, and how long the price is good.
+cover: Drawing of two quotes side by side. The second one is missing three lines.
+key: Compare the cabinet lists before you compare the totals.
+key: Check the box, the drawers and the finish, then look for what was left out.
+key: Show the customer the differences, and offer to price yours the same way.
 more: /cabinet-quote-template | Free cabinet quote template
 more: /cabinet-linear-foot-calculator | Cabinet linear foot calculator
 more: /blog/imported-plywood-duties-cabinets | Why cabinets made in the USA may cost more too
-
-[[picture]]
 
 # 1. Is it the same list of cabinets?
 
@@ -56,6 +57,6 @@ A low price that ended last week is not a price. With [the cabinet tariff changi
 
 Do not run down the other company. Put the two quotes side by side and mark what is different. Then try something like this:
 
-"These are two different kitchens. Theirs has 14 cabinets and mine has 16, and mine includes the install. If you would like, I can price mine the same way as theirs, so you can compare them fairly."
+> These are two different kitchens. Theirs has 14 cabinets and mine has 16, and mine includes the install. If you would like, I can price mine the same way as theirs, so you can compare them fairly.
 
 Sometimes the other quote really is the better deal. Say so when it is. People remember who was straight with them.

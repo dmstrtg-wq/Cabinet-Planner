@@ -172,16 +172,3 @@ body.a11y-high-contrast{--ink:#000000;--body:#000000;--muted:#1f2937;--accent:#0
 @media(max-width:700px){.chart{overflow-x:auto;}.chart img{min-width:680px;}.hub{columns:1;}.run{grid-template-columns:1fr 1fr;}.run button{grid-column:1/-1;justify-self:start;}}
 .read .btn-main{color:var(--ink);text-decoration:none;}
 .read .scroll + p{margin-top:20px;}
-
-/* blog (tools/build_blog.py) */
-.posts{list-style:none;}
-.posts li{padding:28px 0;border-bottom:1px solid var(--border);}
-.posts li:first-child{padding-top:0;}
-.posts li:last-child{border-bottom:0;}
-.posts h2{font-size:clamp(25px,3vw,33px);margin-bottom:8px;max-width:820px;}
-.posts li:first-child h2{font-size:clamp(32px,4.6vw,52px);}
-.posts a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px;}
-.posts p{font-size:17px;color:var(--body);max-width:680px;}
-.post .key{color:var(--ink);}
-.post .by{margin-bottom:18px;color:var(--muted);}
-.post .table{max-width:760px;}

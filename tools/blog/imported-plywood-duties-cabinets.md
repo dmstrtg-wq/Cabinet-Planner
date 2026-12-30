@@ -5,6 +5,10 @@ lead: Switching to a cabinet made in the USA sounds like a way around the tariff
 short: New duties on imported plywood sheets can reach cabinets that are built here.
 date: 2026-12-30
 order: 2
+cover: Drawing of a stack of plywood sheets next to an open cabinet box.
+key: New duties on hardwood plywood from China, Indonesia and Vietnam started in November 2026.
+key: Finished kitchen cabinets are not covered, but plywood sheets used to build cabinets here are.
+key: Ask your cabinet maker where their plywood comes from before you count on a price.
 alt: Combined duty deposit rates on imported hardwood plywood for companies without their own rate. Indonesia is about 59%, Vietnam is about 133% and China is about 275%.
 more: /blog/cabinet-tariff-2027 | The cabinet tariff is set to hit 50%
 more: /blog/compare-cabinet-quotes | How to compare two cabinet quotes that do not match

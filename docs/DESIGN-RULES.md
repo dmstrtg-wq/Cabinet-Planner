@@ -28,6 +28,7 @@ Cabinet type colors on the plan, and red, amber and green for problems, are part
 ## Fonts
 
 - **Impact, for everything.** Headings, body text, buttons, form fields, drawings and emails.
+- **One exception: the blog.** The paragraphs, lists, tables and dates in blog posts use Source Sans 3 (Google Fonts), because Impact is tiring to read for a whole article. Blog headings, menus and buttons stay Impact. Dan approved this on 2026-12-30.
 - Phones often do not have Impact, so the font list is always `Impact, 'Anton', sans-serif`. Anton is a free near-match loaded from Google Fonts.
 - Impact has one weight. Do not use bold for emphasis; use size or color. `font-synthesis: none` stops the browser from faking a bold.
 - Add a little letter spacing (0.03em) to small text so it stays readable.

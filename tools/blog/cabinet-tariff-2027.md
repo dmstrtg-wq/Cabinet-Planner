@@ -5,6 +5,10 @@ lead: The tariff on imported kitchen cabinets and vanities is set to go from 25%
 short: What the change from 25% to 50% could add to your cost, and what to do with quotes you already sent.
 date: 2026-12-30
 order: 3
+cover: Drawing of a shipping container on a crane with three cabinets inside.
+key: Imported kitchen cabinets and vanities are set to go from a 25% tariff to 50% on January 1, 2027.
+key: That should add about 20% at most to an imported cabinet's cost, not double it.
+key: Ask your supplier how long they will hold today's price, and put an expiration date on your quotes.
 alt: Two bars show what a $1,000 imported cabinet order costs the importer. With a 25% tariff it is $1,250. With a 50% tariff it is $1,500, which is 20% more.
 more: /blog/imported-plywood-duties-cabinets | Why cabinets made in the USA may cost more too
 more: /cabinet-job-calculator | Cabinet job price calculator
@@ -53,7 +57,7 @@ You can test your own job in the [free job price calculator](/cabinet-job-calcul
 
 Put an expiration date on every quote, and make it no longer than your supplier holds their price. Then add a line like this one, and have your attorney look at it first:
 
-"Cabinet prices are good until the date above. If a tariff or supplier price changes before the order is placed, we will send you a new price to approve."
+> Cabinet prices are good until the date above. If a tariff or supplier price changes before the order is placed, we will send you a new price to approve.
 
 Then call the customers who are close to a yes. You are not pressuring them. You are telling them something they would want to know.
 
