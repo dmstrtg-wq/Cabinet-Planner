@@ -27,7 +27,8 @@ PAGES = ['index.html', 'app.html', 'profile.html', 'contact.html', 'contact-succ
          'kitchen-cabinet-sizes.html', 'base-cabinet-sizes.html', 'wall-cabinet-sizes.html', 'sink-base-cabinet-sizes.html',
          'pantry-cabinet-sizes.html', 'corner-cabinet-sizes.html', 'bathroom-vanity-cabinet-sizes.html',
          'cabinet-linear-foot-calculator.html', 'cabinet-quote-template.html', 'how-to-price-cabinet-installation.html',
-         'how-to-measure-a-kitchen-for-cabinets.html', 'how-to-become-a-cabinet-dealer.html']
+         'how-to-measure-a-kitchen-for-cabinets.html', 'how-to-become-a-cabinet-dealer.html', 'blog/index.html',
+         *sorted('blog/' + f[:-3] + '.html' for f in os.listdir(os.path.join(ROOT, 'tools/blog')) if f.endswith('.md'))]
 LEGAL = ['terms.html', 'privacy.html', 'cookie.html', 'refund.html', 'accessibility.html']
 SKIP_JS = {'owner-styles.js'}
 LT_URL = 'https://api.languagetool.org/v2/check'
