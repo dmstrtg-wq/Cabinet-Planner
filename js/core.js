@@ -459,6 +459,15 @@ function goToListingIfAsked() {
   window.location.href = '/profile#listing';
   return true;
 }
+// The plan buttons on the website send people here with ?plan=silver or gold: once they're signed
+// in (or have just made an account), take them on to that plan in their profile.
+function planAskedFor() { const p = new URLSearchParams(location.search).get('plan'); return ['silver', 'gold'].includes(p) ? p : null; }
+function goToPlanIfAsked() {
+  const plan = planAskedFor();
+  if (!plan) return false;
+  window.location.replace(`/profile?checkout=${plan}`);
+  return true;
+}
 async function handleSignIn() {
   const email    = document.getElementById('login-email').value.trim();
   const password = document.getElementById('login-password').value;
@@ -469,13 +478,14 @@ async function handleSignIn() {
 
   if (authMode === 'signup') {
     btn.disabled = true; btn.textContent = 'Creating account…';
-    const { data, error } = await db.auth.signUp({ email, password });
+    const { data, error } = await db.auth.signUp({ email, password,
+      ...(planAskedFor() ? { options: { emailRedirectTo: `${location.origin}/app?plan=${planAskedFor()}` } } : {}) });   // the confirm email leads back to the plan they chose
     if (error) { err.textContent = error.message; btn.disabled = false; btn.textContent = 'Create Free Account →'; return; }
     if (data.session) {
       // Auto-confirmed (email confirmation disabled in Supabase)
       currentUser = data.user;
       btn.disabled = false;
-      if (goToListingIfAsked()) return;
+      if (goToPlanIfAsked() || goToListingIfAsked()) return;
       showApp();
       await resolveTeamContext();
       await loadAccountData();
@@ -493,13 +503,7 @@ async function handleSignIn() {
   btn.disabled = false; btn.textContent = 'Sign In →';
   if (error) { err.textContent = error.message; return; }
   currentUser = data.user;
-  // If user came from a pricing plan link, send them to profile to subscribe
-  const planParam = new URLSearchParams(location.search).get('plan');
-  if (planParam && ['silver','gold'].includes(planParam)) {
-    window.location.href = `/profile?checkout=${planParam}`;
-    return;
-  }
-  if (goToListingIfAsked()) return;
+  if (goToPlanIfAsked() || goToListingIfAsked()) return;
   showApp();
   await resolveTeamContext();
   await loadAccountData();

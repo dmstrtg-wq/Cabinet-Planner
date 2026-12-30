@@ -42,9 +42,13 @@ exports.handler = async (event) => {
     .from('company_profiles')
     .select('stripe_customer_id')
     .eq('user_id', userId)
-    .single();
+    .maybeSingle();
 
-  if (error || !data?.stripe_customer_id) {
+  if (error) {
+    console.error('Invoice lookup failed:', error.message);
+    return { statusCode: 500, body: JSON.stringify({ error: 'Could not load billing history.' }) };
+  }
+  if (!data?.stripe_customer_id) {
     // No subscription yet — return empty list, not an error
     return {
       statusCode: 200,
@@ -59,12 +63,13 @@ exports.handler = async (event) => {
       limit: 12,
     });
 
-    const invoices = stripeInvoices.map(inv => ({
+    const invoices = stripeInvoices.filter(inv => inv.status !== 'draft').map(inv => ({
       number:  inv.number || inv.id,
       date:    inv.created,           // Unix timestamp
-      amount:  inv.amount_paid / 100, // cents → dollars
+      amount:  (inv.status === 'paid' ? inv.amount_paid : inv.amount_due) / 100, // cents → dollars; an unpaid invoice shows what is owed
       status:  inv.status,            // 'paid', 'open', 'void', 'uncollectible'
       pdf:     inv.invoice_pdf,       // download URL (null if not available)
+      pay:     inv.status === 'open' ? inv.hosted_invoice_url : null, // Stripe's page to pay it
     }));
 
     return {
@@ -74,6 +79,6 @@ exports.handler = async (event) => {
     };
   } catch (err) {
     console.error('Invoice fetch failed:', err.message);
-    return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
+    return { statusCode: 500, body: JSON.stringify({ error: 'Could not load billing history.' }) };
   }
 };

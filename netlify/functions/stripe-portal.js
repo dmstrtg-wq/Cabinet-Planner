@@ -48,19 +48,23 @@ exports.handler = async (event) => {
     .from('company_profiles')
     .select('stripe_customer_id')
     .eq('user_id', userId)
-    .single();
+    .maybeSingle();
 
-  if (error || !data?.stripe_customer_id) {
+  if (error) {
+    console.error('Portal lookup failed:', error.message);
+    return { statusCode: 500, body: JSON.stringify({ error: 'We could not open the billing portal. Please try again in a minute.' }) };
+  }
+  if (!data?.stripe_customer_id) {
     return {
       statusCode: 404,
-      body: JSON.stringify({ error: 'No billing account found. Subscribe first.' }),
+      body: JSON.stringify({ error: 'There is no billing on this account yet.' }),
     };
   }
 
   try {
     const session = await stripe.billingPortal.sessions.create({
       customer: data.stripe_customer_id,
-      return_url: 'https://mycabinetplanner.com/profile',
+      return_url: 'https://mycabinetplanner.com/profile#subscription',
     });
 
     return {
@@ -70,6 +74,6 @@ exports.handler = async (event) => {
     };
   } catch (err) {
     console.error('Portal session creation failed:', err.message);
-    return { statusCode: 500, body: JSON.stringify({ error: err.message }) };
+    return { statusCode: 500, body: JSON.stringify({ error: 'We could not open the billing portal. Please try again in a minute.' }) };
   }
 };

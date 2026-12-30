@@ -212,8 +212,8 @@ function applyTierGates() {
 }
 
 function showTierUpgradePrompt(required, featureName) {
-  const tierLabel = { silver: 'Silver', gold: 'Gold' };
-  const msg = `${featureName} is available on the ${tierLabel[required] || required} plan and above.\n\nYou can upgrade under Subscription in your profile.`;
+  const plans = required === 'gold' ? 'Gold plan' : 'Silver and Gold plans';
+  const msg = `${featureName} is available on the ${plans}.\n\nYou can upgrade under Subscription in your profile.`;
   alert(msg);
 }
 

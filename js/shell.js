@@ -129,6 +129,7 @@ document.addEventListener('keydown', e => {
   const { data: { session } } = await db.auth.getSession();
   if (session) {
     currentUser = session.user;
+    if (!pendingAuthType || pendingAuthType === 'signup') { if (goToPlanIfAsked()) return; }   // not while setting a password from an invite
     if (goToListingIfAsked()) return;
     showApp();
     await resolveTeamContext();

@@ -87,10 +87,46 @@
     display: flex; align-items: center; justify-content: space-between;
     margin-bottom: 14px;
   }
-  .upgrade-row { display: flex; align-items: center; gap: 18px; padding: 18px 22px; flex-wrap: wrap; }
-  .upgrade-row + .upgrade-row { border-top: 1px solid var(--border); }
-  .upgrade-name { font-size: 17px; font-weight: 800; }
-  .upgrade-price { flex: 1; font-size: 15px; color: var(--muted); }
+  /* Plans to choose from: same look as the pricing section on the home page */
+  .plans-title { font-size: 26px; font-weight: 400; margin-bottom: 16px; }
+  .plans { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 20px; align-items: center; }
+  .plan { border-radius: 16px; padding: 28px 26px; }
+  .plan h3 { font-size: 26px; font-weight: 400; }
+  .plan-price { font-size: 44px; line-height: 1.1; margin: 8px 0 10px; }
+  .plan-price span { font-size: 15px; }
+  .plan p { font-size: 15px; line-height: 1.5; margin-bottom: 18px; }
+  .plan ul { list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; font-size: 14.5px; line-height: 1.45; }
+  .plan .plan-btn { font-size: 16px; padding: 13px 24px; }
+  .plan .plan-btn:disabled { opacity: 0.75; cursor: wait; }
+  .plan-silver { background: #fff; border: 1px solid var(--border); }
+  .plan-silver p, .plan-silver li, .plan-silver .plan-price span { color: #475569; }
+  .plan-silver li::marker { color: var(--accent); }
+  .plan-silver .plan-btn { background: var(--accent); color: #fff; }
+  .plan-silver .plan-btn:hover { background: var(--accent-hover); }
+  .plan-gold { background: #0d223c; color: #fff; padding: 36px 34px; }
+  .plan-gold h3 { font-size: 34px; }
+  .plan-gold .plan-price { font-size: 60px; color: #38bdf8; }
+  .plan-gold .plan-price span { color: rgba(255,255,255,0.78); }
+  .plan-gold p { color: rgba(255,255,255,0.88); }
+  .plan-gold li::marker { color: #38bdf8; }
+  .plan-gold .plan-btn { background: #f59e0b; color: #0d223c; }
+  .plan-gold .plan-btn:hover { background: #ffb531; }
+  .plans-one { grid-template-columns: minmax(0,1fr); }
+  .plans-one .plan { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap: 0 40px; }
+  .plans-one .plan ul { grid-column: 2; grid-row: 1 / span 2; margin-bottom: 0; align-self: center; }
+  .plans-one .plan-btn { justify-self: start; align-self: start; }
+  .plans-foot { font-size: 14px; line-height: 1.6; color: #475569; margin-top: 16px; }
+  .sub-line { font-size: 14px; line-height: 1.6; color: #475569; margin: 0; }
+  .sub-line a { color: var(--accent); }
+  .sub-note { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; background: #d9f0fd; color: #0d223c; border-radius: 12px; padding: 16px 20px; font-size: 15px; line-height: 1.5; margin-bottom: 20px; }
+  .sub-note span { flex: 1; min-width: 220px; }
+  @media (max-width: 900px) {
+    .plans, .plans-one .plan { grid-template-columns: minmax(0,1fr); }
+    .plans-one .plan { display: block; }
+    .plans-one .plan ul { margin-bottom: 24px; }
+    .plan-gold { order: -1; }
+  }
+  @media (max-width: 600px) { .plan, .plan-gold { padding: 26px 22px; } .plan .plan-btn { width: 100%; justify-content: center; } }
   .section-title { font-size: 13px; font-weight: 700; color: var(--text); }
   .card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -771,6 +807,7 @@ body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-s
       <!-- SUBSCRIPTION -->
       <div class="tab-panel" data-tab="subscription">
         <div class="tab-title">Subscription</div>
+        <div class="sub-note" id="sub-note" role="status" style="display:none;"></div>
 
         <div class="section">
           <div class="card plan-card">
@@ -786,8 +823,9 @@ body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-s
 
         <!-- Upgrade options — shown when not on Gold -->
         <div class="section" id="upgrade-section">
-          <div class="section-head"><div class="section-title">Upgrade Your Plan</div></div>
-          <div class="card" id="upgrade-cards"></div>
+          <h2 class="plans-title" id="upgrade-title">Choose Your Plan</h2>
+          <div class="plans" id="upgrade-cards"></div>
+          <p class="plans-foot" id="upgrade-foot"></p>
         </div>
       </div>
 
@@ -879,6 +917,18 @@ body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-s
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeCancelModal()">Keep Subscription</button>
       <button class="btn btn-danger-solid" onclick="closeCancelModal(); openBillingPortal();">Continue to Cancel →</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPGRADE MODAL (Silver → Gold: names the exact amount before anything is charged) -->
+<div class="modal-overlay" id="upgrade-modal-overlay">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="upgrade-modal-title">
+    <h3 id="upgrade-modal-title">Upgrade to Gold?</h3>
+    <div id="upgrade-modal-text"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="upgrade-keep-btn" onclick="closeUpgradeModal()">Stay on Silver</button>
+      <button class="btn btn-primary" id="upgrade-confirm-btn" onclick="confirmUpgrade()">Upgrade to Gold</button>
     </div>
   </div>
 </div>
@@ -1178,7 +1228,7 @@ function onEventStartChange() {
   if (!e.value || e.value < s.value) e.value = s.value;
 }
 function openEventModal(id, dateIso) {
-  if (!canAccess('silver')) { showToast('Calendar is available on the Silver plan and above.'); return; }
+  if (!canAccess('silver')) { showToast('The calendar is part of the Silver and Gold plans.'); return; }
   calEditingId = id || null;
   const ev = id ? calEvents.find(e => e.id === id) : null;
   document.getElementById('event-modal-title').textContent = ev ? 'Edit entry' : 'Add to calendar';
@@ -1531,7 +1581,7 @@ async function zipLatLng(zip) {
 async function saveProListing() {
   const statusEl = document.getElementById('pl-save-status');
   if (myTeamRole !== 'owner') { statusEl.style.color = '#b91c1c'; statusEl.textContent = 'Only the account owner can change the listing.'; return; }
-  if (!canListOnFindAPro()) { showToast('Find a Pro listings are available on the Silver plan and above.'); return; }
+  if (!canListOnFindAPro()) { showToast('Find a Pro listings are part of the Silver and Gold plans.'); return; }
   const listed = document.getElementById('pl-listed').checked;
   const zip    = document.getElementById('pl-zip').value.trim();
   const blurb  = document.getElementById('pl-blurb').value.trim();
@@ -1585,103 +1635,225 @@ function showToast(msg) {
 }
 
 /* ── SUBSCRIPTION (live from companyProfile.subscription_tier) ── */
+// The plans' words match the pricing section on the home page (index.html #pricing): change both together.
+// The prices customers pay live in Stripe; the server picks them by plan name.
 const PLAN_META = {
-  free:   { label: 'Free Demo', price: '$0',  priceId: null },
-  silver: { label: 'Silver',    price: '$39', priceId: 'price_1TrNouAO0398J98JsK3PgVu1' },
-  gold:   { label: 'Gold',      price: '$99', priceId: 'price_1TrNpMAO0398J98JdSsS2SIb' },
+  free:   { label: 'Free Demo', price: '$0' },
+  silver: { label: 'Silver',    price: '$39',
+    pitch: 'For a one-person shop. Quote, schedule and track every job in one place.',
+    features: ['Branded PDF quotes with your prices', 'Cloud save with unlimited projects', 'Job pipeline, activity log and calendar',
+      'Find a Pro listing with lead alerts', 'One supplier price list import'] },
+  gold:   { label: 'Gold',      price: '$99',
+    pitch: 'For a growing shop. Bring in more homeowners, get designs approved online and give your whole team access.',
+    features: ['Everything in Silver', "The planner on your own website, with homeowners' designs sent to you as leads",
+      'A 3D link your customer can open and approve', 'Team access with a shared calendar and leads',
+      'Quote versions and a change-order log that shows the dollar difference', 'Unlimited supplier price lists', 'Priority support'] },
 };
 const UPGRADE_ORDER = ['silver','gold'];
+let subStatus = null;        // the subscription as Stripe has it (stripe-plan "status"), once loaded
+let billingBusy = false;     // one checkout or upgrade at a time
 
-async function startCheckoutDirect(priceId, planLabel) {
-  if (!currentUser) return;
-  showToast(`Loading ${planLabel} checkout…`);
+const billDate = sec => new Date(sec * 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const billMoney = (cents, cur) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: (cur || 'usd').toUpperCase() });
+// Paying = there's a Stripe subscription on file. A paid plan without one was set up by hand.
+function hasSubscription() { return !!companyProfile.stripe_subscription_id; }
+
+// Every billing call goes through here: signed in, and always an object back ({ error } at worst)
+async function billingCall(fn, body) {
   try {
-    const res = await fetch('/.netlify/functions/create-checkout-session', {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) return { error: 'Please sign in again.' };
+    const res = await fetch('/.netlify/functions/' + fn, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ priceId, userId: currentUser.id, userEmail: currentUser.email }),
+      headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${session.access_token}` },
+      body: JSON.stringify(body),
     });
-    const { url } = await res.json();
-    if (url) window.location.href = url;
-    else throw new Error();
-  } catch {
-    showToast('Something went wrong — please try again.');
+    const data = await res.json();
+    return res.ok || data.error ? data : { error: 'Something went wrong. Please try again in a minute.' };
+  } catch (e) {
+    return { error: 'We could not reach the payment service. Please check your connection and try again.' };
   }
 }
-async function startCheckout(priceId) {
-  if (!currentUser) return;
-  const btn = event.currentTarget;
-  btn.disabled = true; btn.textContent = 'Loading…';
+
+// The one way in for every "choose this plan" button and link
+async function choosePlan(plan) {
+  if (!currentUser || !PLAN_META[plan] || plan === 'free' || billingBusy) return;
+  if (myTeamRole !== 'owner') { showToast('Only the account owner can change the plan.'); return; }
+  if (canAccess(plan)) { showToast(`Your account already includes ${PLAN_META[plan].label}.`); return; }
+  billingBusy = true;
+  setPlanButtons(plan, hasSubscription() ? 'Checking your price…' : 'Opening checkout…');
+  let leaving = false;
   try {
-    const res = await fetch('/.netlify/functions/create-checkout-session', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ priceId, userId: currentUser.id, userEmail: currentUser.email }),
-    });
-    const { url } = await res.json();
-    if (url) window.location.href = url;
-    else throw new Error();
-  } catch {
-    showToast('Something went wrong — please try again.');
-    btn.disabled = false; btn.textContent = 'Upgrade';
+    if (hasSubscription()) { await openUpgradeModal(plan); return; }
+    const r = await billingCall('create-checkout-session', { plan });
+    if (r.url) { leaving = true; window.location.href = r.url; return; }
+    if (r.change) { await loadSubStatus(); await openUpgradeModal(plan); return; }   // subscribed after all
+    if (r.already) await loadSubStatus();
+    showBillingNote(r.error);
+  } finally {
+    if (!leaving) { billingBusy = false; setPlanButtons(); }
   }
+}
+function setPlanButtons(plan, text) {
+  document.querySelectorAll('#upgrade-cards [data-choose]').forEach(b => {
+    b.disabled = !!plan;
+    b.textContent = plan && b.dataset.choose === plan ? text : b.dataset.label;
+  });
+}
+// A message that stays on the page (a toast is gone before anyone has read a payment problem)
+function showBillingNote(msg, fixCard) {
+  const el = document.getElementById('sub-note');
+  el.style.display = msg ? '' : 'none';
+  el.innerHTML = msg ? `<span>${esc(msg)}</span>${fixCard ? '<button class="btn btn-primary" onclick="openBillingPortal(this)">Update Your Card</button>' : ''}` : '';
+}
+
+/* Upgrading Silver → Gold changes the subscription they already have, so there's only ever one
+   bill. Nothing is charged until they press the button that names the amount. */
+let upgradeQuote = null;
+async function openUpgradeModal(plan) {
+  showBillingNote('');
+  if (plan !== 'gold') { showBillingNote('Your last payment did not go through. Please update your card to get your plan back.', true); return; }
+  const q = await billingCall('stripe-plan', { action: 'preview', plan });
+  if (q.error) { if (q.already || q.checkout) await loadSubStatus(); showBillingNote(q.error, q.fixCard); return; }
+  upgradeQuote = q;
+  const amount = billMoney(q.amountToday, q.currency), next = billDate(q.nextDate);
+  const card = q.card ? `your ${esc(q.card.brand.charAt(0).toUpperCase() + q.card.brand.slice(1))} card ending in ${esc(q.card.last4)}` : 'your card on file';
+  document.getElementById('upgrade-modal-text').innerHTML =
+    `<p>${q.amountToday > 0
+      ? `You pay <strong>${amount}</strong> today, charged to ${card}. That covers the difference between Silver and Gold until ${next}.`
+      : `You pay nothing today. Gold starts right away.`}</p>
+     <p>Starting ${next}, Gold is $99 per month${q.discounted ? ', less any discount on your account' : ''}. It replaces your Silver plan, so you only have one bill.</p>
+     ${q.resumes ? '<p>Your Silver plan was set to end. Upgrading keeps your subscription going until you cancel it.</p>' : ''}`;
+  const btn = document.getElementById('upgrade-confirm-btn');
+  btn.disabled = false;
+  btn.textContent = q.amountToday > 0 ? `Pay ${amount} and Upgrade` : 'Upgrade to Gold';
+  document.getElementById('upgrade-keep-btn').disabled = false;
+  document.getElementById('upgrade-modal-overlay').classList.add('open');
+  document.getElementById('upgrade-keep-btn').focus();
+}
+function closeUpgradeModal() { document.getElementById('upgrade-modal-overlay').classList.remove('open'); upgradeQuote = null; }
+async function confirmUpgrade() {
+  if (!upgradeQuote || billingBusy) return;
+  billingBusy = true;
+  const btn = document.getElementById('upgrade-confirm-btn');
+  btn.disabled = true; btn.textContent = 'Upgrading…';
+  document.getElementById('upgrade-keep-btn').disabled = true;
+  const r = await billingCall('stripe-plan', { action: 'upgrade', plan: 'gold', prorationDate: upgradeQuote.prorationDate, amountToday: upgradeQuote.amountToday });
+  billingBusy = false;
+  closeUpgradeModal();
+  if (r.stale) { showToast(r.error); await choosePlan('gold'); return; }
+  await loadSubStatus();
+  if (r.plan === 'gold') {
+    if (!canAccess('gold')) { companyProfile.subscription_tier = 'gold'; planChanged(); }
+    showToast('You are on Gold now. Thank you!');
+  } else if (canAccess('gold')) showToast('You are on Gold now. Thank you!');   // it went through, only the answer got lost
+  else showBillingNote(r.error, r.fixCard);
+}
+
+// Ask Stripe where the subscription stands, and bring this page in line with the answer
+async function loadSubStatus() {
+  if (myTeamRole !== 'owner') return;
+  const r = await billingCall('stripe-plan', { action: 'status' });
+  if (r.error) return;
+  subStatus = r.subscription;
+  const before = currentTier();
+  // Re-read our own row: the status call saves the plan there when it had changed
+  const { data } = await db.from('company_profiles').select('subscription_tier, stripe_customer_id, stripe_subscription_id').eq('user_id', effectiveOwnerId).maybeSingle();
+  if (data) Object.assign(companyProfile, data);
+  if (currentTier() !== before) planChanged(); else renderSubscription();
+}
+// The plan changed while the page is open: refresh what depends on it
+function planChanged() {
+  renderSubscription();
+  billingLoaded = false;
+  renderCalendar();
+  loadProListing();
+  loadTeamMembers();
+}
+// Back from a finished checkout. Stripe's message to our server can take a few seconds.
+async function finishCheckout() {
+  showBillingNote('Your payment went through. We are turning on your plan now.');
+  for (let i = 0; i < 8; i++) {
+    await loadSubStatus();
+    if (hasSubscription() && currentTier() !== 'free') {
+      showBillingNote('');
+      showToast(`Your ${PLAN_META[currentTier()].label} plan is active. Welcome aboard.`);
+      return;
+    }
+    await new Promise(r => setTimeout(r, 2500));
+  }
+  showBillingNote('Your payment is still being confirmed. Please refresh this page in a minute. You do not need to pay again. If your plan is still not here, contact us and we will turn it on.');
 }
 
 function renderSubscription() {
   const tier = currentTier();
   const meta = PLAN_META[tier] || PLAN_META.free;
+  const paying = hasSubscription();
+  // A paid plan with no Stripe subscription was set by hand (trial companies, owner accounts):
+  // there's nothing to pay, cancel or manage in Stripe.
+  const complimentary = tier !== 'free' && !paying;
+  const problem = paying && (tier === 'free' || (subStatus && subStatus.paymentProblem));
 
   document.getElementById('sub-plan-name').textContent = 'Your plan: ' + meta.label;
-  document.getElementById('sub-price').innerHTML = tier === 'free'
-    ? '<span style="font-size:15px;">Free</span>'
-    : `${meta.price}<span>/mo</span>`;
+  document.getElementById('sub-price').innerHTML = tier === 'free' ? '<span style="font-size:15px;">Free</span>'
+    : complimentary ? '<span style="font-size:15px;">Complimentary</span>' : `${meta.price}<span>/mo</span>`;
 
   const actions = document.getElementById('sub-actions');
-  // A paid plan with no Stripe customer was set by hand (trial companies, owner accounts):
-  // there's nothing to pay, cancel or manage in Stripe — say so instead of offering a portal
-  // that answers "No billing account found".
-  const complimentary = tier !== 'free' && !companyProfile.stripe_customer_id;
-  const cancelLink = document.getElementById('sidebar-cancel-link');
-  if (cancelLink && (complimentary || tier === 'free')) cancelLink.style.display = 'none';   // (team members already have it hidden)
-  if (complimentary) {
-    document.getElementById('sub-price').innerHTML = '<span style="font-size:15px;">Complimentary</span>';
-    actions.innerHTML = `<p style="font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.6;">My Cabinet Planner set up this plan for you, so there's no card on file and nothing to cancel. Questions? <a href="/contact" style="color:var(--accent);font-weight:600;">Contact us</a>.</p>`;
-    const lbl = document.getElementById('billing-card-label'), sub = document.getElementById('billing-card-sub'), btn = document.getElementById('billing-portal-btn');
-    if (lbl) lbl.textContent = 'No billing on this account';
-    if (sub) sub.textContent = 'Your plan was set up by My Cabinet Planner — there\'s no card on file and nothing to pay.';
-    if (btn) btn.style.display = 'none';
-  } else if (tier !== 'free') {
-    actions.innerHTML = `<button class="btn btn-danger" onclick="openCancelModal()">Cancel Subscription</button>`;
-  } else {
-    actions.innerHTML = '';
-  }
+  const line = t => `<p class="sub-line">${t}</p>`;
+  if (complimentary) actions.innerHTML = line(`My Cabinet Planner set up this plan for you, so there's no card on file and nothing to cancel. Questions? <a href="/contact">Contact us</a>.`);
+  else if (problem) actions.innerHTML = line('Your last payment did not go through. Please update your card to keep your plan. Your projects are safe.')
+    + `<div class="plan-actions"><button class="btn btn-primary" onclick="openBillingPortal(this)">Update Your Card</button><button class="btn btn-danger" onclick="openCancelModal()">Cancel Subscription</button></div>`;
+  else if (paying && subStatus && subStatus.ending) actions.innerHTML = line(`Your plan ends on ${billDate(subStatus.endsOn)}, and you won't be charged again. You can keep it going from the billing portal.`)
+    + `<div class="plan-actions"><button class="btn btn-ghost" onclick="openBillingPortal(this)">Keep My Plan</button></div>`;
+  else if (paying) actions.innerHTML = line(subStatus ? `Your plan renews on ${billDate(subStatus.periodEnd)}.` : 'Your plan renews monthly.')
+    + `<div class="plan-actions"><button class="btn btn-danger" onclick="openCancelModal()">Cancel Subscription</button></div>`;
+  else actions.innerHTML = line('Choose a plan below to add quotes, saved projects and job tracking.');
 
-  // Upgrade cards — show plans above current tier
-  const upgradeSection = document.getElementById('upgrade-section');
-  const upgradeCards = document.getElementById('upgrade-cards');
-  const upgrades = UPGRADE_ORDER.filter(t => TIER_RANK[t] > TIER_RANK[tier]);
+  // Billing tab: invoices stay reachable after a cancellation, so this goes by the customer, not the plan
+  const portal = !!companyProfile.stripe_customer_id;
+  document.getElementById('billing-card-label').textContent = portal ? 'Manage your subscription' : 'No billing on this account';
+  document.getElementById('billing-card-sub').textContent = portal ? "Update your card, download invoices or cancel in Stripe's secure portal."
+    : complimentary ? "Your plan was set up by My Cabinet Planner, so there's no card on file and nothing to pay." : "You're on the free demo, so there's no card on file.";
+  document.getElementById('billing-portal-btn').style.display = portal ? '' : 'none';
+  updateCancelLink();
 
-  if (!upgrades.length) {
-    upgradeSection.style.display = 'none';
-  } else {
-    upgradeSection.style.display = '';
-    upgradeCards.innerHTML = upgrades.map(t => {
-      const m = PLAN_META[t];
-      return `
-        <div class="upgrade-row">
-          <div class="upgrade-name">${m.label}</div>
-          <div class="upgrade-price">${m.price}/mo</div>
-          <button class="btn btn-primary" onclick="startCheckout('${m.priceId}')">Upgrade to ${m.label}</button>
-        </div>`;
-    }).join('');
-  }
+  // Plans above the current one. With an unpaid bill, that gets fixed first.
+  const upgrades = problem ? [] : UPGRADE_ORDER.filter(t => TIER_RANK[t] > (TIER_RANK[tier] ?? 0));
+  document.getElementById('upgrade-section').style.display = upgrades.length ? '' : 'none';
+  document.getElementById('upgrade-title').textContent = tier === 'free' ? 'Choose Your Plan' : 'Upgrade to Gold';
+  const cards = document.getElementById('upgrade-cards');
+  cards.className = 'plans' + (upgrades.length === 1 ? ' plans-one' : '');
+  cards.innerHTML = upgrades.map(t => {
+    const m = PLAN_META[t], label = tier === 'free' ? `Get ${m.label}` : `Upgrade to ${m.label}`;
+    return `<div class="plan plan-${t}">
+        <div class="plan-top"><h3>${m.label}</h3><div class="plan-price">${m.price}<span> / month</span></div><p>${m.pitch}</p></div>
+        <ul>${m.features.map(f => `<li>${f}</li>`).join('')}</ul>
+        <button class="btn plan-btn" data-choose="${t}" data-label="${label}" onclick="choosePlan('${t}')">${label}</button>
+      </div>`;
+  }).join('');
+  document.getElementById('upgrade-foot').textContent = tier === 'free'
+    ? 'Plans are billed monthly, and you can cancel anytime from this page. If you have a Founding Dealer code, you can enter it at checkout.'
+    : paying ? 'You will see the exact amount before anything is charged. Today you only pay the difference until your next bill.'
+    : 'Plans are billed monthly, and you can cancel anytime from this page.';
 
   // Overview card
-  const overviewName = document.getElementById('overview-plan-name');
-  const overviewSub  = document.getElementById('overview-plan-sub');
-  if (overviewName) overviewName.textContent = meta.label + ' Plan';
-  if (overviewSub)  overviewSub.textContent  = tier === 'free' ? 'You can upgrade anytime.' : complimentary ? 'This plan is complimentary, so there is no billing.' : 'It renews monthly.';
+  document.getElementById('overview-plan-name').textContent = meta.label + ' Plan';
+  document.getElementById('overview-plan-sub').textContent = problem ? 'Your last payment did not go through. Please update your card.'
+    : tier === 'free' ? 'You can upgrade anytime.' : complimentary ? 'This plan is complimentary, so there is no billing.'
+    : subStatus && subStatus.ending ? `It ends on ${billDate(subStatus.endsOn)}.` : 'It renews monthly.';
 }
+// "Cancel Subscription" in the side menu: only for the owner of an account that is paying
+function updateCancelLink() {
+  document.getElementById('sidebar-cancel-link').style.display = myTeamRole === 'owner' && hasSubscription() && !(subStatus && subStatus.ending) ? '' : 'none';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && upgradeQuote && !billingBusy) closeUpgradeModal(); });
+// Coming back with the browser's Back button can show the page as it was left: free the buttons
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return;
+  billingBusy = false; closeUpgradeModal();
+  const b = document.getElementById('billing-portal-btn'); b.disabled = false; b.textContent = 'Open Billing Portal';
+  if (currentUser) loadSubStatus();
+});
 
 function openCancelModal() { document.getElementById('cancel-modal-overlay').classList.add('open'); }
 function closeCancelModal() { document.getElementById('cancel-modal-overlay').classList.remove('open'); }
@@ -1707,7 +1879,9 @@ async function renderBilling() {
         'Authorization': `Bearer ${session.access_token}`,
       },
     });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     const { invoices } = await res.json();
+    table.style.display = empty.style.display = 'none';
 
     loading.style.display = 'none';
 
@@ -1717,13 +1891,13 @@ async function renderBilling() {
     }
 
     const statusLabel = { paid: 'Paid', open: 'Due', void: 'Void', uncollectible: 'Failed' };
-    const statusColor = { paid: 'green', open: 'var(--accent)', void: 'var(--muted)', uncollectible: '#dc2626' };
+    const statusColor = { paid: '#15803d', open: 'var(--accent)', void: 'var(--muted)', uncollectible: '#dc2626' };
 
     tbody.innerHTML = invoices.map(inv => {
       const date = new Date(inv.date * 1000).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' });
       const label = statusLabel[inv.status] || inv.status;
       const color = statusColor[inv.status] || 'var(--muted)';
-      const dlLink = inv.pdf ? `<a href="${inv.pdf}" target="_blank" style="color:var(--accent);font-size:12px;">PDF</a>` : '—';
+      const dlLink = inv.pay ? `<a href="${inv.pay}" target="_blank" rel="noopener" style="color:var(--accent);font-size:12px;">Pay now</a>` : inv.pdf ? `<a href="${inv.pdf}" target="_blank" style="color:var(--accent);font-size:12px;">PDF</a>` : '—';
       return `<tr>
         <td style="font-weight:600;">${esc(inv.number)}</td>
         <td style="color:var(--muted);">${date}</td>
@@ -1736,7 +1910,8 @@ async function renderBilling() {
     table.style.display = 'table';
   } catch (err) {
     console.error('Billing fetch error:', err);
-    loading.textContent = 'Could not load billing history.';
+    billingLoaded = false;   // try again the next time the tab is opened
+    loading.style.display = ''; loading.textContent = 'We could not load your billing history. Please try again in a minute.';
   }
 }
 
@@ -1761,11 +1936,11 @@ async function openBillingPortal(btn) {
     if (data.url) {
       window.location.href = data.url;
     } else {
-      showToast(data.error || 'No billing account found. Subscribe first.');
+      showToast(data.error || 'We could not open the billing portal. Please try again in a minute.');
       if (btn) { btn.disabled = false; btn.textContent = origText; }
     }
   } catch (err) {
-    showToast('Could not open billing portal. Try again.');
+    showToast('We could not open the billing portal. Please try again in a minute.');
     if (btn) { btn.disabled = false; btn.textContent = origText; }
   }
 }
@@ -1918,11 +2093,12 @@ async function resolveTeamContext() {
 // no team member, including Admins, can view/change billing or pricing.
 // Hides the nav links; applyHashTab() also redirects away if one is opened directly by URL.
 function applyTeamRoleGates() {
-  const ownerOnly = ['subscription-nav-link', 'billing-nav-link', 'sidebar-cancel-link', 'company-nav-link', 'files-nav-link'];
+  const ownerOnly = ['subscription-nav-link', 'billing-nav-link', 'company-nav-link', 'files-nav-link'];
   ownerOnly.forEach(id => {
     const el = document.getElementById(id);
     if (el) el.style.display = (myTeamRole === 'owner') ? '' : 'none';
   });
+  updateCancelLink();
 }
 function tabRestrictedForRole(tab) {
   return ['subscription', 'billing', 'company', 'files'].includes(tab) && myTeamRole !== 'owner';
@@ -2448,21 +2624,19 @@ async function init() {
   applyTeamRoleGates();
   applyHashTab();
 
-  // Auto-trigger checkout if redirected from a pricing plan link
-  const checkoutPlan = new URLSearchParams(location.search).get('checkout');
-  if (checkoutPlan && PLAN_META[checkoutPlan]?.priceId) {
-    setActiveTab('subscription');
-    setTimeout(() => {
-      const priceId = PLAN_META[checkoutPlan].priceId;
-      startCheckoutDirect(priceId, checkoutPlan);
-    }, 500);
+  // Arriving from a plan button on the website, from checkout, or from a canceled checkout. The
+  // address is cleaned first, so Refresh or Back never starts a second checkout.
+  const q = new URLSearchParams(location.search);
+  const wantPlan = q.get('checkout'), paid = q.get('subscribed') === '1', canceled = q.get('checkout_canceled') === '1';
+  if (wantPlan || paid || canceled) {
+    history.replaceState({}, '', '/profile#subscription');
+    applyHashTab();
   }
-
-  // Show success toast if returning from Stripe checkout
-  if (new URLSearchParams(location.search).get('subscribed') === '1') {
-    setActiveTab('subscription');
-    setTimeout(() => showToast('Subscription activated. Welcome aboard.'), 600);
-    history.replaceState({}, '', '/profile');
+  if (paid) await finishCheckout();
+  else {
+    if (companyProfile.stripe_customer_id) await loadSubStatus();   // renewal date, a failed card, a plan that ended
+    if (wantPlan) await choosePlan(wantPlan);
+    if (canceled) showToast('Checkout was closed, and nothing was charged.');
   }
 }
 

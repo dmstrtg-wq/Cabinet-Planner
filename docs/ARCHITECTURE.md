@@ -222,7 +222,7 @@ Tax applies to everything before tax (cabinets + appliances + job costs + trim).
 | Team context | `resolveTeamContext()` 6776 | Team members act as the owner (`effectiveOwnerId`), and their projects/profile/pricing belong to the owner |
 | Owner accounts | `OWNER_USER_IDS` 2167 and `stripe-webhook.js` | Dan + sister: permanent Gold, see real `STYLES` |
 
-Where the tier comes from: `stripe-webhook.js` writes `subscription_tier` using the server key. **But all gating in `app.html` is enforced in the browser**, and `profile.html` also upserts the user's own `company_profiles` row (1878, 2204). See §8.2.
+Where the tier comes from: `netlify/lib/billing.js` (`syncCustomer`) reads the customer's subscriptions from Stripe and writes `subscription_tier` with the server key. The webhook, checkout and `stripe-plan.js` all use it. New subscriptions go through `create-checkout-session.js`; Silver → Gold changes the existing subscription in `stripe-plan.js` (preview, then charge that exact amount), so there is never a second subscription. The profile page's plan text must match `index.html` #pricing. **But all gating in `app.html` is enforced in the browser**, and `profile.html` also upserts the user's own `company_profiles` row (1878, 2204). See §8.2.
 
 **Boot sequence** (7204–7229): demo → `showApp` + `loadProjectsFromLocal`. Otherwise it gets the Supabase session, then `showApp` → `resolveTeamContext` → `loadProjects` + `loadCompanyProfile` → `openProjectFromUrl` → `maybeStartTour`. No session → login screen.
 
