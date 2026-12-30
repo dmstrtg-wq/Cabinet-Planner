@@ -18,10 +18,11 @@ const LIGHTING_PRESETS = {
   // so white doors show their panels and edges. The sun only adds soft shadows; at 1.0 it
   // washed out white cabinets, counters and wood floors (Dan, 2026-12-30).
   daylight: { label: 'Daylight',      bg: 0xeef2f6, amb: [0xffffff, 0.70], hemi: [0xffffff, 0xd9d4ca, 0.27], sun: [0xffffff, 0.2] },
-  warm:     { label: 'Warm interior', bg: 0xf2ece3, amb: [0xfff0dc, 0.7], hemi: [0xffe6c7, 0xc9b597, 0.42], sun: [0xffd49e, 0.62] },
-  // Studio: white backdrop, so it needs more directional light (edges/shadows) and less
-  // ambient, or white cabinets vanish into the background
-  studio:   { label: 'Studio',        bg: 0xffffff, amb: [0xffffff, 0.5], hemi: [0xffffff, 0xd8d8d8, 0.4], sun: [0xffffff, 0.95] },
+  // (a light tint: a stronger one turns white cabinets tan)
+  warm:     { label: 'Warm interior', bg: 0xf2ece3, amb: [0xfff6ea, 0.74], hemi: [0xffefdb, 0xd6c6ad, 0.26], sun: [0xffdcb0, 0.2] },
+  // Studio: white backdrop, so it's a touch dimmer with a little more sun than Daylight, or
+  // white cabinets vanish into the background
+  studio:   { label: 'Studio',        bg: 0xffffff, amb: [0xffffff, 0.66], hemi: [0xffffff, 0xd8d8d8, 0.28], sun: [0xffffff, 0.23] },
 };
 const FLOOR_FINISHES = { plain: 'Plain', wood: 'Wood', tile: 'Tile', lvp: 'LVP' };
 const EYE_HEIGHT = 64;

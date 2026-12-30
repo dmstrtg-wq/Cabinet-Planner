@@ -829,7 +829,8 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 
 ### Daylight lighting in 3D (built 2026-12-30, push only)
 - [ ] 3D, Light: Daylight. White cabinets show their door panels, crown and edges, and a wood floor keeps its color in the sun.
-- [ ] A dark kitchen still looks right. Warm interior and Studio are unchanged.
+- [ ] A dark kitchen still looks right.
+- [ ] Warm interior and Studio: a wood floor keeps its color in the sun too, and white cabinets stand out from Studio's white backdrop.
 
 ## Design rules pass (2026-12-29)
 
