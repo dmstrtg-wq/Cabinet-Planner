@@ -241,5 +241,44 @@ dict(slug='how-to-become-a-cabinet-dealer', name='How to Become a Cabinet Dealer
    '<h2>Finding the first customers</h2><ul><li>Remodelers and small builders who are tired of driving to a big store</li><li>Installers who are asked "where should I buy the cabinets?"</li><li>Property managers with tired rental kitchens</li><li>Real estate agents with listings that need a new kitchen</li><li>Homeowners searching nearby, through your business profile on Google and a listing on <a href="/find-a-pro">Find a Pro</a></li></ul>'),
  more=[('cabinet-job-calculator', 'Test your markup on a real job'), ('cabinet-quote-template', 'Free cabinet quote template'), ('how-to-measure-a-kitchen-for-cabinets', 'How to measure a kitchen')],
  cta_h='Look ready on your first job.', cta_p='My Cabinet Planner gives a new dealer the drawings, the 3D view and a quote with your name on it, without a big software contract.'),
+# Prices below were read on each maker's own website on 2026-12-29. Recheck them, and the date on the page, every few months.
+# Showroom: $1,795 / $2,395 and $1,895 / $2,195 / $2,495 / $2,995 a year. Shop and CNC: $125 / $225 / $325 a month, extra seat $60.
+# Home design: $229 a month or $1,995 a year. Woodworking: $79.99 a month, $599.99 a year, or $69.95 once. General 3D: $99.99 a month, or $33.25 a month billed yearly.
+dict(slug='cabinet-design-software-cost', name='Cabinet Design Software Cost', title='Cabinet Design Software Cost: 6 Types Compared',
+ desc='What cabinet design software costs in the first year, from about $70 to $3,900. Compare six types by price, contract and what they do, including on a Mac.',
+ h1='What cabinet design software costs', lead='The first year can cost about $70 or almost $4,000. The price mostly depends on whether you sell cabinets or build them.',
+ body=band('<h2>First-year cost for one person</h2><p>We checked seven competitors on December 29, 2026, and used the prices on their own websites. Sales, taxes and training are not included.</p>' + table(['Type of software', 'Made for', 'Listed price', 'First year'], [
+   ['My Cabinet Planner', 'Dealers and installers who sell cabinets', '$39 or $99 a month', '$468 or $1,188'],
+   ['Showroom design software', 'Dealers who sell big cabinet brands', '$1,795 to $2,995 a year', '$1,795 to $2,995'],
+   ['Cabinet shop software', 'Shops that build cabinets, often with a CNC router', '$125 to $325 a month', '$1,500 to $3,900'],
+   ['Home design software', 'Remodelers and designers who draw whole houses', '$229 a month, or $1,995 a year', '$1,995 to $2,748'],
+   ['Woodworking software', 'Small shops that need cut lists', '$69.95 once, up to $79.99 a month', 'About $70 to $960'],
+   ['General 3D modeling software', 'People who want to model anything', '$99.99 a month, or $399 a year', '$399 to $1,200']])
+   + '<p>Prices change, and some companies run sales. Check the current price before you decide.</p>')
+ + band('<h2>Which type fits your work</h2><p>Start with what you hand to the next person. A customer needs a drawing and a price. A saw needs a cut list.</p>'
+   '<h3>You sell cabinets that someone else builds</h3><p>You need the layout, the order list and a quote. If you sell national brands and want their catalogs built in, showroom software does that well, and those plans cost the most. If your suppliers send you a price list, you can use a tool that reads that list instead.</p>'
+   '<h3>You build cabinets</h3><p>Buy software that makes cut lists and sends parts to your machines. My Cabinet Planner does not do either one, so it is the wrong choice for a production shop.</p>'
+   '<h3>You remodel the whole house</h3><p>Home design software draws walls, roofs and construction plans. It is more than you need if you only quote the kitchen.</p>'
+   '<h3>You make a few pieces a year</h3><p>A one-time purchase or a free trial of woodworking software is probably enough.</p>', True)
+ + band('<h2>How My Cabinet Planner compares</h2><p>This compares us with showroom design software, because both are made for people who sell cabinets.</p>' + table(['What to compare', 'My Cabinet Planner', 'Showroom design software'], [
+   ['Price', '$39 or $99 a month', '$1,795 to $2,995 a year'],
+   ['Commitment', 'You pay by the month and can cancel anytime.', 'You buy a full year. Some let you spread out the payments.'],
+   ['Cabinet catalogs', 'You get standard sizes, and you import your supplier\'s price list.', 'Higher plans include catalogs from many cabinet brands.'],
+   ['3D pictures', 'You get a live 3D view that shows the layout and the finish.', 'You get more realistic pictures, which take longer to make.'],
+   ['Electronic ordering', 'You print the order list or download it as a CSV file.', 'Some can send the order to the manufacturer.'],
+   ['Quotes', 'Your prices, logo and signature line are on every paid plan.', 'Prices can come straight from the brand\'s catalog.'],
+   ['Job tracking', 'Every paid plan has a job pipeline and a calendar.', 'Ask whether it is included or sold as an add-on.'],
+   ['Trying it', 'The demo is free, with no account.', 'Ask for a trial or a guided demo.']])
+   + '<p><strong>Choose showroom software</strong> if you sell several national brands every week and want exact catalog items, or if your manufacturer requires it.</p><p><strong>Choose My Cabinet Planner</strong> if you work from supplier price lists, want a quote the customer can sign, and do not want to pay for a year up front.</p>')
+ + band('<h2>Cabinet software on a Mac</h2><p>Some cabinet programs only run on Windows. On a Mac, those need extra software that runs Windows, which adds cost and setup. Ask before you pay.</p><p>My Cabinet Planner runs in a web browser, so it works on a Mac or a Windows computer with nothing to install. You do need an internet connection to load it.</p>'
+   '<h2>Costs that are easy to miss</h2><ul><li><strong>Extra users.</strong> Some charge for each person. One competitor adds $60 a month for each extra user.</li><li><strong>Catalogs.</strong> The lower price may leave out the cabinet brands you sell.</li><li><strong>Support.</strong> One competitor charges $300 to $500 more a year for the plan with extra help.</li><li><strong>The computer.</strong> Software that makes detailed 3D pictures may need a stronger graphics card.</li><li><strong>Renewal.</strong> Ask whether the price can go up, and how much notice you get.</li><li><strong>Your time.</strong> A cheap program that takes a month to learn is not cheap.</li></ul>', True)
+ + band('<h2>Test it before you pay</h2><p>Use a kitchen you already sold, so you know the right answer. Do the same job in each program.</p>' + steps([
+   ('Draw the room.', 'Include a window, a door and at least one corner. Time how long it takes.'),
+   ('Price it from your own list.', 'Use one supplier and one door style. The total should match your old quote.'),
+   ('Make a change.', 'Swap a 36-inch base for two 18-inch bases. The drawing, the price and the order list should all change together.'),
+   ('Print what the customer gets.', 'Look at it as if you were the customer. You should understand it without an explanation.')])
+   + '<p>If you are not ready for software yet, start with the <a href="/cabinet-quote-template">free cabinet quote template</a>.</p>'),
+ more=[('cabinet-quote-template', 'Free cabinet quote template'), ('cabinet-job-calculator', 'Cabinet job price calculator'), ('how-to-become-a-cabinet-dealer', 'How to become a cabinet dealer')],
+ cta_h='Run the test on a real kitchen.', cta_p='Draw one you already sold in My Cabinet Planner. The demo is free, and a paid plan adds your own prices and quotes.'),
 ]
 HUB_ORDER = [p['slug'] for p in PAGES]
