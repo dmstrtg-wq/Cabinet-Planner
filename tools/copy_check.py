@@ -23,7 +23,11 @@ import html, json, os, re, sys, time, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = ['index.html', 'app.html', 'profile.html', 'contact.html', 'contact-success.html', '404.html', 'project.html', 'find-a-pro.html',
          'free-tools.html', 'cabinet-job-calculator.html', 'cabinet-code-decoder.html',
-         'embed.html', 'embed-preview.html']
+         'embed.html', 'embed-preview.html',
+         'kitchen-cabinet-sizes.html', 'base-cabinet-sizes.html', 'wall-cabinet-sizes.html', 'sink-base-cabinet-sizes.html',
+         'pantry-cabinet-sizes.html', 'corner-cabinet-sizes.html', 'bathroom-vanity-cabinet-sizes.html',
+         'cabinet-linear-foot-calculator.html', 'cabinet-quote-template.html', 'how-to-price-cabinet-installation.html',
+         'how-to-measure-a-kitchen-for-cabinets.html', 'how-to-become-a-cabinet-dealer.html']
 LEGAL = ['terms.html', 'privacy.html', 'cookie.html', 'refund.html', 'accessibility.html']
 SKIP_JS = {'owner-styles.js'}
 LT_URL = 'https://api.languagetool.org/v2/check'

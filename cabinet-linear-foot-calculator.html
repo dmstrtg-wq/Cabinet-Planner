@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="https://app.termly.io/resource-blocker/7ef49079-dd37-482e-abb9-06aa5aee64cf?autoBlock=on"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NM2S0KTNF4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-NM2S0KTNF4");
+</script>
+<!-- Built by tools/build_guides.py. Change the words in tools/guides_content.py, not here. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cabinet Linear Foot Calculator With Crown and Toe Kick</title>
+<meta name="description" content="Free cabinet linear foot calculator. Enter each wall in inches to get linear feet, plus how much crown, light rail and toe kick to buy.">
+<link rel="canonical" href="https://mycabinetplanner.com/cabinet-linear-foot-calculator">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="My Cabinet Planner">
+<meta property="og:url" content="https://mycabinetplanner.com/cabinet-linear-foot-calculator">
+<meta property="og:title" content="Cabinet Linear Foot Calculator With Crown and Toe Kick">
+<meta property="og:description" content="Free cabinet linear foot calculator. Enter each wall in inches to get linear feet, plus how much crown, light rail and toe kick to buy.">
+<meta property="og:image" content="https://mycabinetplanner.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/freetools.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://mycabinetplanner.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Free Tools and Guides",
+     "item": "https://mycabinetplanner.com/free-tools"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Cabinet Linear Foot Calculator",
+     "item": "https://mycabinetplanner.com/cabinet-linear-foot-calculator"
+    }
+   ]
+  },
+  {
+   "@type": "WebApplication",
+   "name": "Cabinet Linear Foot Calculator",
+   "url": "https://mycabinetplanner.com/cabinet-linear-foot-calculator",
+   "description": "Free cabinet linear foot calculator. Enter each wall in inches to get linear feet, plus how much crown, light rail and toe kick to buy.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "My Cabinet Planner",
+    "url": "https://mycabinetplanner.com/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://mycabinetplanner.com/images/brand/logo-192.png"
+    }
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo" aria-label="My Cabinet Planner home">
+    <img src="/images/brand/logo-192.png" width="38" height="38" alt="">
+    <span class="nav-logo-text">My Cabinet Planner</span>
+  </a>
+  <div class="nav-links">
+    <a href="/#features">Features</a>
+    <a href="/#pricing">Pricing</a>
+    <a href="/free-tools" class="active">Free Tools</a>
+  </div>
+  <div class="nav-cta">
+    <a href="/app?mode=signin" class="nav-signin">Sign In</a>
+    <a href="/app?mode=signup" class="nav-trial">Sign Up</a>
+  </div>
+</nav>
+
+<main>
+<section class="intro">
+  <div class="wrap">
+    <h1>Cabinet linear foot calculator</h1>
+    <p>Enter the cabinets on each wall. You get the linear feet, a price at your own rate, and how much trim to buy.</p>
+  </div>
+</section>
+<section class="band"><div class="wrap calc">
+<form id="lf-form" autocomplete="off">
+  <p class="hint" style="margin:0 0 22px;font-size:16px;">The numbers below are an example, so replace them with your own. Measure the cabinets, and leave out the appliances.</p>
+  <fieldset><legend>Your walls</legend><div class="runs" id="runs"></div>
+  <div class="actions"><button type="button" class="btn btn-line" id="add-run">Add a wall</button><button type="button" class="btn btn-line" id="lf-clear">Clear the example</button></div></fieldset>
+  <fieldset><legend>Trim</legend><div class="pair">
+    <div class="field"><label for="ends">Open ends on the wall cabinets</label><input type="number" id="ends" min="0" step="1" value="2" inputmode="numeric"><p class="hint">Count each end that does not touch a wall or a tall cabinet.</p></div>
+    <div class="field"><label for="waste">Extra for waste</label><div class="unit pct"><input type="number" id="waste" min="0" step="any" value="10" inputmode="decimal"></div></div></div></fieldset>
+  <fieldset><legend>Your price per linear foot</legend><p class="hint" style="margin:0 0 12px;">This is optional. Use your own rates, because they vary by line and by area.</p><div class="pair">
+    <div class="field"><label for="base-price">Base cabinets</label><div class="unit"><input type="number" id="base-price" min="0" step="any" inputmode="decimal"></div></div>
+    <div class="field"><label for="wall-price">Wall cabinets</label><div class="unit"><input type="number" id="wall-price" min="0" step="any" inputmode="decimal"></div></div></div></fieldset>
+</form>
+<div class="result"><h2>Total linear feet</h2><div class="big" id="lf-total" aria-live="polite">29 ft</div>
+  <table class="lines"><tbody id="lf-lines"></tbody></table><h3>Trim to buy, in 8-foot pieces</h3><table class="lines" style="margin-top:4px;"><tbody id="lf-trim"></tbody></table></div>
+</div></section>
+<section class="band tint"><div class="wrap read">
+<h2>How to calculate linear feet of cabinets</h2><ol class="steps"><li><h3>Add up the widths on each wall.</h3><p>Use the cabinet widths in inches. Skip the dishwasher, the range and the refrigerator, unless there is a cabinet over them.</p></li><li><h3>Count each corner once.</h3><p>If a lazy susan takes 36 inches on both walls, put it on the first wall only. Start the second wall after the corner. Counting it twice adds 3 feet that nobody is buying.</p></li><li><h3>Divide by 12.</h3><p>A run of 120 inches is 10 linear feet. Keep base cabinets and wall cabinets as two separate numbers.</p></li></ol><h2>Ask what "linear foot" means</h2><p>There is no single rule. Some sellers count base and wall cabinets together as one foot of kitchen. Others count each one on its own, as this calculator does. The same kitchen can be 16 feet or 29 feet, depending on who is counting. Ask before you compare two prices.</p>
+</div></section>
+<section class="band"><div class="wrap read">
+<h2>When a linear foot price goes wrong</h2><p>A linear foot price is fine for a first conversation. It falls apart on the real order, because it treats every foot the same.</p><ul><li>Three feet of drawers costs more than 3 feet of doors.</li><li>Four 9-inch cabinets cost more than one 36-inch cabinet, and both are 3 feet.</li><li>A 42-inch wall cabinet costs more than a 30-inch one, and the feet do not change.</li><li>Pantries, panels, glass doors and pull-outs do not show up at all.</li></ul><p>Use linear feet to give a range, and price the actual cabinets before anyone signs. The <a href="/cabinet-job-calculator">job price calculator</a> takes it from there.</p>
+</div></section>
+
+<section class="band tint"><div class="wrap read"><h2>Keep going</h2><ul class="links"><li><a href="/cabinet-job-calculator">Cabinet job price calculator</a></li><li><a href="/how-to-price-cabinet-installation">How to price cabinet installation</a></li><li><a href="/wall-cabinet-sizes">How much room crown needs</a></li></ul></div></section>
+<section class="next">
+  <div class="wrap">
+    <h2>Stop adding up inches.</h2>
+    <p>Draw the kitchen in My Cabinet Planner, and it counts the cabinets and the crown from the drawing.</p>
+    <div class="actions">
+      <a href="/app?demo=1" class="btn btn-main" data-tool-cta="cabinet-linear-foot-calculator">Start designing free</a>
+      <a href="/#pricing" class="btn btn-onnavy">See pricing</a>
+    </div>
+    <p class="fine">There is no download, and you do not need an account to try it.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-brand">
+    <img src="/images/brand/logo-192.png" width="30" height="30" alt="">
+    <span>My Cabinet Planner</span>
+  </div>
+  <div class="footer-links">
+    <a href="/">Home</a>
+    <a href="/free-tools">Free Tools</a>
+    <a href="/kitchen-cabinet-sizes">Cabinet Sizes</a>
+    <a href="/find-a-pro">Find a Pro</a>
+    <a href="/privacy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+    <a href="/cookie">Cookie Policy</a>
+    <a href="/refund">Return Policy</a>
+    <a href="/contact">Contact</a>
+    <a href="/accessibility">Accessibility</a>
+    <a href="#" class="termly-display-preferences">Consent Preferences</a>
+  </div>
+  <div class="footer-copy">© 2026 My Cabinet Planner. All rights reserved.</div>
+</footer>
+<script src="/js/a11y-widget.js"></script>
+<script src="/js/linear-foot.js"></script>
+</body>
+</html>

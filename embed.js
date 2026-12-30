@@ -12,7 +12,7 @@
   try { SITE = new URL(me.src).origin; } catch (e) { /* keep the default */ }
   var framed = window.self !== window.top;   // some site builders run pasted code in a small frame of its own
   var CREDIT = SITE + '/?utm_source=dealer_site&utm_medium=embed';
-  var CSS = ':host{display:block;}*{box-sizing:border-box;}'
+  var STYLES = ':host{display:block;}*{box-sizing:border-box;}'
     + 'button,a{font:inherit;}'
     + '.go{display:inline-block;max-width:100%;padding:14px 26px;border:0;border-radius:8px;font-size:17px;line-height:1.25;cursor:pointer;text-decoration:none;}'
     + '.go:hover{filter:brightness(1.12);}'
@@ -50,7 +50,7 @@
     var onPage = host.getAttribute('data-show') === 'page', text = (host.getAttribute('data-text') || 'Design your kitchen').slice(0, 60);
     var height = Math.max(520, Math.min(1400, parseInt(host.getAttribute('data-height'), 10) || 760));
     var root = host.attachShadow({ mode: 'open' }), dialog = null, frame = null, sizeBtn = null, closeBtn = null, oldOverflow = null;
-    root.append(el('style', { textContent: CSS }));
+    root.append(el('style', { textContent: STYLES }));
     var tab = SITE + '/app?pro=' + encodeURIComponent(slug);
     var canDialog = typeof HTMLDialogElement === 'function';
 
