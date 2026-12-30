@@ -481,6 +481,14 @@ async function handleSignIn() {
     const { data, error } = await db.auth.signUp({ email, password,
       ...(planAskedFor() ? { options: { emailRedirectTo: `${location.origin}/app?plan=${planAskedFor()}` } } : {}) });   // the confirm email leads back to the plan they chose
     if (error) { err.textContent = error.message; btn.disabled = false; btn.textContent = 'Create Free Account →'; return; }
+    // The address already has an account: Supabase answers as if all went well but sends no email
+    // (the user it returns has no identities), so don't tell them to wait for one.
+    if (!data.session && data.user && data.user.identities && !data.user.identities.length) {
+      btn.disabled = false;
+      setAuthMode('signin');
+      err.textContent = 'This email already has an account. Sign in with your password, or use the forgot password link to set a new one.';
+      return;
+    }
     if (data.session) {
       // Auto-confirmed (email confirmation disabled in Supabase)
       currentUser = data.user;
