@@ -14,7 +14,10 @@
 // SCENE SETTINGS
 // ════════════════════════════
 const LIGHTING_PRESETS = {
-  daylight: { label: 'Daylight',      bg: 0xeef2f6, amb: [0xffffff, 0.72], hemi: [0xffffff, 0xd9d4ca, 0.38], sun: [0xffffff, 1.0] },
+  // Daylight: a surface facing the room gets just under full light (ambient + most of the hemi),
+  // so white doors show their panels and edges. The sun only adds soft shadows; at 1.0 it
+  // washed out white cabinets, counters and wood floors (Dan, 2026-12-30).
+  daylight: { label: 'Daylight',      bg: 0xeef2f6, amb: [0xffffff, 0.70], hemi: [0xffffff, 0xd9d4ca, 0.27], sun: [0xffffff, 0.2] },
   warm:     { label: 'Warm interior', bg: 0xf2ece3, amb: [0xfff0dc, 0.7], hemi: [0xffe6c7, 0xc9b597, 0.42], sun: [0xffd49e, 0.62] },
   // Studio: white backdrop, so it needs more directional light (edges/shadows) and less
   // ambient, or white cabinets vanish into the background

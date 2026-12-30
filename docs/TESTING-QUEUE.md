@@ -827,6 +827,10 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] Double-click a sink or other base: "At the floor" offers toe kick, legs at the corners, or framed to the floor.
 - [ ] The order list, quote PDF and itemized share link name the leg or framed base. Legs and framed bases add no price of their own.
 
+### Daylight lighting in 3D (built 2026-12-30, push only)
+- [ ] 3D, Light: Daylight. White cabinets show their door panels, crown and edges, and a wood floor keeps its color in the sun.
+- [ ] A dark kitchen still looks right. Warm interior and Studio are unchanged.
+
 ## Design rules pass (2026-12-29)
 
 - [ ] The home page, Find a Pro and Contact pages show the logo colors, on a computer and a phone.

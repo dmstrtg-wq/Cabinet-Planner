@@ -142,11 +142,11 @@ function initIso3D() {
 
   // Brighter, softer fill so light finishes read true (a white cabinet should look white,
   // not grey). Lighting presets come in Build Plan 3.4.
-  const ambient = new THREE.AmbientLight(0xffffff, 0.72);
+  const ambient = new THREE.AmbientLight(0xffffff, 0.70);
   scene.add(ambient);
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xd9d4ca, 0.38);   // values set by the lighting preset (camera3d.js)
+  const hemi = new THREE.HemisphereLight(0xffffff, 0xd9d4ca, 0.27);   // values set by the lighting preset (camera3d.js)
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.0);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048,2048);   // finer shadows — 1024 looked blocky on textured floors
   sun.shadow.radius = 3;
