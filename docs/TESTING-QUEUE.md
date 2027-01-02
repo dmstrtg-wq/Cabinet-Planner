@@ -835,6 +835,7 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 ### Fillers & end panels have their own row in Add (built 2027-01-01, push only)
 - [ ] Add tab: Cabinets, then Fillers & end panels, then Appliances & fixtures. Fillers, the fluted leg and the base, wall and fridge end panels are only in the new row.
 - [ ] "Type an exact size or position" in each row offers only its own types.
+- [ ] The tiles in the new row show full names (Base End Panel), not codes.
 - [ ] Press F: the new row opens with the cursor in its search box.
 - [ ] Search "filler" under Cabinets: it points you to the new row.
 

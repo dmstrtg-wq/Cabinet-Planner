@@ -675,6 +675,9 @@ body.free-tier #connect-pro-btn { display:block; }
 .palette-cats button { border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); border-radius: 999px; padding: 3px 8px; font-size: 11px; font-weight: 600; cursor: pointer; font-family: inherit; }
 .palette-cats button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .palette-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 4px; max-height: min(42vh, 360px); overflow-y: auto; padding: 1px; }
+.palette-items.named { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.palette-items.named .palette-tile { padding: 8px; text-align: left; }
+.palette-items.named .palette-code { white-space: normal; }
 .palette-tile { display: flex; align-items: center; gap: 5px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); cursor: grab; font-family: inherit; font-size: 11px; font-weight: 700; color: var(--text); touch-action: none; user-select: none; }
 .palette-tile:hover { border-color: var(--accent); background: #f0f9fe; }
 .palette-tile:active { cursor: grabbing; }

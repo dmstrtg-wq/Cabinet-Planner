@@ -324,7 +324,7 @@ function paletteEntries() {
       label: def.sizeLabel ? def.sizeLabel(w) : `${def.label} ${w >= 1 ? w + '"' : ''}`.trim(),
     }));
     // A filler that runs to the floor as a fluted leg, beside a sink base or at the end of a run
-    if (type === 'filler3') out.push({ cat: cat.id, type, width: 3, isCab, color: def.color, floorLook: 'fluted', code: 'LEG3', label: 'Decorative leg 3" (filler to the floor)' });
+    if (type === 'filler3') out.push({ cat: cat.id, type, width: 3, isCab, color: def.color, floorLook: 'fluted', code: 'LEG3', label: 'Decorative leg 3" (filler to the floor)', name: 'Decorative Leg 3"' });
   }));
   return out;
 }
@@ -343,9 +343,11 @@ function renderPalette() {
   const elsewhere = !list.length && words.length && paletteCategory !== 'all' && paletteEntries().some(e => inGroup(paletteGroup)(e) && hit(e));
   const look = (g, text) => `<button type="button" class="pt-link" onclick="paletteShowNear('${g}')">${text || 'Look in ' + escHtml(PALETTE_GROUPS[g].name)}</button>`;
   document.querySelectorAll('#palette-cats [data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === paletteCategory));
+  const named = paletteGroup === 'fill';                          // six pieces, so there's room for full names
+  box.classList.toggle('named', named);
   box.innerHTML = list.length ? list.map((e, i) =>
     `<button type="button" class="palette-tile" data-i="${i}" title="${escHtml(e.label)} — drag onto a wall, or click to add it to the wall you're adding to">
-       <span class="palette-swatch" style="background:${e.color}"></span><span class="palette-code">${escHtml(e.code)}</span>
+       <span class="palette-swatch" style="background:${e.color}"></span><span class="palette-code">${escHtml(named ? e.name || e.label : e.code)}</span>
      </button>`).join('') + (others.length ? `<div class="palette-empty">There are matches in ${others.map(g => look(g, escHtml(PALETTE_GROUPS[g].name))).join(' and ')} too.</div>` : '')
     : elsewhere ? `<div class="palette-empty">Nothing matches in this category. ${look('all', 'Search all')}</div>`
     : others.length ? `<div class="palette-empty">It isn't in this list. ${others.map(g => look(g)).join(' ')}</div>`
