@@ -161,12 +161,12 @@ function printOrderList() {
     ${mats.map(m => `<tr><td class="sku">${m.qty} ${m.unit}</td><td>${escHtml(m.label)}</td><td>${escHtml(m.desc)}</td><td>${escHtml(m.rooms)}</td></tr>`).join('')}
     </tbody></table><p class="meta">Material quantities are estimates from the plan. Confirm them with a field measure before you buy.</p>` : '';
   const win = window.open('', '_blank', 'width=1000,height=750');
-  win.document.write(`<!DOCTYPE html><html><head><title>Order List — ${escHtml(p.customer || '')}</title><style>
-    body{font-family:Impact,Anton,sans-serif;font-synthesis:none;letter-spacing:.02em;color:#0d223c;margin:28px;font-size:12px}
+  win.document.write(`<!DOCTYPE html><html><head><title>Order List — ${escHtml(p.customer || '')}</title><link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"><style>
+    body{font-family:Figtree,Arial,sans-serif;color:#0d223c;margin:28px;font-size:12px}
     .top{display:flex;align-items:baseline;gap:4px 16px;flex-wrap:wrap;margin-bottom:14px} h1{font-size:24px;margin:0} .meta{color:#475569}
     h2{font-size:14px;margin:18px 0 6px;border-bottom:2px solid #1a6690;padding-bottom:3px}
     table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid #e2e8f0;padding:5px 6px;text-align:left;vertical-align:top}
-    th{background:#f1f5f9;font-size:11px;letter-spacing:.03em}
+    th{background:#f1f5f9;font-size:11px}
     .c{text-align:center;font-weight:700} .sku{font-weight:700;white-space:nowrap} .code{color:#64748b}
     .warn{color:#b91c1c;font-weight:700} .note{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;padding:8px 10px;border-radius:6px;margin-bottom:10px}
     @media print{body{margin:12mm}}

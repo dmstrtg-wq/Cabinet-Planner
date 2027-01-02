@@ -168,26 +168,30 @@ async function pkgAuto3D(p) {
   return out;
 }
 
-// PDFs cannot use the Impact on the reader's computer, so they carry Antonio Bold, a free near-match.
-// If the font file does not load, the PDF is still made, in Helvetica.
+// A PDF carries its own font files: Figtree, like the site. If they do not load, the PDF is still made, in Helvetica.
+const PDF_FONTS = { normal: 'Figtree-Regular.ttf', bold: 'Figtree-Bold.ttf', italic: 'Figtree-Italic.ttf' };
 let brandFontData = null;
 async function addBrandFont(doc) {
   doc.brandFont = 'helvetica';
+  await drawingFontsReady();                 // the plans and elevations in the PDF are drawn in Figtree too
   try {
     if (!brandFontData) {
-      const res = await fetch('/fonts/Antonio-Bold.ttf');
-      if (!res.ok) throw new Error('font file: ' + res.status);
-      const bytes = new Uint8Array(await res.arrayBuffer());
-      if (bytes[0] !== 0 || bytes[1] !== 1) throw new Error('not a font file');
-      let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
-      brandFontData = btoa(bin);
+      const load = async file => {
+        const res = await fetch('/fonts/' + file);
+        if (!res.ok) throw new Error('font file: ' + res.status);
+        const bytes = new Uint8Array(await res.arrayBuffer());
+        if (bytes[0] !== 0 || bytes[1] !== 1) throw new Error('not a font file');
+        let bin = ''; bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      };
+      const styles = Object.keys(PDF_FONTS), data = await Promise.all(styles.map(st => load(PDF_FONTS[st])));
+      brandFontData = Object.fromEntries(styles.map((st, i) => [st, data[i]]));
     }
-    doc.addFileToVFS('Antonio-Bold.ttf', brandFontData);
-    ['normal', 'bold', 'italic'].forEach(st => doc.addFont('Antonio-Bold.ttf', 'Antonio', st));
-    doc.brandFont = 'Antonio';
-    // Antonio's space is narrow ("34 1/2" would read as "341/2"), and it lacks a few signs
-    const swap = { '⅛':'1/8', '⅜':'3/8', '⅝':'5/8', '⅞':'7/8', '→':'-', '✓':'', '′':"'", '″':'"', '\u2011':'-', '\u2009':' ' };
-    const fix = t => String(t).replace(/(\d)([⅛⅜⅝⅞])/g, '$1 $2').replace(/[⅛⅜⅝⅞→✓′″\u2011\u2009]/g, c => swap[c]).replace(/(\d) (\d+\/\d)/g, '$1   $2');
+    Object.entries(PDF_FONTS).forEach(([st, file]) => { doc.addFileToVFS(file, brandFontData[st]); doc.addFont(file, 'Figtree', st); });
+    doc.brandFont = 'Figtree';
+    // Signs Figtree does not have
+    const swap = { '✓':'', '′':"'", '″':'"', '≈':'about ', '\u2011':'-', '\u2009':' ' };
+    const fix = t => String(t).replace(/[✓′″≈\u2011\u2009]/g, c => swap[c]);
     const draw = doc.text;
     doc.text = function (t, ...rest) { return draw.call(this, Array.isArray(t) ? t.map(fix) : fix(t), ...rest); };
   } catch (e) { console.warn('PDF font not loaded, using Helvetica', e); }

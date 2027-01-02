@@ -2,6 +2,11 @@
 
 Claude can't sign in or create accounts, so these checks wait for Dan. Work top to bottom, tick each box, and note anything odd next to it.
 
+## Figtree font everywhere (2027-01-01, push only)
+- [ ] Signed in, My Profile, Subscription and a project's job page all show the new font and nothing is cut off, on a computer and a phone.
+- [ ] A quote PDF with your logo, prices and terms prints cleanly in the new font.
+- [ ] The next lead email reads well.
+
 ## Right panel in three tabs: Add, Finishes, Check (2026-12-29)
 - [ ] Add: pick a wall in "Adding to", or click a wall on the floor plan. Drag a cabinet from Cabinets, then click one to add it.
 - [ ] Add: open Appliances & fixtures, Doors & windows and Islands, and add one of each. Try "Type an exact size".

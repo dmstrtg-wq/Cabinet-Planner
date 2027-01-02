@@ -45,14 +45,14 @@ function drawRuler(ctx, originX, originY, totalInches, scale, vertical, fromFloo
     if (!vertical) {
       ctx.beginPath(); ctx.moveTo(originX+px, originY-tickLen); ctx.lineTo(originX+px, originY); ctx.stroke();
       if (showLabel) {
-        ctx.fillStyle = '#334155'; ctx.font = `9px Impact, Anton, sans-serif`;
+        ctx.fillStyle = '#334155'; ctx.font = `600 9px Figtree, sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'top';
         ctx.fillText(label, originX+px, originY-RULER_W+3);
       }
     } else {
       ctx.beginPath(); ctx.moveTo(originX-tickLen, originY+px); ctx.lineTo(originX, originY+px); ctx.stroke();
       if (showLabel) {
-        ctx.fillStyle = '#334155'; ctx.font = `9px Impact, Anton, sans-serif`;
+        ctx.fillStyle = '#334155'; ctx.font = `600 9px Figtree, sans-serif`;
         ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
         ctx.fillText(label, originX-4, originY+px);
       }
@@ -142,7 +142,7 @@ function drawMeasurements(ctx, RX, RY, scale) {
 
     // Distance label pill
     const label = fmtMeasure(dist);
-    ctx.font = '11px Impact, Anton, sans-serif';
+    ctx.font = '700 11px Figtree, sans-serif';
     const tw = ctx.measureText(label).width;
     const pw = tw + 14, ph = 20, pr = 6;
     ctx.fillStyle = line.live ? '#3b82f6' : '#1e40af';
@@ -330,7 +330,7 @@ function renderCanvas() {
     const cx = RX + pts.reduce((a, q) => a + q[0], 0) / 4 * scale, cy = RY + pts.reduce((a, q) => a + q[1], 0) / 4 * scale;
     let ang = Math.atan2(f.dir[1], f.dir[0]); if (ang > Math.PI / 2 + 1e-6) ang -= Math.PI; else if (ang < -Math.PI / 2 - 1e-6) ang += Math.PI;
     ctx.translate(cx, cy); ctx.rotate(ang);
-    ctx.fillStyle = upper ? '#0d223c' : '#fff'; ctx.font = `${Math.max(7, Math.min(scale*1.8, 10))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = upper ? '#0d223c' : '#fff'; ctx.font = `700 ${Math.max(7, Math.min(scale*1.8, 10))}px Figtree, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(isCab ? fmtFrac(it.width) : ((APPLIANCES[it.type] || {}).abbr || ''), 0, 0);
     ctx.restore();
   }
@@ -470,7 +470,7 @@ function renderCanvas() {
     const isDark = ['#3B82F6','#1D4ED8','#06B6D4','#A855F7','#F59E0B','#F97316'].includes(cat.color);
     ctx.fillStyle = isDark ? '#fff' : '#0d223c';
     const fs = Math.max(8, Math.min(scale*2.0, 11));
-    ctx.font = `${fs}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = `700 ${fs}px Figtree, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (isCorner) {
       // in the middle of the door end (the part that isn't blind)
       const f = wallFrame(r, wall), len = wallLength(r, wall), off = cab.offset || 0;
@@ -499,7 +499,7 @@ function renderCanvas() {
     // A wall oven / microwave drawer is inside its cabinet: in plan you see the cabinet,
     // with a small tag saying what's built in
     if (acat.builtIn && applianceHost(r, app)) {
-      ctx.font = `${Math.max(7, Math.min(scale*1.6, 9))}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = `700 ${Math.max(7, Math.min(scale*1.6, 9))}px Figtree, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       const tw = ctx.measureText(acat.abbr).width + 6;
       ctx.fillStyle = 'rgba(13,34,60,0.75)'; ctx.fillRect(x + w/2 - tw/2, y + h*0.72 - 6, tw, 12);
       ctx.fillStyle = '#fff'; ctx.fillText(acat.abbr, x + w/2, y + h*0.72);
@@ -544,7 +544,7 @@ function renderCanvas() {
       }
       ctx.restore();
     }
-    ctx.fillStyle = acat.fixture ? '#334155' : '#fff'; ctx.font=`${Math.max(7,Math.min(scale*1.8,10))}px Impact, Anton, sans-serif`;
+    ctx.fillStyle = acat.fixture ? '#334155' : '#fff'; ctx.font=`700 ${Math.max(7,Math.min(scale*1.8,10))}px Figtree, sans-serif`;
     ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(acat.abbr, x+w/2, y+h/2);
   }
@@ -604,10 +604,10 @@ function renderCanvas() {
 
     // Label (in the middle, unless cabinets fill it: then it joins the clearance badge below)
     if (!_built.length) {
-      ctx.fillStyle = '#fff'; ctx.font = `${Math.max(9, Math.min(scale*2,12))}px Impact, Anton, sans-serif`;
+      ctx.fillStyle = '#fff'; ctx.font = `700 ${Math.max(9, Math.min(scale*2,12))}px Figtree, sans-serif`;
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(isl.label || 'Island', ix+iw/2, iy+ih/2 - 7);
-      ctx.font = `${Math.max(8, Math.min(scale*1.6,10))}px Impact, Anton, sans-serif`;
+      ctx.font = `600 ${Math.max(8, Math.min(scale*1.6,10))}px Figtree, sans-serif`;
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.fillText(`${isl.width}"×${isl.depth}"`, ix+iw/2, iy+ih/2 + 6);
     }
@@ -618,7 +618,7 @@ function renderCanvas() {
     const badgeTxt = (_built.length ? `${isl.label || 'Island'} ${isl.width}"×${isl.depth}" · ` : '') + (clearOk ? `✓ ${clearIn}" clear` : `⚠ ${clearIn}" clear`);
     const badgeCol = clearOk ? '#16a34a' : clearWarn ? '#d97706' : '#dc2626';
     ctx.fillStyle = badgeCol;
-    ctx.font = `${Math.max(8, Math.min(scale*1.5,10))}px Impact, Anton, sans-serif`;
+    ctx.font = `700 ${Math.max(8, Math.min(scale*1.5,10))}px Figtree, sans-serif`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
     ctx.fillText(badgeTxt, RX + (_bb.x + _bb.w/2)*scale, RY + (_bb.y + _bb.h)*scale + 5);
   });
@@ -659,7 +659,7 @@ function renderCanvas() {
       const opColors = { door:'#d97706', window:'#0284c7', 'sink-loc':'#0891b2', arch:'#7c3aed' }, col = opColors[op.type] || '#d97706';
       ctx.save(); _quadPath(q); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
       const mx = RX + (q[0][0] + q[2][0]) / 2 * scale, my = RY + (q[0][1] + q[2][1]) / 2 * scale;
-      ctx.fillStyle = col; ctx.font = '8px Impact, Anton, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = col; ctx.font = '700 8px Figtree, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText({ door:'D', window:'W', 'sink-loc':'S', arch:'O' }[op.type] || '?', mx, my); ctx.restore();
       return;
     }
@@ -674,7 +674,7 @@ function renderCanvas() {
     ctx.strokeStyle = opColors[op.type]||'#d97706'; ctx.lineWidth = 2; ctx.setLineDash([3,3]);
     ctx.strokeRect(ox,oy,fw,fh); ctx.setLineDash([]);
     const icons = { door:'D', window:'W', 'sink-loc':'S', arch:'O' };
-    ctx.fillStyle = opColors[op.type]||'#d97706'; ctx.font = '8px Impact, Anton, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = opColors[op.type]||'#d97706'; ctx.font = '700 8px Figtree, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(icons[op.type]||'?', ox+fw/2, oy+fh/2);
   });
 
@@ -752,7 +752,7 @@ function renderCanvas() {
 
   // Wall dimension labels
   ctx.fillStyle = '#0d223c';
-  const df = Math.max(10, scale*2.2); ctx.font = `${df}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const df = Math.max(10, scale*2.2); ctx.font = `700 ${df}px Figtree, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   if (_own) {
     // Every wall's length, outside the room, along the wall (kept upright)
     _segs.forEach(sg => {
@@ -777,7 +777,7 @@ function renderCanvas() {
     ctx.save(); ctx.translate(RX+RW+36, RY+RH/2); ctx.rotate(Math.PI/2); ctx.fillText(fmtIn(roomW),0,0); ctx.restore();
     // Cut dimension labels near inner walls
     ctx.fillStyle = '#64748b';
-    ctx.font = `${Math.max(9,scale*1.8)}px Impact, Anton, sans-serif`;
+    ctx.font = `500 ${Math.max(9,scale*1.8)}px Figtree, sans-serif`;
     if (_ld.step1.isVertical) {
       const _s1x = RX + _ld.step1.x * scale;
       const _s1mid = RY + (_ld.step1.startY + _ld.step1.length/2) * scale;
@@ -790,7 +790,7 @@ function renderCanvas() {
       ctx.textAlign='center'; ctx.textBaseline='middle';
       ctx.fillText(fmtIn(_ld.step2.length), _s2mid, _s2y + (_ld.step2.depthDown ? 14 : -14));
     }
-    ctx.fillStyle = '#0d223c'; ctx.font = `${df}px Impact, Anton, sans-serif`;
+    ctx.fillStyle = '#0d223c'; ctx.font = `700 ${df}px Figtree, sans-serif`;
   } else {
     if (r.walls.north>0) ctx.fillText(fmtIn(r.walls.north), RX+RW/2, RY-36);
     if (r.walls.south>0) ctx.fillText(fmtIn(r.walls.south), RX+RW/2, RY+RH+36);
@@ -804,21 +804,21 @@ function renderCanvas() {
     drawRuler(ctx, RX, RY, roomH, scale, true,  false); // Y axis (left)
   }
 
-  ctx.fillStyle = '#94A3B8'; ctx.font = '11px Impact, Anton, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillStyle = '#94A3B8'; ctx.font = '700 11px Figtree, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
   // Shape tag if L-shape
   if (_ld) {
-    ctx.fillStyle = '#3b82f6'; ctx.font = '10px Impact, Anton, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#3b82f6'; ctx.font = '600 10px Figtree, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
     ctx.fillRect(RX+20, RY-46, 50, 16);
     ctx.fillStyle = '#fff'; ctx.fillText('⌐ L-Shape', RX+24, RY-38);
   }
-  ctx.fillStyle = '#94A3B8'; ctx.font = '11px Impact, Anton, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillStyle = '#94A3B8'; ctx.font = '700 11px Figtree, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
   ctx.fillText('↑ N', RX+4, RY-28);
   const barPx = 24*scale, bx = RX+RW-barPx-8, by = RY+RH+40;
   ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(bx,by); ctx.lineTo(bx+barPx,by); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(bx,by-4); ctx.lineTo(bx,by+4); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(bx+barPx,by-4); ctx.lineTo(bx+barPx,by+4); ctx.stroke();
-  ctx.fillStyle = '#475569'; ctx.font = '10px Impact, Anton, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillStyle = '#475569'; ctx.font = '500 10px Figtree, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
   ctx.fillText('24"', bx+barPx/2, by+5);
   if (showDimensions) drawDimensions(ctx, r, scale, RX, RY, RW, RH, _ld);
   if (showWorkTriangle) drawWorkTriangle(ctx, r, scale, RX, RY, RW, RH);
@@ -826,7 +826,7 @@ function renderCanvas() {
   if (_flagRects.length) {
     ctx.save(); ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 3; ctx.setLineDash([6,4]);
     _flagRects.forEach(f => ctx.strokeRect(f.x - 2, f.y - 2, f.w + 4, f.h + 4));
-    ctx.setLineDash([]); ctx.fillStyle = '#dc2626'; ctx.font = '11px Impact, Anton, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
+    ctx.setLineDash([]); ctx.fillStyle = '#dc2626'; ctx.font = '700 11px Figtree, sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'bottom';
     if (!PDF) ctx.fillText(`⚠ ${_flagRects.length} item${_flagRects.length === 1 ? " doesn't" : "s don't"} fit — see list`, RX + RW, RY - 28);
     ctx.restore();
   }

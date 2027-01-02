@@ -132,7 +132,7 @@ function drawViewportRulers(view) {
   const hx = setup(rh, vpW, RULER_PX);
   const vx = setup(rv, RULER_PX, vpH);
   const BG = '#f8fafc', BAND = '#ffffff', LINE = '#cbd5e1', MAJOR = '#475569', MINOR = '#94a3b8', OUTSIDE = '#d6dde6', TEXT = '#334155', CURSOR = '#1a6690';
-  const FONT = '10px Impact, Anton, "Segoe UI", -apple-system, sans-serif';
+  const FONT = '600 10px Figtree, "Segoe UI", -apple-system, sans-serif';
 
   hx.fillStyle = BG; hx.fillRect(0, 0, vpW, RULER_PX);
   vx.fillStyle = BG; vx.fillRect(0, 0, RULER_PX, vpH);
@@ -1182,3 +1182,9 @@ function setViewMode(m) {
   if (typeof maybeTips === 'function' && m !== 'floor') maybeTips(m === 'elevation' ? 'elevation' : '3d');
 }
 
+
+// The weights of Figtree the drawings use (canvas text falls back to Arial until they are loaded)
+function drawingFontsReady() {
+  if (!document.fonts || !document.fonts.load) return Promise.resolve();
+  return Promise.all(['500 12px Figtree', '600 12px Figtree', '700 12px Figtree', 'italic 500 12px Figtree'].map(f => document.fonts.load(f))).catch(() => {});
+}

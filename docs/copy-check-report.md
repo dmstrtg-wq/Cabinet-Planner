@@ -1,15 +1,15 @@
-# Copy check — 2027-01-01 18:16
+# Copy check — 2027-01-01 18:42
 
 1794 pieces of text checked · 13 things to look at
 
 
 ## spelling (6)
 
-- **blog/imported-plywood-duties-cabinets.html:132** — Did you mean “due to”? [DO_DUE] · “do to” → due to
+- **blog/imported-plywood-duties-cabinets.html:131** — Did you mean “due to”? [DO_DUE] · “do to” → due to
   > Do you offer the same line with a different box, and what does that do to the price?
 - **cabinet-quote-template.html:121** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Quote” → quote
   > There are two sheets. Enter your costs and markup on the sheet named Costs, and the Quote sheet fills in the selling prices. Send the customer a PDF of the Q…
-- **index.html:518** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Leads” → leads
+- **index.html:516** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Leads” → leads
   > Your staff share one calendar and one Leads tab. It comes with Gold.
 - **js/designcheck.js:276** — A “base” is a flat surface. The correct phrase is “regular basis” (basis = a metaphorical base). [BASE_BASIS] · “regular base” → regular basis
   > A corner only needs one. Keep the X on the X, and change the X on the X to a regular base cabinet with a filler (X–3") beside the corner.
@@ -20,13 +20,13 @@
 
 ## grammar (7)
 
-- **blog/cabinet-tariff-2027.html:125** — A new year has begun. Did you mean “January 1, 2027”? [DATE_NEW_YEAR] · “January 1, 2026” → January 1, 2027
+- **blog/cabinet-tariff-2027.html:124** — A new year has begun. Did you mean “January 1, 2027”? [DATE_NEW_YEAR] · “January 1, 2026” → January 1, 2027
   > The higher rate was first set for January 1, 2026. On December 31, 2025,
-- **blog/imported-plywood-duties-cabinets.html:120** — This noun is normally spelled as one word. [MAKER_COMPOUNDS] · “cabinet maker” → cabinetmaker
+- **blog/imported-plywood-duties-cabinets.html:119** — This noun is normally spelled as one word. [MAKER_COMPOUNDS] · “cabinet maker” → cabinetmaker
   > What to ask your cabinet maker
-- **blog/imported-plywood-duties-cabinets.html:122** — This noun is normally spelled as one word. [MAKER_COMPOUNDS] · “cabinet maker” → cabinetmaker
+- **blog/imported-plywood-duties-cabinets.html:121** — This noun is normally spelled as one word. [MAKER_COMPOUNDS] · “cabinet maker” → cabinetmaker
   > Ask your cabinet maker where their plywood comes from before you count on a price.
-- **blog/imported-plywood-duties-cabinets.html:124** — A new year has begun. Did you mean “November 17, 2027”? [DATE_NEW_YEAR] · “November 17, 2026” → November 17, 2027
+- **blog/imported-plywood-duties-cabinets.html:123** — A new year has begun. Did you mean “November 17, 2027”? [DATE_NEW_YEAR] · “November 17, 2026” → November 17, 2027
   > On November 17, 2026, the Commerce Department put two sets of duties on hardwood and decorative plywood from China, Indonesia and Vietnam. One set answers
 - **cabinet-job-calculator.html:172** — Use a comma before ‘and’ if it connects two independent clauses (unless they are closely connected and short). [COMMA_COMPOUND_SENTENCE] · “ and” → , and
   > Markup is what you add to your cost. Margin is the share of the selling price that you keep. If you want to keep 35% of the price and you add 35% to your cos…

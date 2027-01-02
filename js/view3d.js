@@ -35,12 +35,12 @@ function makeLabelSprite3D(text, opts={}) {
   const c = document.createElement('canvas');
   const ctx2 = c.getContext('2d');
   const fontSize = opts.fontSize || 28;
-  ctx2.font = `${fontSize}px Impact, Anton, sans-serif`;
+  ctx2.font = `600 ${fontSize}px Figtree, sans-serif`;
   const padX = 10, padY = 6;
   const textW = Math.max(1, Math.ceil(ctx2.measureText(text).width));
   c.width  = textW + padX*2;
   c.height = fontSize + padY*2;
-  ctx2.font = `${fontSize}px Impact, Anton, sans-serif`;
+  ctx2.font = `600 ${fontSize}px Figtree, sans-serif`;
   if (opts.bg !== 'transparent') {
     ctx2.fillStyle = opts.bg || 'rgba(13,34,60,0.55)';
     ctx2.fillRect(0,0,c.width,c.height);
@@ -621,7 +621,7 @@ function drawApplianceFace(ctx, app, acat, x, y, aW, aH, scale, opts = {}) {
 
   if (opts.label !== false) {
     // Label on a small tag so it reads on any finish
-    ctx.font=`${Math.max(7,Math.min(scale*1.6,10))}px Impact, Anton, sans-serif`;
+    ctx.font=`700 ${Math.max(7,Math.min(scale*1.6,10))}px Figtree, sans-serif`;
     ctx.textAlign='center'; ctx.textBaseline='middle';
     const ly = app.type === 'cooktop' ? y - 6 : y + aH / 2, tw = ctx.measureText(acat.abbr).width + 8;
     ctx.fillStyle = PDF ? '#FFFFFF' : 'rgba(13,34,60,0.72)'; ctx.fillRect(x + aW / 2 - tw / 2, ly - 7, tw, 14);

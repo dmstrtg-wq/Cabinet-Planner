@@ -28,7 +28,7 @@ function drawItemHexagon(ctx, cx, cy, num, PDF) {
   ctx.lineWidth = PDF ? 1.2 : 1.5;
   ctx.stroke();
   ctx.fillStyle = PDF ? '#1a1a1a' : '#B45309';
-  ctx.font = `${PDF ? 9 : 10}px Impact, Anton, sans-serif`;
+  ctx.font = `700 ${PDF ? 9 : 10}px Figtree, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(String(num), cx, cy + 0.5);
   ctx.restore();
@@ -60,7 +60,7 @@ function drawDimLine(ctx, x1, y1, x2, y2, label, isH, aboveOrLeft) {
 // A room that has switched over (room model v2): a chain along each wall, any angle,
 // 30px outside the wall line, labels upright
 function drawDimensionsAnyWall(ctx, r, scale, RX, RY) {
-  ctx.save(); ctx.lineWidth = 1; ctx.font = '9px Impact, Anton, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+  ctx.save(); ctx.lineWidth = 1; ctx.font = '600 9px Figtree, sans-serif'; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
   roomWallSegs(r).forEach(sg => {
     const f = sg.frame; if (!f) return;
     const cabs = r.cabinets.filter(c => c.wall === sg.id); if (!cabs.length) return;
@@ -85,7 +85,7 @@ function drawDimensions(ctx, r, scale, RX, RY, RW, RH, _ld) {
   const walls = _ld ? ['north','south','east','west','step1','step2'] : ['north','south','east','west'];
   ctx.save();
   ctx.lineWidth = 1;
-  ctx.font = '9px Impact, Anton, sans-serif';
+  ctx.font = '600 9px Figtree, sans-serif';
   ctx.textBaseline = 'middle';
 
   walls.forEach(wall => {
@@ -253,7 +253,7 @@ function drawWorkTriangle(ctx, r, scale, RX, RY, RW, RH) {
     ctx.fillStyle='rgba(22,163,74,0.15)'; ctx.strokeStyle='#16A34A'; ctx.lineWidth=1; ctx.setLineDash([4,3]);
     ctx.strokeRect(RX+4, RY+4, 140, 22);
     ctx.setLineDash([]);
-    ctx.fillStyle='#16A34A'; ctx.font='10px Impact, Anton, sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle';
+    ctx.fillStyle='#16A34A'; ctx.font='500 10px Figtree, sans-serif'; ctx.textAlign='left'; ctx.textBaseline='middle';
     ctx.fillText('△ Add fridge, range & sink to see triangle', RX+10, RY+15);
     ctx.restore();
     return;
@@ -288,7 +288,7 @@ function drawWorkTriangle(ctx, r, scale, RX, RY, RW, RH) {
     const bw=ctx.measureText(lbl).width+8, bh=14;
     ctx.fillStyle='rgba(255,255,255,0.9)'; ctx.fillRect(mx-bw/2,my-bh/2,bw,bh);
     ctx.strokeStyle=color; ctx.lineWidth=1; ctx.strokeRect(mx-bw/2,my-bh/2,bw,bh);
-    ctx.fillStyle=color; ctx.font='9px Impact, Anton, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillStyle=color; ctx.font='600 9px Figtree, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(lbl, mx, my);
   }
 
@@ -297,7 +297,7 @@ function drawWorkTriangle(ctx, r, scale, RX, RY, RW, RH) {
     ctx.beginPath(); ctx.arc(pt.x,pt.y,8,0,Math.PI*2);
     ctx.fillStyle=color+'CC'; ctx.fill();
     ctx.strokeStyle='white'; ctx.lineWidth=1.5; ctx.stroke();
-    ctx.font='11px Impact, Anton, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.font='600 11px Figtree, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(pt.icon||'●', pt.x, pt.y);
   });
 
@@ -310,7 +310,7 @@ function drawWorkTriangle(ctx, r, scale, RX, RY, RW, RH) {
   ctx.fillStyle=color; ctx.beginPath(); ctx.roundRect ?
     ctx.roundRect(cx-bw2/2,cy-bh2/2,bw2,bh2,4) : ctx.rect(cx-bw2/2,cy-bh2/2,bw2,bh2);
   ctx.fill();
-  ctx.fillStyle='#fff'; ctx.font='10px Impact, Anton, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle='#fff'; ctx.font='600 10px Figtree, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText(tot, cx, cy);
   ctx.restore();
 }

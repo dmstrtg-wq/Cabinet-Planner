@@ -113,7 +113,7 @@ function decodeLine(line) {
 
 // ── Drawing: the cabinet seen from the front and a little to the side ──
 function drawCabinet(c) {
-  const LINE = 'stroke="#0d223c" stroke-width="1.6" stroke-linejoin="round"', TXT = 'font-family="Impact,Anton,sans-serif" font-size="21" fill="#0d223c"';
+  const LINE = 'stroke="#0d223c" stroke-width="1.6" stroke-linejoin="round"', TXT = 'font-family="Figtree,sans-serif" font-weight="700" font-size="21" fill="#0d223c"';
   if (!c || !c.ok || !c.draw || !c.w) return '';
   const alt = cabinetSentence(c).replace(/"/g, ' inches').replace(/</g, '');
   const svg = (w, h, body) => `<svg viewBox="0 0 ${Math.round(w)} ${Math.round(h)}" role="img" aria-label="Drawing. ${alt}">${body}</svg>`;

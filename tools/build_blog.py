@@ -60,7 +60,7 @@ def render(p):
 ORG = {'@type': 'Organization', 'name': 'My Cabinet Planner', 'url': SITE + '/', 'logo': {'@type': 'ImageObject', 'url': SITE + '/images/brand/logo-192.png'}}
 DAN = {'@type': 'Person', 'name': 'Dan Muller', 'worksFor': {'@type': 'Organization', 'name': 'My Cabinet Planner'}}
 crumbs = lambda *x: {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + u} for i, (n, u) in enumerate(x)]}
-TOP = HEAD[:HEAD.index('<section class="intro">')].replace('</head>', '<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/css/blog.css">\n</head>')
+TOP = HEAD[:HEAD.index('<section class="intro">')].replace('</head>', '<link rel="stylesheet" href="/css/blog.css">\n</head>')
 END = '\n</main>' + FOOT[FOOT.index('</main>') + 7:]
 def page(p, url, image, graph, body):
     v = {k: esc(p[k]) for k in ('title', 'desc')}

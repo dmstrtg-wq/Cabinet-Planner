@@ -42,14 +42,14 @@ async function companyInbox(companyId) {
 function page(title, intro, rows, button, footer) {
   const rowsHtml = rows.filter(r => r[1]).map(([k, v]) =>
     `<tr><td style="padding:6px 12px 6px 0;color:#64748b;font-size:13px;vertical-align:top;white-space:nowrap;">${esc(k)}</td><td style="padding:6px 0;font-size:14px;color:#0d223c;white-space:pre-wrap;">${esc(v)}</td></tr>`).join('');
-  return `<!doctype html><html><body style="margin:0;background:#f8fafc;font-family:Impact,'Arial Narrow',Arial,sans-serif;letter-spacing:.02em;">
+  return `<!doctype html><html><body style="margin:0;background:#f8fafc;font-family:Figtree,Arial,Helvetica,sans-serif;">
 <div style="max-width:560px;margin:0 auto;padding:24px 16px;">
-  <div style="background:#0d223c;color:#fff;padding:14px 20px;border-radius:10px 10px 0 0;font-size:18px;"><img src="${SITE}/images/brand/logo-192.png" width="32" height="32" alt="" style="vertical-align:middle;border-radius:6px;margin-right:10px;"><span style="vertical-align:middle;">My Cabinet Planner</span></div>
+  <div style="background:#0d223c;color:#fff;padding:14px 20px;border-radius:10px 10px 0 0;font-size:16px;font-weight:700;"><img src="${SITE}/images/brand/logo-192.png" width="32" height="32" alt="" style="vertical-align:middle;border-radius:6px;margin-right:10px;"><span style="vertical-align:middle;">My Cabinet Planner</span></div>
   <div style="background:#fff;padding:22px 20px;border:1px solid #e2e8f0;border-top:none;border-radius:0 0 10px 10px;">
-    <h1 style="margin:0 0 8px;font-size:26px;font-weight:400;color:#0d223c;">${esc(title)}</h1>
+    <h1 style="margin:0 0 8px;font-size:22px;font-weight:800;color:#0d223c;">${esc(title)}</h1>
     <p style="margin:0 0 14px;font-size:14px;color:#475569;line-height:1.6;">${esc(intro)}</p>
     <table style="border-collapse:collapse;margin-bottom:18px;">${rowsHtml}</table>
-    <a href="${esc(button[1])}" style="display:inline-block;background:#1a6690;color:#fff;text-decoration:none;font-weight:400;font-size:14px;padding:11px 20px;border-radius:8px;">${esc(button[0])}</a>
+    <a href="${esc(button[1])}" style="display:inline-block;background:#1a6690;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 20px;border-radius:8px;">${esc(button[0])}</a>
     <p style="margin:18px 0 0;font-size:12px;color:#64748b;line-height:1.6;">${esc(footer)}</p>
   </div>
 </div></body></html>`;

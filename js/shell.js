@@ -346,8 +346,7 @@ async function submitProLead() {
 
 
 
-// Phones and tablets often don't have Impact, so the drawings use Anton there. Canvas text doesn't
-// wait for a web font: once it has arrived, draw again.
+// Canvas text doesn't wait for a web font: once Figtree has arrived, draw the plans again.
 if (document.fonts && document.fonts.load) {
-  document.fonts.load('12px Anton').then(f => { if (f.length && state.activeProjectId && !document.getElementById('app-root').classList.contains('hidden')) renderAll(); }).catch(() => {});
+  drawingFontsReady().then(() => { if (state.activeProjectId && !document.getElementById('app-root').classList.contains('hidden')) renderAll(); });
 }

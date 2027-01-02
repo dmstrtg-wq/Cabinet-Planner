@@ -74,6 +74,7 @@ if __name__ == '__main__':
             for f, w, h, end in ((cover, 1600, 800, '-cover'), (chart, 1000, 700, '')):
                 if not f: continue
                 g.set_viewport_size({'width': w, 'height': h})
-                g.set_content(f'<body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" style="display:block;background:#fff;font-family:Impact;letter-spacing:.02em">{f()}</svg>')
+                g.set_content(f'<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"><body style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" style="display:block;background:#fff;font-family:Figtree;font-weight:700">{f()}</svg>')
+                g.evaluate('document.fonts.ready.then(() => 1)')
                 Image.open(io.BytesIO(g.screenshot())).convert('RGB').save(f'{OUT}{name}{end}.webp', quality=88, method=6)
         b.close()

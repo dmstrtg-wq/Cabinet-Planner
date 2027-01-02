@@ -27,13 +27,12 @@ Cabinet type colors on the plan, and red, amber and green for problems, are part
 
 ## Fonts
 
-- **Impact, for everything.** Headings, body text, buttons, form fields, drawings and emails.
-- **One exception: the blog.** The paragraphs, lists, tables and dates in blog posts use Source Sans 3 (Google Fonts), because Impact is tiring to read for a whole article. Blog headings, menus and buttons stay Impact. Dan approved this on 2026-12-30.
-- Phones often do not have Impact, so the font list is always `Impact, 'Anton', sans-serif`. Anton is a free near-match loaded from Google Fonts.
-- Impact has one weight. Do not use bold for emphasis; use size or color. `font-synthesis: none` stops the browser from faking a bold.
-- Add a little letter spacing (0.03em) to small text so it stays readable.
-- Buttons that show only a small angle arrow use Arial (class `arrow`), because Impact draws those arrows like brackets.
-- PDFs use Antonio Bold (`fonts/Antonio-Bold.ttf`), a free near-match, because a PDF must carry its own font file and Impact is licensed.
+- **Figtree, for everything.** Headings, body text, buttons, form fields, drawings, charts, PDFs, the blog and emails. Dan chose it on 2027-01-01 because it is much easier to read. It replaced Impact, Anton, Antonio and Source Sans 3; do not bring those back, and never use Inter.
+- Weights: 800 for page headings and prices, 700 for small headings and buttons, 600 for labels and table headings, 400 or 500 for body text. Use real weights; the whole range is loaded from Google Fonts.
+- In the page styles write `'Figtree',sans-serif`. Leave letter spacing alone, except -0.01em on big headings.
+- Text drawn on the plans and elevations is at least weight 500, and mostly 600 or 700, so it stays readable when it is small. `drawingFontsReady()` in `js/core.js` loads those weights first.
+- PDFs carry their own copies: `fonts/Figtree-Regular.ttf`, `Figtree-Bold.ttf` and `Figtree-Italic.ttf` (free license in `fonts/Figtree-OFL.txt`).
+- Emails ask for Figtree, but most email apps do not load web fonts and show Arial instead. That is expected.
 - Write labels in normal sentence or title case, not all capitals. The legal pages keep their own capitals.
 
 ## Before handing off a new screen

@@ -19,7 +19,7 @@
 }
 
 body {
-  font-family: Impact,'Anton',sans-serif;
+  font-family: 'Figtree',sans-serif;
   background: var(--bg);
   color: var(--text);
   height: 100vh;
@@ -62,8 +62,8 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .login-left > * { position: relative; z-index: 1; }
 .login-logo-mark { margin-bottom: 24px; filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5)); }
 .login-brand-name {
-  font-family:Impact,'Anton',sans-serif; font-size:36px; font-weight: 700; color: #fff;
-  letter-spacing:0.01em; text-align: center; line-height: 1.1;
+  font-family:'Figtree',sans-serif; font-size:31px; font-weight: 800; color: #fff;
+  letter-spacing:-0.01em; text-align: center; line-height: 1.1;
 }
 .login-domain {
   position: absolute; bottom: 20px;
@@ -76,13 +76,13 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
   padding: 48px 40px; overflow-y: auto;
 }
 .login-form-wrap { width: 100%; max-width: 360px; }
-.login-welcome { font-family:Impact,'Anton',sans-serif; font-size:28px; font-weight: 700; line-height: 1.25; color: var(--text); margin-bottom: 26px; }
+.login-welcome { font-family:'Figtree',sans-serif; font-size:24px; font-weight: 800; line-height: 1.25; color: var(--text); margin-bottom: 26px; }
 .login-sub { font-size: 14px; color: var(--text); text-align: center; margin-top: 6px; }
 .login-field { margin-bottom: 16px; }
 .login-field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; }
 .login-field input { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; font-family: inherit; background: white; transition: border-color 0.12s, box-shadow 0.12s; }
 .login-field input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(39,132,178,0.1); }
-.login-btn { width: 100%; padding: 13px; background: #1a6690; color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity 0.15s, transform 0.1s; margin-top: 8px; letter-spacing: 0.01em; }
+.login-btn { width: 100%; padding: 13px; background: #1a6690; color: white; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: opacity 0.15s, transform 0.1s; margin-top: 8px; letter-spacing:-0.01em; }
 .login-btn:hover { opacity: 0.92; transform: translateY(-1px); }
 .login-btn:active { transform: translateY(0); }
 .login-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
@@ -475,12 +475,12 @@ body.sb-collapsed #sidebar { width: 0 !important; overflow: hidden; }
 .sb-brand-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
 .sb-brand-row > a { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; cursor: pointer; }
 .sb-brand-row > a > div { min-width: 0; }
-.sb-name { font-size: 16px; color: #fff; letter-spacing: 0.02em; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sb-name { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 1100px) {
   .sidebar-brand { padding: 16px 12px; }
   .sb-brand-row, .sb-brand-row > a { gap: 8px; }
   .sb-brand-row img { width: 30px; height: 30px; }
-  .sb-name { font-size: 14px; }
+  .sb-name { font-size: 12.5px; }
 }
 .sb-collapse-btn:hover { color: rgba(255,255,255,0.8); }
 .sb-expand-tab { display: none; position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 400; width: 18px; height: 52px; background: var(--surface); border: 1px solid var(--border); border-left: none; border-radius: 0 8px 8px 0; cursor: pointer; align-items: center; justify-content: center; font-size: 13px; color: var(--text-muted); box-shadow: 2px 0 8px rgba(0,0,0,0.10); transition: background 0.1s; }
@@ -580,7 +580,7 @@ body.panel-collapsed .panel-expand-tab { display: flex; }
 .markup-row input { flex: 1; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 12px; }
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
 .modal { background: white; border-radius: 16px; padding: 24px; width: 480px; max-width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 64px rgba(0,0,0,0.18); }
-.modal h3 { font-family:Impact,'Anton',sans-serif; font-size:20px; font-weight: 700; margin-bottom: 18px; }
+.modal h3 { font-family:'Figtree',sans-serif; font-size:19px; font-weight: 800; margin-bottom: 18px; }
 .form-group { margin-bottom: 12px; }
 .form-group label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
 .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; font-family: inherit; transition: border-color 0.12s; }
@@ -949,7 +949,7 @@ body.share-mode #room-settings-btn, body.share-mode .lists-wrap, body.share-mode
 .pt-tabs #dc-badge { display: inline-flex; }
 
 /* ── Brand rules (docs/DESIGN-RULES.md, 2026-12-29) ── */
-#pv-name, #welcome h2 { font-family:Impact,'Anton',sans-serif; font-weight: 700; }
+#pv-name, #welcome h2 { font-family:'Figtree',sans-serif; font-weight: 700; }
 .pick-list { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 16px; }
 .pick-list button { display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; width: 100%; padding: 12px 14px; border: none; background: #fff; font: inherit; font-size: 13px; text-align: left; color: var(--text); cursor: pointer; }
 .pick-list button + button { border-top: 1px solid var(--border); }
@@ -966,8 +966,4 @@ body.a11y-high-contrast .room-tab.active { color: #38bdf8 !important; }
 body.a11y-high-contrast #vt-floor, body.a11y-high-contrast #vt-elev, body.a11y-high-contrast #vt-3d { color: #ffffff !important; background: #000000 !important; }
 body.a11y-high-contrast #vt-floor.active, body.a11y-high-contrast #vt-elev.active, body.a11y-high-contrast #vt-3d.active { color: #000000 !important; background: #38bdf8 !important; }
 
-/* Impact has one weight, so never let the browser fake a bold (docs/DESIGN-RULES.md) */
-*{font-synthesis:none;}
-body,button,input,select,textarea{font-family:Impact,'Anton',sans-serif;letter-spacing:0.03em;}
-/* Impact draws the small angle arrows like brackets, so arrow-only buttons use Arial */
-.sb-collapse-btn,.panel-collapse-btn,.sb-expand-tab,.panel-expand-tab,.arrow{font-family:Arial,sans-serif;}
+body,button,input,select,textarea{font-family:'Figtree',sans-serif;}

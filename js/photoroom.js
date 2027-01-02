@@ -193,7 +193,7 @@ function photoPreview() {
     });
     const [mx, my] = P([(q[0] + b[0]) / 2, (q[1] + b[1]) / 2]);
     g.fillStyle = '#1a6690'; g.beginPath(); g.arc(mx, my, 9, 0, Math.PI * 2); g.fill();
-    g.fillStyle = '#fff'; g.font = '10px Impact, Anton, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(k + 1), mx, my);
+    g.fillStyle = '#fff'; g.font = '700 10px Figtree, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(k + 1), mx, my);
   });
   (res.islands || []).forEach(i => {
     const [cx, cy] = P([i.x, i.y]); g.save(); g.translate(cx, cy); g.rotate((i.rotation_deg || 0) * Math.PI / 180);

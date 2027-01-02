@@ -118,6 +118,7 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         b = pw.chromium.launch(); p = b.new_page(viewport={'width': 1600, 'height': 900})
         for n, f in ART.items():
-            p.set_content(f'<body style="margin:0;background:#fff"><svg width="1600" height="900" font-family="Impact" letter-spacing=".5">{f()}</svg>')
+            p.set_content(f'<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet"><body style="margin:0;background:#fff"><svg width="1600" height="900" font-family="Figtree" font-weight="700">{f()}</svg>')
+            p.evaluate('document.fonts.ready.then(() => 1)')
             Image.open(io.BytesIO(p.screenshot())).convert('RGB').save(f'{OUT}{n}.webp', quality=88, method=6); print(n, os.path.getsize(f'{OUT}{n}.webp')//1024, 'KB')
         b.close()

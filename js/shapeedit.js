@@ -439,7 +439,7 @@ function drawRoomDraft(ctx, scale, RX, RY, RW, RH) {
   const pts = roomDraw.pts, cur = roomDraw.cursor;
   const label = (a, b) => { const len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 1) return;
     const [mx, my] = P([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]);
-    ctx.font = `${Math.round(12 * k)}px Impact, Anton, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+    ctx.font = `700 ${Math.round(12 * k)}px Figtree, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
     const t = fmtWallLen(len), w = ctx.measureText(t).width + 8 * k;
     ctx.fillStyle = 'rgba(255,255,255,0.9)'; ctx.fillRect(mx - w / 2, my - 22 * k, w, 18 * k);
     ctx.fillStyle = '#1a6690'; ctx.fillText(t, mx, my - 6 * k); };
