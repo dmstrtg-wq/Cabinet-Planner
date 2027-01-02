@@ -1,9 +1,9 @@
-# Copy check — 2027-01-01 17:43
+# Copy check — 2027-01-01 18:16
 
-1792 pieces of text checked · 12 things to look at
+1794 pieces of text checked · 13 things to look at
 
 
-## spelling (5)
+## spelling (6)
 
 - **blog/imported-plywood-duties-cabinets.html:132** — Did you mean “due to”? [DO_DUE] · “do to” → due to
   > Do you offer the same line with a different box, and what does that do to the price?
@@ -11,6 +11,8 @@
   > There are two sheets. Enter your costs and markup on the sheet named Costs, and the Quote sheet fills in the selling prices. Send the customer a PDF of the Q…
 - **index.html:518** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Leads” → leads
   > Your staff share one calendar and one Leads tab. It comes with Gold.
+- **js/designcheck.js:276** — A “base” is a flat surface. The correct phrase is “regular basis” (basis = a metaphorical base). [BASE_BASIS] · “regular base” → regular basis
+  > A corner only needs one. Keep the X on the X, and change the X on the X to a regular base cabinet with a filler (X–3") beside the corner.
 - **js/tips.js:41** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Tips” → tips
   > Open Help, then Tips for this screen, any time to see these again. Help & FAQ, linked in every tip, answers common questions.
 - **js/tips.js:55** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Keyboard” → keyboard
