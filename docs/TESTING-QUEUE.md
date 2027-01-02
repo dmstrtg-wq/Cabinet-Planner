@@ -832,6 +832,9 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] A dark kitchen still looks right.
 - [ ] Warm interior and Studio: a wood floor keeps its color in the sun too, and white cabinets stand out from Studio's white backdrop.
 
+### Design Check: two blind corners in one corner (built 2027-01-01, push only)
+- [ ] "test 4": Check tab says "Two blind corner cabinets in one corner" and which one to change. Change it to a regular base with a filler: the message goes away.
+
 ### Countertop covers every inside corner (built 2027-01-01, push only)
 - [ ] Blind corner on a short wall, long run on the other wall starting beside it: the top covers the corner in 3D.
 - [ ] Two blind corners in one corner ("test 4"): the top covers the corner too.

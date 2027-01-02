@@ -268,6 +268,14 @@ function computeDesignIssues(r) {
       const A = atLevel(w1).find(i => distFromCorner(i, s1, L1) < 0.5);          // the piece in the corner
       if (!A || cornerInfo(r, A) || !_dcHasFront(A)) return;
       const depthA = (A.depth || itemDepth(A)) + (A.wallOffset || 0);   // a bumped-out piece reaches further
+      // Two blind corners in one corner (Dan, 2027-01-01): the second one's blind half is just a blank
+      // panel facing the room. (One that fills the far corner of a short wall belongs to that corner.)
+      const A2 = A.type === 'cornerBase' && atLevel(w2).find(i => i.type === 'cornerBase' && distFromCorner(i, s2, L2) >= depthA - 0.5 && distFromCorner(i, s2, L2) < depthA + 6 && distFromCorner(i, !s2, L2) > 0.5);
+      if (A2) {
+        add('problem', `twoblind:${A.id}:${A2.id}`, 'Two blind corner cabinets in one corner',
+          `A corner only needs one. Keep the ${itemLabel(A)} on the ${wallName(r, w1).toLowerCase()}, and change the ${itemLabel(A2)} on the ${wallName(r, w2).toLowerCase()} to a regular base cabinet with a filler (${_dcIn(R.cornerClearance)}–3") beside the corner.`, [A, A2]);
+        return;
+      }
       const B = atLevel(w2).filter(i => distFromCorner(i, s2, L2) >= depthA - 0.5).sort((m, n) => distFromCorner(m, s2, L2) - distFromCorner(n, s2, L2))[0];
       if (!B || !_dcHasFront(B)) return;
       const clear = distFromCorner(B, s2, L2) - depthA;
