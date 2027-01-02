@@ -262,7 +262,7 @@ const PALETTE_CATEGORIES = [
   { id: 'wall',   label: 'Wall',              types: ['wall'] },
   { id: 'tall',   label: 'Tall',              types: ['tall', 'ovenTall'] },
   { id: 'corner', label: 'Corner',            types: ['cornerBase', 'lazysusan', 'diagWall'] },
-  { id: 'fill',   label: 'Fillers & Panels',  types: ['filler3', 'filler6', 'basePanel', 'wallPanel', 'fridgePanel'] },
+  { id: 'fill',   label: 'Fillers & end panels',  types: ['filler3', 'filler6', 'basePanel', 'wallPanel', 'fridgePanel'] },
   { id: 'app',    label: 'Appliances',        types: Object.keys(APPLIANCES).filter(k => !APPLIANCES[k].fixture) },
   { id: 'bath',   label: 'Bath',              types: ['vanity', 'linenTall', 'toilet', 'tub', 'shower', 'mirror', 'medicineCabinet', 'sconce', 'floatingShelf'] },
   { id: 'living', label: 'Living',            types: ['mediaBase', 'openTall', 'wall', 'tv', 'floatingShelf'] },
@@ -270,14 +270,42 @@ const PALETTE_CATEGORIES = [
   { id: 'extras', label: 'Extras',            types: [...Object.keys(FURNITURE), 'coffeeMaker', 'standMixer', 'toaster', 'counterMicrowave'] },
 ];
 let paletteCategory = 'all';
-// One catalog, two rows of the Add tab: cabinets, or appliances, fixtures and furniture
+// One catalog, three rows of the Add tab: cabinets; fillers and end panels (Dan, 2027-01-01);
+// or appliances, fixtures and furniture. `sec` is the row in the panel, `name` what we call it.
 let paletteGroup = 'cab';
-const PALETTE_GROUP_CATS = { cab: ['all', 'base', 'wall', 'tall', 'corner', 'fill', 'bath', 'living', 'hall'], app: ['all', 'app', 'bath', 'living', 'hall', 'extras'] };
+const PALETTE_GROUP_CATS = { cab: ['all', 'base', 'wall', 'tall', 'corner', 'bath', 'living', 'hall'], fill: ['all'], app: ['all', 'app', 'bath', 'living', 'hall', 'extras'] };
+const PALETTE_GROUPS = {
+  cab:  { sec: 'cabinets',   name: 'Cabinets',              hint: 'Search — e.g. "B36", "sink", "30"', eg: '"B36", "sink" or "30"' },
+  fill: { sec: 'fillers',    name: 'Fillers & end panels',  hint: 'Search — e.g. "filler", "leg"',      eg: '"filler", "panel" or "leg"' },
+  app:  { sec: 'appliances', name: 'Appliances & fixtures', hint: 'Search — e.g. "fridge", "TV"',       eg: '"range", "TV" or "30"' },
+};
+function typeGroup(type) { return !CATALOG[type] ? 'app' : isFiller(type) || isEndPanel(type) ? 'fill' : 'cab'; }
 function setPaletteGroup(g) {
-  const host = document.getElementById(g === 'app' ? 'ptb-appliances' : 'ptb-cabinets'), pal = document.getElementById('palette-section');
+  const host = document.getElementById('ptb-' + PALETTE_GROUPS[g].sec), pal = document.getElementById('palette-section');
   if (host && pal && pal.parentElement !== host) host.prepend(pal);
-  if (g !== paletteGroup) { paletteGroup = g; if (!PALETTE_GROUP_CATS[g].includes(paletteCategory)) paletteCategory = 'all'; }
+  if (g !== paletteGroup) {
+    paletteGroup = g;
+    const s = document.getElementById('palette-search'); if (s) s.placeholder = PALETTE_GROUPS[g].hint;
+    const home = roomPaletteCategory(activeRoom());              // (a bathroom's list starts on Bath)
+    if (!PALETTE_GROUP_CATS[g].includes(paletteCategory)) paletteCategory = 'all';
+    else if (g !== 'fill' && paletteCategory === 'all' && home) paletteCategory = home;
+  }
+  if (g !== 'app') setExactForm(g);
   renderPalette();
+}
+// "Type an exact size or position" is one form too: it moves with the list and offers only its types
+let _exactOptions = null;
+function setExactForm(g) {
+  const form = document.getElementById('cab-exact'), sel = document.getElementById('cab-type'), host = document.getElementById('ptb-' + PALETTE_GROUPS[g].sec);
+  if (!form || !sel || !host) return;
+  if (!_exactOptions) _exactOptions = [...sel.options].filter(o => o.value);
+  if (form.parentElement !== host) host.append(form);
+  if (sel.dataset.group === g) return;
+  sel.dataset.group = g;
+  const was = sel.value, mine = _exactOptions.filter(o => typeGroup(o.value) === g);
+  sel.replaceChildren(new Option(g === 'fill' ? '— Filler or Panel Type —' : '— Cabinet Type —', ''), ...mine);
+  sel.value = mine.some(o => o.value === was) ? was : '';
+  if (sel.value !== was) onTypeChange();
 }
 
 function paletteEntries() {
@@ -306,38 +334,43 @@ function renderPalette() {
   const words = q.split(/\s+/).filter(Boolean);
   const hit = e => words.every(wd => (e.code + ' ' + e.label + ' ' + e.type).toLowerCase().replace('refrigerator', 'refrigerator fridge').includes(wd));
   const seen = new Set(), once = e => { const k = e.type + '|' + e.width + '|' + (e.depth || '') + (e.floorLook || ''); return !seen.has(k) && !!seen.add(k); };   // "All": each piece once
-  const inGroup = g => e => (g === 'cab') === !!e.isCab;
+  const inGroup = g => e => typeGroup(e.type) === g;
   const list = paletteEntries().filter(e => inGroup(paletteGroup)(e) && (paletteCategory === 'all' ? once(e) : e.cat === paletteCategory) && hit(e));
   document.querySelectorAll('#palette-cats [data-cat]').forEach(b => { b.hidden = !PALETTE_GROUP_CATS[paletteGroup].includes(b.dataset.cat); });
+  const cats = document.getElementById('palette-cats'); if (cats) cats.style.display = PALETTE_GROUP_CATS[paletteGroup].length > 1 ? '' : 'none';
   // Searched in the wrong row (or category)? Say where it is.
-  const other = paletteGroup === 'cab' ? 'app' : 'cab', near = !list.length && words.length ? (paletteCategory !== 'all' && paletteEntries().some(e => inGroup(paletteGroup)(e) && hit(e)) ? 'all'
-    : paletteEntries().some(e => inGroup(other)(e) && hit(e)) ? other : null) : null;
-  const also = list.length && words.length && paletteEntries().some(e => inGroup(other)(e) && hit(e));
+  const others = words.length ? Object.keys(PALETTE_GROUPS).filter(g => g !== paletteGroup && paletteEntries().some(e => inGroup(g)(e) && hit(e))) : [];
+  const elsewhere = !list.length && words.length && paletteCategory !== 'all' && paletteEntries().some(e => inGroup(paletteGroup)(e) && hit(e));
+  const look = (g, text) => `<button type="button" class="pt-link" onclick="paletteShowNear('${g}')">${text || 'Look in ' + escHtml(PALETTE_GROUPS[g].name)}</button>`;
   document.querySelectorAll('#palette-cats [data-cat]').forEach(b => b.classList.toggle('active', b.dataset.cat === paletteCategory));
   box.innerHTML = list.length ? list.map((e, i) =>
     `<button type="button" class="palette-tile" data-i="${i}" title="${escHtml(e.label)} — drag onto a wall, or click to add it to the wall you're adding to">
        <span class="palette-swatch" style="background:${e.color}"></span><span class="palette-code">${escHtml(e.code)}</span>
-     </button>`).join('') + (also ? `<div class="palette-empty">There are matches in ${other === 'app' ? 'Appliances &amp; fixtures' : 'Cabinets'} too. <button type="button" class="pt-link" onclick="paletteShowNear('${other}')">Show them</button></div>` : '')
-    : near ? `<div class="palette-empty">${near === 'all' ? 'Nothing matches in this category.' : `It isn't in this list.`} <button type="button" class="pt-link" onclick="paletteShowNear('${near}')">${near === 'all' ? 'Search all' : near === 'app' ? 'Look in Appliances &amp; fixtures' : 'Look in Cabinets'}</button></div>`
-    : `<div class="palette-empty">Nothing matches. Try ${paletteGroup === 'cab' ? '"B36", "sink" or "30"' : '"range", "TV" or "30"'}.</div>`;
+     </button>`).join('') + (others.length ? `<div class="palette-empty">There are matches in ${others.map(g => look(g, escHtml(PALETTE_GROUPS[g].name))).join(' and ')} too.</div>` : '')
+    : elsewhere ? `<div class="palette-empty">Nothing matches in this category. ${look('all', 'Search all')}</div>`
+    : others.length ? `<div class="palette-empty">It isn't in this list. ${others.map(g => look(g)).join(' ')}</div>`
+    : `<div class="palette-empty">Nothing matches. Try ${PALETTE_GROUPS[paletteGroup].eg}.</div>`;
   box._entries = list;
 }
 function setPaletteCategory(id) {
+  if (id === 'fill') { panelOpen('add', 'fillers'); return; }
   paletteCategory = id;
-  if (!PALETTE_GROUP_CATS[paletteGroup].includes(id)) panelOpen('add', paletteGroup === 'cab' ? 'appliances' : 'cabinets');   // e.g. the A shortcut
+  if (!PALETTE_GROUP_CATS[paletteGroup].includes(id)) panelOpen('add', PALETTE_GROUPS[PALETTE_GROUP_CATS.cab.includes(id) ? 'cab' : 'app'].sec);   // e.g. the A shortcut
   else renderPalette();
 }
 function paletteShowNear(where) {
   paletteCategory = 'all';
-  if (where === 'all') renderPalette(); else panelOpen('add', where === 'app' ? 'appliances' : 'cabinets');
+  if (where === 'all') renderPalette(); else { panelOpen('add', PALETTE_GROUPS[where].sec); if (paletteCategory !== 'all') setPaletteCategory('all'); }
   document.getElementById('palette-search')?.focus();
 }
 // Opening a bathroom shows the Bath items first; back in a kitchen, everything (7.4)
 let _palRoomId = null;
+function roomPaletteCategory(r) { return r ? { bath: 'bath', living: 'living', hall: 'hall' }[roomKind(r)] || null : null; }
 function syncPaletteToRoom() {
   const r = activeRoom(); if (!r || r.id === _palRoomId) return;
   _palRoomId = r.id;
-  const own = { bath: 'bath', living: 'living', hall: 'hall' }[roomKind(r)];
+  if (paletteGroup === 'fill') return;                            // (the same list in every room; the others catch up when opened)
+  const own = roomPaletteCategory(r);
   const want = own || (['bath', 'living', 'hall'].includes(paletteCategory) ? 'all' : paletteCategory);
   if (want !== paletteCategory) setPaletteCategory(want);
 }

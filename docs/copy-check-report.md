@@ -1,6 +1,6 @@
-# Copy check — 2026-12-30 09:38
+# Copy check — 2027-01-01 17:43
 
-1783 pieces of text checked · 10 things to look at
+1792 pieces of text checked · 12 things to look at
 
 
 ## spelling (5)
@@ -16,12 +16,16 @@
 - **js/tips.js:55** — Only proper nouns start with an uppercase character (there are exceptions for headlines). [EN_UPPER_CASE_NGRAM] · “Keyboard” → keyboard
   > Press ⌘Z to undo and Shift-⌘Z to redo (Ctrl on Windows). Help, then Keyboard shortcuts, lists every shortcut. For example, B, W and T jump straight to Base, …
 
-## grammar (5)
+## grammar (7)
 
+- **blog/cabinet-tariff-2027.html:125** — A new year has begun. Did you mean “January 1, 2027”? [DATE_NEW_YEAR] · “January 1, 2026” → January 1, 2027
+  > The higher rate was first set for January 1, 2026. On December 31, 2025,
 - **blog/imported-plywood-duties-cabinets.html:120** — This noun is normally spelled as one word. [MAKER_COMPOUNDS] · “cabinet maker” → cabinetmaker
   > What to ask your cabinet maker
 - **blog/imported-plywood-duties-cabinets.html:122** — This noun is normally spelled as one word. [MAKER_COMPOUNDS] · “cabinet maker” → cabinetmaker
   > Ask your cabinet maker where their plywood comes from before you count on a price.
+- **blog/imported-plywood-duties-cabinets.html:124** — A new year has begun. Did you mean “November 17, 2027”? [DATE_NEW_YEAR] · “November 17, 2026” → November 17, 2027
+  > On November 17, 2026, the Commerce Department put two sets of duties on hardwood and decorative plywood from China, Indonesia and Vietnam. One set answers
 - **cabinet-job-calculator.html:172** — Use a comma before ‘and’ if it connects two independent clauses (unless they are closely connected and short). [COMMA_COMPOUND_SENTENCE] · “ and” → , and
   > Markup is what you add to your cost. Margin is the share of the selling price that you keep. If you want to keep 35% of the price and you add 35% to your cos…
 - **how-to-become-a-cabinet-dealer.html:130** — Did you mean “looks”? [SOUND_GREAT] · “Look” → Looks

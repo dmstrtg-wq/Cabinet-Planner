@@ -916,7 +916,7 @@ function onTypeChange() {
   ws.classList.toggle('hidden', filler || !!anyW); wn.classList.toggle('hidden', !filler && !anyW); hn.classList.toggle('hidden', !filler);
   wn.placeholder = anyW ? `Width, ${anyW[0]} to ${anyW[1]}, e.g. 42 1/2` : 'Width, e.g. 1 3/8';
   wn.setAttribute('aria-label', anyW ? `Width in inches, ${anyW[0]} to ${anyW[1]} (fractions OK)` : 'Filler width in inches (fractions OK)');
-  if (!type) return;
+  if (!type) { ['wall-bottom-row', 'glass-door-row'].forEach(id => { document.getElementById(id).style.display = 'none'; }); document.getElementById('cab-depth-sel').classList.add('hidden'); return; }
   const cat = CATALOG[type];
   if (filler) { wn.value = cat.stock; hn.value = cat.heights[0]; }
   else if (anyW) wn.value = cat.widths[0];

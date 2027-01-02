@@ -13,7 +13,7 @@ const PALETTE_KEYS = { b: 'base', w: 'wall', t: 'tall', c: 'corner', f: 'fill', 
 
 const SHORTCUTS = [
   ['B', 'Catalog: base cabinets'], ['W', 'Catalog: wall cabinets'], ['T', 'Catalog: tall cabinets'],
-  ['C', 'Catalog: corner cabinets'], ['F', 'Catalog: fillers & panels'], ['A', 'Catalog: appliances'],
+  ['C', 'Catalog: corner cabinets'], ['F', 'Catalog: fillers & end panels'], ['A', 'Catalog: appliances'],
   ['Delete', 'Delete the selected item'], [`${MOD} D`, 'Duplicate the selected item'],
   [`${MOD} Z`, 'Undo'], [`Shift ${MOD} Z`, 'Redo'],
   ['← → ↑ ↓', 'Nudge the selected item 1"'], ['Shift + arrow', 'Nudge 1/8"'], [(IS_MAC ? 'Option' : 'Alt') + ' + arrow', 'Nudge 3"'],
@@ -25,7 +25,7 @@ const SHORTCUTS = [
 // lands on the 36" base cabinets.
 function openPaletteCategory(cat) {
   if (document.body.classList.contains('panel-collapsed') && typeof togglePanel === 'function') togglePanel();
-  panelTab('add'); panelOpen('add', cat === 'app' ? 'appliances' : 'cabinets');
+  panelTab('add'); panelOpen('add', cat === 'app' ? 'appliances' : cat === 'fill' ? 'fillers' : 'cabinets');
   setPaletteCategory(cat);
   const search = document.getElementById('palette-search');
   if (search) { search.value = ''; renderPalette(); search.focus(); }

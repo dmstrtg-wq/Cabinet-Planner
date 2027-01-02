@@ -1,6 +1,6 @@
 // My Cabinet Planner — js/panel.js
 // The design panel on the right (Dan, 2026-12-29): three tabs, one job each.
-//   Add: cabinets, appliances, doors and windows, islands, and what's on the chosen wall
+//   Add: cabinets, fillers and end panels, appliances, doors and windows, islands, and what's on the chosen wall
 //   Finishes: door style, handles, countertop, backsplash, flooring, crown and trim
 //   Check: Design Check, open space, flooring and tile to buy
 // Each tab is a list of rows that show the current choice; opening one closes the last.
@@ -29,8 +29,9 @@ function panelOpen(tab, key) {
     s.querySelector('.pt-head').setAttribute('aria-expanded', on ? 'true' : 'false');
     s.querySelector('.pt-body').hidden = !on;
   });
-  // Cabinets and Appliances share one catalog: it moves to whichever is open
-  if (key === 'cabinets' || key === 'appliances') setPaletteGroup(key === 'cabinets' ? 'cab' : 'app');
+  // Cabinets, Fillers & end panels and Appliances share one catalog: it moves to whichever is open
+  const group = Object.keys(PALETTE_GROUPS).find(g => PALETTE_GROUPS[g].sec === key);
+  if (group) setPaletteGroup(group);
 }
 function panelToggle(key) {
   const tab = _panelTabOf(key); if (!tab) return;
