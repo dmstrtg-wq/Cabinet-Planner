@@ -140,7 +140,9 @@ function counterRuns(r) {
     });
   });
   // Corners: two runs overlap where they meet. The longer run keeps the corner; the
-  // shorter one is trimmed back to the longer one's front edge.
+  // shorter one is trimmed back to the longer one's front edge. A run that starts out in front of
+  // the other's cabinets never reaches the corner, so there it's the one trimmed, whatever its
+  // length (otherwise the corner has no top at all: two blind corners, 2027-01-01).
   out.sort((x, y) => (y.b - y.a) - (x.b - x.a));
   const kept = [];
   out.forEach(run => {
@@ -149,7 +151,12 @@ function counterRuns(r) {
         if (c > 0.02 && c < 0.98) return; }   // meeting at an angle: mitered below (anglejoints.js), not trimmed
       const A = wallStripRect(r, run.wall, run.a, run.b, run.depth), K = k.rect;
       if (!A || !K || !shapesOverlap(A, K)) return;
-      const { a0: oa, a1: ob } = shapeSpan(wallFrame(r, run.wall), shapePts(K));
+      const { a0: oa, a1: ob, o0 } = shapeSpan(wallFrame(r, run.wall), shapePts(K));
+      if (o0 > 0.5 && Math.abs(wallFrame(r, run.wall).dir[0] * wallFrame(r, k.wall).dir[0] + wallFrame(r, run.wall).dir[1] * wallFrame(r, k.wall).dir[1]) <= 0.02) {
+        const { a0: ka, a1: kb } = shapeSpan(wallFrame(r, k.wall), shapePts(A));
+        const a = ka <= k.a + 0.01 ? Math.max(k.a, kb) : k.a, b = kb >= k.b - 0.01 ? Math.min(k.b, ka) : k.b;
+        if ((a !== k.a || b !== k.b) && b - a > 0.5) { k.a = a; k.b = b; k.rect = wallStripRect(r, k.wall, a, b, k.depth); return; }
+      }
       if (oa <= run.a + 0.01) run.a = Math.max(run.a, ob); else if (ob >= run.b - 0.01) run.b = Math.min(run.b, oa);
     });
     if (run.b - run.a > 0.5) { run.rect = wallStripRect(r, run.wall, run.a, run.b, run.depth); kept.push(run); }

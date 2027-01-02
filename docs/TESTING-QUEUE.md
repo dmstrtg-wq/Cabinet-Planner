@@ -832,6 +832,10 @@ One switch, `FREE_LISTING_LAUNCH = true` (js/account.js and profile.html), lets 
 - [ ] A dark kitchen still looks right.
 - [ ] Warm interior and Studio: a wood floor keeps its color in the sun too, and white cabinets stand out from Studio's white backdrop.
 
+### Countertop covers every inside corner (built 2027-01-01, push only)
+- [ ] Blind corner on a short wall, long run on the other wall starting beside it: the top covers the corner in 3D.
+- [ ] Two blind corners in one corner ("test 4"): the top covers the corner too.
+
 ### Fillers & end panels have their own row in Add (built 2027-01-01, push only)
 - [ ] Add tab: Cabinets, then Fillers & end panels, then Appliances & fixtures. Fillers, the fluted leg and the base, wall and fridge end panels are only in the new row.
 - [ ] "Type an exact size or position" in each row offers only its own types.
